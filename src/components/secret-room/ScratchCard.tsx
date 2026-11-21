@@ -42,11 +42,16 @@ export default function ScratchCard({
     const width = canvas.offsetWidth;
     const height = canvas.offsetHeight;
 
+    if (width === 0 || height === 0) return;
+
     // Handle high DPI displays
     const dpr = window.devicePixelRatio || 1;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
+
+    // Reset composite operation to default
+    ctx.globalCompositeOperation = "source-over";
 
     // Fill Foil Surface
     if (isGolden) {
@@ -65,13 +70,13 @@ export default function ScratchCard({
     }
     ctx.fillRect(0, 0, width, height);
 
-    // Filigree Border
+    // Filigree Borders
     ctx.strokeStyle = isGolden ? "#FFF9EB" : "#C6A56A";
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 2;
     ctx.strokeRect(8, 8, width - 16, height - 16);
 
-    ctx.strokeStyle = isGolden ? "rgba(255,255,255,0.4)" : "rgba(198,165,106,0.3)";
-    ctx.lineWidth = 0.75;
+    ctx.strokeStyle = isGolden ? "rgba(255,255,255,0.4)" : "rgba(198,165,106,0.35)";
+    ctx.lineWidth = 1;
     ctx.strokeRect(12, 12, width - 24, height - 24);
 
     // Center Gold Emblem & Scratch Invitation Text
@@ -79,16 +84,16 @@ export default function ScratchCard({
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Glowing Heart Emblem
-    ctx.font = "32px serif";
-    ctx.fillText(isGolden ? "✨" : "❤️", width / 2, height / 2 - 24);
+    // Glowing Heart / Star Emblem
+    ctx.font = "36px serif";
+    ctx.fillText(isGolden ? "✨" : "❤️", width / 2, height / 2 - 28);
 
-    // Header Text
+    // Main Invitation Text
     ctx.font = "bold 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(
-      isGolden ? "GOLDEN MYSTERY VOUCHER" : "SCRATCH TO REVEAL SURPRISE",
+      isGolden ? "GOLDEN MYSTERY VOUCHER" : "SCRATCH TO REVEAL PHOTO",
       width / 2,
-      height / 2 + 16
+      height / 2 + 14
     );
 
     // Subtitle Hint
@@ -98,11 +103,16 @@ export default function ScratchCard({
   }, [isGolden]);
 
   useEffect(() => {
-    initCanvas();
+    const timer = setTimeout(() => {
+      initCanvas();
+    }, 50);
+
     setIsRevealed(false);
     setScratchPercent(0);
     setIsAccepted(false);
     setHasPlayedChime(false);
+
+    return () => clearTimeout(timer);
   }, [challenge.id, initCanvas]);
 
   // Check how much of canvas has been scratched
@@ -141,8 +151,8 @@ export default function ScratchCard({
           romanticAudio.playBoxOpenSound();
         }
         confetti({
-          particleCount: 60,
-          spread: 70,
+          particleCount: 65,
+          spread: 75,
           origin: { y: 0.6 },
           colors: isGolden
             ? ["#E5C78A", "#FFF9EB", "#C6A56A"]
@@ -166,7 +176,7 @@ export default function ScratchCard({
 
     ctx.globalCompositeOperation = "destination-out";
     ctx.beginPath();
-    ctx.arc(x, y, 26 * dpr, 0, Math.PI * 2);
+    ctx.arc(x, y, 28 * dpr, 0, Math.PI * 2);
     ctx.fill();
 
     checkScratchPercentage();
@@ -217,17 +227,20 @@ export default function ScratchCard({
     onAccept(challenge);
   };
 
+  // Fallback image if challenge doesn't have an explicit one
+  const imageSource = challenge.imageUrl || "/challenges/challenge-01.png";
+
   return (
     <div
       ref={containerRef}
-      className={`relative mx-auto w-full max-w-lg overflow-hidden border p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.85)] transition-all duration-500 rounded-xl ${
+      className={`relative mx-auto w-full max-w-lg overflow-hidden border p-5 sm:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.85)] transition-all duration-500 rounded-2xl ${
         isGolden
           ? "border-[#E5C78A] bg-gradient-to-br from-[#2b1f0b] via-[#1a1205] to-[#10090C] shadow-[0_0_40px_rgba(229,199,138,0.25)]"
           : "border-[#C6A56A]/40 bg-gradient-to-br from-[#210912] via-[#15060E] to-[#10090C]"
       }`}
     >
-      {/* Decorative Gold Header Bar */}
-      <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-3 mb-6">
+      {/* Top Category & Points Bar */}
+      <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-3 mb-4">
         <div className="flex items-center gap-2">
           <span className="text-xl">{categoryInfo.icon}</span>
           <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
@@ -244,39 +257,19 @@ export default function ScratchCard({
         </div>
       </div>
 
-      {/* SCRATCH ARENA */}
-      <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#C6A56A]/30 bg-[#0d0408] shadow-inner flex flex-col justify-between p-5 sm:p-6 select-none">
-        {/* UNDERNEATH LAYER: The Revealed Challenge Details */}
-        <div className="relative z-0 flex flex-col justify-between h-full space-y-3">
-          <div className="space-y-1.5 text-left">
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] font-sans tracking-[0.2em] uppercase text-[#C6A56A]">
-                {isGolden ? "✦ EXCLUSIVE GOLDEN REWARD" : "CHALLENGE UNVEILED"}
-              </span>
-              {challenge.suggestedDurationSeconds && (
-                <span className="text-[10px] text-[#D5A1A9] flex items-center gap-1 font-serif">
-                  <TimerIcon className="h-3 w-3" />
-                  {challenge.suggestedDurationSeconds}s timer
-                </span>
-              )}
-            </div>
-
-            <h3 className="font-serif text-xl sm:text-2xl text-[#F4EDE1] font-normal leading-snug">
-              {challenge.name}
-            </h3>
-
-            <p className="font-serif italic text-xs sm:text-sm text-[#F4EDE1]/90 leading-relaxed pt-1">
-              &ldquo;{challenge.description}&rdquo;
-            </p>
-          </div>
-
-          <div className="flex items-center justify-between border-t border-[#C6A56A]/15 pt-2 text-[10px] font-serif uppercase tracking-wider text-[#C6A56A]">
-            <span>FOR SUBHANA &amp; TANVIR</span>
-            <span>+{challenge.rewardPoints} LOVE POINTS</span>
-          </div>
+      {/* SCRATCH ARENA: Image Layer Underneath + Foil Canvas On Top */}
+      <div className="relative aspect-[500/384] w-full overflow-hidden rounded-xl border-2 border-[#C6A56A]/40 bg-white shadow-2xl select-none">
+        {/* UNDERNEATH LAYER: The Real Image being scratched into view */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center bg-white p-2">
+          <img
+            src={imageSource}
+            alt={challenge.name}
+            className="h-full w-full object-contain filter contrast-105"
+            loading="eager"
+          />
         </div>
 
-        {/* TOP LAYER: Interactive Scratch Canvas */}
+        {/* TOP LAYER: Interactive Scratch Foil Canvas */}
         {!isRevealed && (
           <canvas
             ref={canvasRef}
@@ -291,33 +284,56 @@ export default function ScratchCard({
 
       {/* Scratch Progress Bar */}
       {!isRevealed ? (
-        <div className="mt-4 flex items-center justify-between text-[10px] font-sans text-[#D5A1A9] px-1">
+        <div className="mt-3 flex items-center justify-between text-[10px] font-sans text-[#D5A1A9] px-1">
           <div className="flex items-center gap-2">
-            <span>Scratch Progress:</span>
+            <span>Scratch to reveal photo:</span>
             <div className="h-1.5 w-24 bg-[#10090C] rounded-full overflow-hidden border border-[#C6A56A]/20">
               <div
                 className="h-full bg-gradient-to-r from-[#C6A56A] to-[#E5C78A] transition-all duration-150"
                 style={{ width: `${Math.min(100, scratchPercent)}%` }}
               />
             </div>
-            <span>{scratchPercent}%</span>
+            <span className="font-mono text-[#E5C78A]">{scratchPercent}%</span>
           </div>
           <button
             onClick={handleInstantReveal}
             className="text-[#C6A56A] hover:underline uppercase text-[9px] tracking-wider"
           >
-            Quick Reveal
+            Quick Reveal ✦
           </button>
         </div>
       ) : (
-        <div className="mt-4 text-center text-[10px] font-serif uppercase tracking-widest text-[#E5C78A] flex items-center justify-center gap-1.5">
+        <div className="mt-3 text-center text-[10px] font-serif uppercase tracking-widest text-[#E5C78A] flex items-center justify-center gap-1.5">
           <Sparkles className="h-3 w-3" />
-          <span>Challenge Revealed! Choose Your Action Below:</span>
+          <span>Photo Fully Revealed! Choose Your Action Below:</span>
         </div>
       )}
 
+      {/* Challenge Title & Detailed Description Inscribed Below */}
+      <div className="mt-4 space-y-2 text-left bg-[#15060E]/90 p-4 rounded-xl border border-[#C6A56A]/25 shadow-inner">
+        <div className="flex items-center justify-between">
+          <span className="text-[9px] font-sans tracking-[0.2em] uppercase text-[#C6A56A]">
+            {isGolden ? "✦ EXCLUSIVE GOLDEN REWARD" : "CHALLENGE CARD"}
+          </span>
+          {challenge.suggestedDurationSeconds && (
+            <span className="text-[10px] text-[#D5A1A9] flex items-center gap-1 font-serif">
+              <TimerIcon className="h-3 w-3" />
+              {challenge.suggestedDurationSeconds}s timer
+            </span>
+          )}
+        </div>
+
+        <h3 className="font-serif text-lg sm:text-xl text-[#F4EDE1] font-normal leading-snug">
+          {challenge.name}
+        </h3>
+
+        <p className="font-serif italic text-xs sm:text-sm text-[#F4EDE1]/85 leading-relaxed">
+          &ldquo;{challenge.description}&rdquo;
+        </p>
+      </div>
+
       {/* Action Controls Row */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#C6A56A]/20">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#C6A56A]/20">
         <button
           onClick={onTryAnother}
           className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#C6A56A]/30 bg-[#15060E] px-4 py-1.5 text-xs font-serif uppercase tracking-wider text-[#D5A1A9] hover:border-[#C6A56A] hover:text-[#F4EDE1] transition-colors"
@@ -327,7 +343,6 @@ export default function ScratchCard({
         </button>
 
         <div className="flex items-center gap-2">
-          {/* Optional Timer Trigger if duration specified */}
           {challenge.suggestedDurationSeconds && onStartTimer && (
             <button
               onClick={() => onStartTimer(challenge.suggestedDurationSeconds!)}

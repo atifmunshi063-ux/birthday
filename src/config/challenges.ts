@@ -17,6 +17,7 @@ export interface CoupleChallenge {
   description: string;
   difficulty: ChallengeDifficulty;
   rewardPoints: number;
+  imageUrl?: string;
   isGolden?: boolean;
   type?: "truth" | "dare" | "reward" | "action";
   suggestedDurationSeconds?: number;

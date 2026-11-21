@@ -75,6 +75,15 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
     }
   };
 
+  // Helper to pick a random photo from the 94 challenge photos
+  const getRandomChallengeImage = (seedId: string) => {
+    // 94 photos in /public/challenges/challenge-01.png to challenge-94.png
+    // Generate a pseudo-random yet consistent or random index
+    const randomNum = Math.floor(Math.random() * 94) + 1;
+    const pad = String(randomNum).padStart(2, "0");
+    return `/challenges/challenge-${pad}.png`;
+  };
+
   // Anti-repetition Random Challenge Picker
   const pickRandomChallenge = useCallback(
     (category: ChallengeCategory) => {
@@ -88,7 +97,12 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
       const pool = available.length > 0 ? available : categoryChallenges;
       const picked = pool[Math.floor(Math.random() * pool.length)];
 
-      setCurrentChallenge(picked);
+      const finalChallenge: CoupleChallenge = {
+        ...picked,
+        imageUrl: picked.imageUrl || getRandomChallengeImage(picked.id),
+      };
+
+      setCurrentChallenge(finalChallenge);
       setRecentChallengeIds((prev) => [...prev.slice(-6), picked.id]);
     },
     [recentChallengeIds]
