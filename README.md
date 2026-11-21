@@ -9,11 +9,16 @@
 
 ## ✨ Features & Storyline Progression
 
-1. **Section 01: Secret Password Entrance**
-   - Deep burgundy starry atmosphere with floating rose petals.
-   - 3D golden padlock that smoothly opens upon entering the secret key.
-   - **True Server-Side Security**: Credentials verified on the server via `bcryptjs` and signed HTTP-only JWT cookies (`jose`), sliding window rate limiting (5 attempts / 15-min lockout), and zero plaintext secrets in client code.
-   - Default secret password: `subhana1912` (configurable via `.env`).
+0. **Cinematic Prologue Experience (Phase 3)**
+   - Atmospheric deep burgundy fade-in with rising stardust.
+   - An enchanted glowing rose emerges in the center.
+   - Elegant progressive text reveals: *"A Little World Made Just For You"* $\to$ *"Subhana ❤️"*.
+   - Includes a discreet *"Skip Intro"* and *"Replay Intro"* button.
+
+1. **Section 01: Advanced 3D Password Unlock**
+   - 3D golden padlock with realistic metallic gradients, glowing keyhole, and animated focus aura.
+   - On unlock: Shackle springs open in 3D, golden radial shockwave expands outward, and a shower of stardust and rose petals cascades across the screen.
+   - Full server-side verification via `bcryptjs`, signed JWT cookies (`jose`), and IP sliding-window rate limiting. Default password: `subhana1912`.
 
 2. **Section 02: Cinematic Welcome Experience**
    - Fullscreen dramatic entrance with glowing luxury serif typography.
@@ -21,54 +26,43 @@
    - Smooth entrance transitions with call-to-action button *"Enter Your Birthday World"*.
 
 3. **Section 03: Birthday Celebration Hero**
-   - Live real-time countdown to **19 December 2026, 00:00:00 IST** (Asia/Kolkata).
-   - Never displays negative values (safely clamps at 0).
-   - Replaced by a grand birthday celebration message when the date arrives.
-   - Interactive preview mode toggle allows experiencing both the countdown and the celebration blowout anytime.
-   - **Interactive Birthday Cake**: Click the candles to make a wish and blow them out with a realistic smoke effect and confetti explosion; click again to re-light!
+   - Large staggered word reveal: *"HAPPY BIRTHDAY, SUBHANA"*.
+   - Real-time countdown to **19 December 2026, 00:00:00 IST** (`Asia/Kolkata`), never showing negative values.
+   - **Interactive Birthday Cake**: Realistic flickering candle flames (`animate-flicker`), clicking blows out candles with realistic smoke curl and confetti; click again to re-light.
+   - Seamless scroll-down indicator: *"Explore Memories ↓"*.
 
-4. **Section 04: Beautiful Memory & Photo Gallery**
-   - Responsive masonry/grid supporting different aspect ratios (portrait, landscape, square).
-   - High-resolution romantic decorative placeholder vector art with poetic captions and golden frames.
-   - Fullscreen interactive lightbox with Previous/Next controls, keyboard navigation (`Escape`, `ArrowLeft`, `ArrowRight`), and mobile touch swipe gestures.
-   - Easy drop-in architecture for adding personal photos in `/public/photos/`.
+4. **Section 04: 3D Polaroid Photo Gallery**
+   - Luxury editorial scrapbook with vintage Polaroid-style cards and gold washi-tape accents.
+   - **Interactive 3D Mouse Tilt**: Cards tilt dynamically in 3D space following pointer movement on desktop.
+   - Fullscreen lightbox with zoom controls, smooth transitions, previous/next controls, and touch swipe gestures.
 
-5. **Section 05: Our Little Story Timeline ❤️**
-   - Romantic scrapbook journal with wax seals and golden vines.
-   - Authentic confirmed milestones:
-     - *Subhana's Journey at JNV* — The formative years of intellect and grace.
-     - *Joining AVA in 2025* — Stepping courageously into a new horizon.
-     - *19 May 2026 — The Day Our Story Became Ours* — The cherished turning point when two hearts became one.
-     - *19 December 2026* — Celebrating You: My Favorite Day of the Year.
-   - Strictly positive, respectful, and emotional storytelling.
+5. **Section 05: Our Little Story Scrapbook**
+   - Romantic timeline with an animated vertical golden vine connecting milestones.
+   - Highlights the cherished turning point: *"19 May 2026 — The Day Our Story Became Ours."*
 
-6. **Section 06: A Letter From Tanvir 💌**
-   - Interactive 3D vintage envelope with an ornate wax seal stamped *"T & S"*.
-   - Clicking unfolds aged parchment paper with authentic handwritten typography (*Dancing Script*).
-   - Original, deeply romantic and emotional birthday letter thanking Subhana for existing, expressing sincere love, and wishing her boundless happiness.
+6. **Section 06: 3D Love Letter Experience 💌**
+   - 3D realistic envelope with golden wax seal stamped *"T & S"*.
+   - Clicking breaks the wax seal with an authentic sound effect, opens the flap in 3D, and pulls out aged parchment paper.
+   - **Typewriter Ink Animation**: Words appear letter-by-letter with an ink cursor, with a *"Read Entire Letter"* instant skip button.
    - Signed: *"With All My Love, Tanvir ❤️"*.
-   - Fully customizable in `src/config/content.ts`.
 
-7. **Section 07: Music Experience 🎵**
-   - Docked floating luxury music controller with real-time audio wave visualizer.
-   - Play/pause toggle, volume slider, mute control, and track information.
-   - **Royalty-free Web Audio API acoustic piano synthesizer** provides a soothing romantic melody out of the box with zero external copyright dependencies.
-   - Supports custom MP3 files placed into `/public/music/` or remote audio URLs.
-   - Strictly respects browser autoplay policies (starts only upon user interaction).
+7. **Section 07: Vintage Vinyl Music Experience 🎵**
+   - Animated spinning vinyl record (33 RPM) with concentric grooves and gold center label *"Subhana's World • Tanvir"*.
+   - Minimalist waveform visualizer dancing to the audio.
+   - Built-in royalty-free Web Audio API acoustic piano melody + support for custom MP3 files.
 
 8. **Section 08: Hidden Love Whispers 🌸✨**
-   - 4 interactive discoverable treasures:
-     - 🌹 *The Mystical Rose*
-     - ⭐ *The Midnight Star*
-     - 📜 *The Driftwood Bottle*
-     - 🔐 *The Golden Love Lock*
-   - Interactive modal reveals with golden stardust and secret messages.
-   - Tracks discovery progress (e.g., *"4 of 4 Secrets Unlocked"*).
+   - 4 interactive discoverable secrets: 🌹 *The Mystical Rose*, ⭐ *The Midnight Star*, 📜 *The Driftwood Bottle*, and 🔐 *The Golden Love Lock*.
+   - Real-time discovery counter and secret reveal modals.
 
-9. **Section 09: Final Surprise Gift 🎁**
-   - 3D gift box with glowing golden satin ribbon and bow.
-   - *"Open Your Gift"* trigger explodes with dual confetti cannons, floating rose petals, and an ascending glowing ruby heart.
-   - Grand closing card: *"Made With Love, Just For You. A Little World Made for Subhana • 19 December 2026"*.
+9. **Section 09: Grand Finale — 3D Gift Box 🎁**
+   - 3D perspective gift box with golden satin bow.
+   - Clicking *"Open Your Gift"* unwraps the ribbon, lifts the lid in 3D, and triggers a multi-stage fireworks confetti explosion.
+   - Glowing ruby heart ascends out of the box, revealing Tanvir's final emotional message and closing seal: *"Made With Love, Just For You."*
+
+10. **Desktop Custom Romantic Cursor**
+    - Elegant stardust & rose-gold trailing cursor for desktop pointer devices.
+    - Zero interference with clicking (`pointer-events: none`). Automatically disabled on mobile touch devices.
 
 ---
 
