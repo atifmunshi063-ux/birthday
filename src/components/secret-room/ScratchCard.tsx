@@ -23,11 +23,17 @@ export default function ScratchCard({
 }: ScratchCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const arenaRef = useRef<HTMLDivElement | null>(null);
+
   const [isRevealed, setIsRevealed] = useState(false);
+  const [isFoilReady, setIsFoilReady] = useState(false);
   const [scratchPercent, setScratchPercent] = useState(0);
   const [isScratching, setIsScratching] = useState(false);
   const [isAccepted, setIsAccepted] = useState(false);
   const [hasPlayedChime, setHasPlayedChime] = useState(false);
+
+  const hasPaintedFoilRef = useRef(false);
+  const strokeCountRef = useRef(0);
 
   const categoryInfo = CATEGORY_DEFINITIONS[challenge.category] || CATEGORY_DEFINITIONS.romantic;
   const isGolden = Boolean(challenge.isGolden);
@@ -35,22 +41,29 @@ export default function ScratchCard({
   // Initialize Canvas with Metallic Burgundy / Champagne Gold Foil
   const initCanvas = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
+    const arena = arenaRef.current;
+    if (!canvas || !arena) return;
 
-    const width = canvas.offsetWidth;
-    const height = canvas.offsetHeight;
+    const rect = arena.getBoundingClientRect();
+    const width = Math.round(rect.width);
+    const height = Math.round(rect.height);
 
-    if (width === 0 || height === 0) return;
+    // If container not yet measured, retry on next animation frame
+    if (width === 0 || height === 0) {
+      requestAnimationFrame(initCanvas);
+      return;
+    }
 
-    // Handle high DPI displays
     const dpr = window.devicePixelRatio || 1;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
 
-    // Reset composite operation to default
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+
+    ctx.scale(dpr, dpr);
     ctx.globalCompositeOperation = "source-over";
 
     // Fill Foil Surface with luxury metallic gradient
@@ -100,33 +113,60 @@ export default function ScratchCard({
     ctx.font = "italic 11px Georgia, serif";
     ctx.fillStyle = isGolden ? "#241708" : "#C6A56A";
     ctx.fillText("Rub gently with finger or mouse", width / 2, height / 2 + 32);
+
+    hasPaintedFoilRef.current = true;
+    strokeCountRef.current = 0;
+    setScratchPercent(0);
+    setIsFoilReady(true);
   }, [isGolden]);
 
+  // Reset & reinitialize when challenge changes
   useEffect(() => {
-    const timer = setTimeout(() => {
-      initCanvas();
-    }, 60);
-
     setIsRevealed(false);
+    setIsFoilReady(false);
     setScratchPercent(0);
     setIsAccepted(false);
     setHasPlayedChime(false);
+    hasPaintedFoilRef.current = false;
+    strokeCountRef.current = 0;
 
-    return () => clearTimeout(timer);
+    const rafId = requestAnimationFrame(() => {
+      initCanvas();
+    });
+
+    const arena = arenaRef.current;
+    let observer: ResizeObserver | null = null;
+    if (arena) {
+      observer = new ResizeObserver(() => {
+        if (!hasPaintedFoilRef.current) {
+          initCanvas();
+        }
+      });
+      observer.observe(arena);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
   }, [challenge.id, initCanvas]);
 
-  // Check how much of canvas has been scratched
+  // Check how much of canvas has been scratched (requires at least 5 scratch strokes to evaluate)
   const checkScratchPercentage = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || isRevealed) return;
+    if (!canvas || isRevealed || !hasPaintedFoilRef.current || strokeCountRef.current < 5) return;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
     const width = canvas.width;
     const height = canvas.height;
+    if (width === 0 || height === 0) return;
+
     const imageData = ctx.getImageData(0, 0, width, height);
     const data = imageData.data;
-    const sampleRate = 32; // Sample every 32nd pixel for 60fps performance
+    if (!data || data.length < 100) return;
+
+    const sampleRate = 32;
     let transparentCount = 0;
     let totalSampled = 0;
 
@@ -136,6 +176,8 @@ export default function ScratchCard({
         transparentCount++;
       }
     }
+
+    if (totalSampled < 50) return;
 
     const pct = Math.round((transparentCount / totalSampled) * 100);
     setScratchPercent(pct);
@@ -165,21 +207,28 @@ export default function ScratchCard({
   // Handle Scratch Stroke
   const scratchAt = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
-    if (!canvas || isRevealed) return;
+    if (!canvas || isRevealed || !hasPaintedFoilRef.current) return;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
     const dpr = window.devicePixelRatio || 1;
     const x = (clientX - rect.left) * dpr;
     const y = (clientY - rect.top) * dpr;
 
     ctx.globalCompositeOperation = "destination-out";
     ctx.beginPath();
-    ctx.arc(x, y, 28 * dpr, 0, Math.PI * 2);
+    ctx.arc(x, y, 26 * dpr, 0, Math.PI * 2);
     ctx.fill();
 
-    checkScratchPercentage();
+    strokeCountRef.current += 1;
+
+    // Only compute percentage once real scratch motion is underway
+    if (strokeCountRef.current >= 5) {
+      checkScratchPercentage();
+    }
   };
 
   // Pointer Event Handlers
@@ -259,8 +308,11 @@ export default function ScratchCard({
       </div>
 
       {/* SCRATCH ARENA: Image Layer Underneath + Foil Canvas On Top */}
-      <div className="relative aspect-[500/384] w-full max-h-[240px] sm:max-h-[270px] overflow-hidden rounded-xl border-2 border-[#C6A56A]/40 bg-white shadow-2xl select-none mx-auto">
-        {/* UNDERNEATH LAYER: The Real Couple Photo being scratched into view */}
+      <div
+        ref={arenaRef}
+        className="relative aspect-[500/384] w-full max-h-[240px] sm:max-h-[270px] overflow-hidden rounded-xl border-2 border-[#C6A56A]/40 bg-[#15060E] shadow-2xl select-none mx-auto"
+      >
+        {/* UNDERNEATH LAYER: The Real Couple Photo */}
         <div className="absolute inset-0 z-0 flex items-center justify-center bg-white p-2">
           <img
             src={imageSource}
@@ -269,6 +321,25 @@ export default function ScratchCard({
             loading="eager"
           />
         </div>
+
+        {/* STATIC SHROUD: Solid Cover preventing any photo flash before foil is ready */}
+        {!isRevealed && !isFoilReady && (
+          <div
+            className={`absolute inset-0 z-20 flex flex-col items-center justify-center p-4 border border-[#C6A56A]/50 ${
+              isGolden
+                ? "bg-gradient-to-br from-[#C6A56A] via-[#E5C78A] to-[#8E692D]"
+                : "bg-gradient-to-br from-[#2D0A17] via-[#461426] to-[#1A060E]"
+            }`}
+          >
+            <span className="text-3xl mb-2">{isGolden ? "✨" : "❤️"}</span>
+            <span className="text-xs font-serif uppercase tracking-widest text-[#F4EDE1] font-semibold">
+              {isGolden ? "GOLDEN MYSTERY VOUCHER" : "SCRATCH TO REVEAL PHOTO"}
+            </span>
+            <span className="text-[10px] font-serif italic text-[#E5C78A] mt-1">
+              Preparing secret card...
+            </span>
+          </div>
+        )}
 
         {/* TOP LAYER: Interactive Scratch Foil Canvas */}
         {!isRevealed && (
@@ -337,10 +408,10 @@ export default function ScratchCard({
           <div className="space-y-1 py-1">
             <h3 className="font-cormorant text-base sm:text-lg text-[#E5C78A] font-medium leading-snug flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-[#C6A56A] animate-pulse" />
-              <span>{challenge.name}</span>
+              <span>✦ Hidden Romantic Quest ✦</span>
             </h3>
             <p className="font-serif italic text-xs text-[#D5A1A9]/75 leading-relaxed">
-              Scratch the foil card above to reveal the illustration and read tonight&apos;s full romantic challenge...
+              Scratch away at least 55% of the foil above to reveal the illustration and read tonight&apos;s full secret challenge...
             </p>
           </div>
         )}
