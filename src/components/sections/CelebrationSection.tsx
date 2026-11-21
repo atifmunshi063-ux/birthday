@@ -18,6 +18,7 @@ export default function CelebrationSection() {
   const [isBirthdayReached, setIsBirthdayReached] = useState(false);
   const [forceCelebration, setForceCelebration] = useState(false);
   const [candlesBlown, setCandlesBlown] = useState(false);
+  const [showLightBurst, setShowLightBurst] = useState(false);
 
   // Target date computation for Asia/Kolkata (UTC+5:30)
   useEffect(() => {
@@ -54,21 +55,32 @@ export default function CelebrationSection() {
   const handleBlowCandles = () => {
     if (!candlesBlown) {
       setCandlesBlown(true);
+      setShowLightBurst(true);
 
-      // Play soft whoosh and magical sparkle chime
+      // Play soft whoosh and magical sparkle chimes
       if (romanticAudio) {
         romanticAudio.playCandleBlowPuff();
+        setTimeout(() => {
+          romanticAudio?.playWhisperChime();
+        }, 300);
       }
 
       // Grand celebratory confetti
       confetti({
-        particleCount: 160,
-        spread: 90,
+        particleCount: 170,
+        spread: 95,
         origin: { y: 0.65 },
         colors: ["#C6A56A", "#D5A1A9", "#F4EDE1", "#461426", "#ffffff"],
       });
+
+      setTimeout(() => {
+        setShowLightBurst(false);
+      }, 1400);
     } else {
       setCandlesBlown(false);
+      if (romanticAudio) {
+        romanticAudio.playButtonFeedback();
+      }
     }
   };
 
@@ -92,7 +104,7 @@ export default function CelebrationSection() {
   const showCelebrationMessage = isBirthdayReached || forceCelebration;
 
   const scrollToNext = () => {
-    const nextEl = document.getElementById("gallery");
+    const nextEl = document.getElementById("surprises");
     if (nextEl) {
       nextEl.scrollIntoView({ behavior: "smooth" });
     }
@@ -103,6 +115,13 @@ export default function CelebrationSection() {
       id="celebration"
       className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#10090C] via-[#1d0710] to-[#14060c] text-[#F4EDE1] px-6 py-24"
     >
+      {/* Radiant Golden Light Burst Overlay on Wish */}
+      {showLightBurst && (
+        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
+          <div className="h-72 w-72 rounded-full bg-gradient-to-tr from-[#C6A56A] via-[#FFF9EB] to-[#D5A1A9] blur-3xl animate-light-burst" />
+        </div>
+      )}
+
       {/* Warm Ambient Candlelight Spotlight */}
       <div
         className="pointer-events-none absolute top-1/3 left-1/2 h-[750px] w-[750px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#C6A56A]/15 via-[#461426]/20 to-transparent blur-[160px]"
@@ -113,7 +132,7 @@ export default function CelebrationSection() {
         {/* Section Header */}
         <div className="space-y-4">
           <p className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.35em] text-[#C6A56A]">
-            CHAPTER I · THE CANDLELIT SALON
+            CHAPTER 03 · THE BIRTHDAY CELEBRATION
           </p>
 
           <h2 className="font-cormorant text-4xl sm:text-6xl md:text-7xl font-normal tracking-[0.05em] text-[#F4EDE1]">
@@ -275,8 +294,10 @@ export default function CelebrationSection() {
                         <Flame className="h-3 w-3 text-[#E5C78A] -mt-1" />
                       </div>
                     ) : (
-                      <div className="h-5 w-2 flex flex-col items-center justify-center">
-                        <span className="text-[10px] text-[#D5A1A9] italic animate-float">~</span>
+                      <div className="h-6 w-3 flex flex-col items-center justify-end relative">
+                        {/* Elegant Smoke Wisp */}
+                        <span className="text-[11px] text-[#D5A1A9]/70 italic animate-smoke-rise font-serif">~</span>
+                        <div className="h-1.5 w-1 bg-[#461426] rounded-full" />
                       </div>
                     )}
                     <div className="h-6 w-2 bg-gradient-to-b from-[#F4EDE1] via-[#D5A1A9] to-[#C6A56A]" />
@@ -305,7 +326,7 @@ export default function CelebrationSection() {
               <div className="h-2.5 w-60 bg-gradient-to-r from-[#917237] via-[#C6A56A] to-[#917237] -mt-0.5" />
             </div>
 
-            <div>
+            <div className="space-y-4">
               <button
                 onClick={handleBlowCandles}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6A56A] bg-gradient-to-r from-[#461426] to-[#210912] px-6 py-2.5 text-xs font-serif uppercase tracking-[0.2em] text-[#F4EDE1] shadow-lg transition-transform hover:scale-105 active:scale-95 focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
@@ -317,6 +338,24 @@ export default function CelebrationSection() {
                     : "Make A Wish & Blow Out Candles"}
                 </span>
               </button>
+
+              {/* REVEALED BIRTHDAY WISH BLESSING CARD */}
+              {candlesBlown && (
+                <div className="p-4 border border-[#C6A56A]/40 bg-[#16060F]/95 rounded-xl shadow-2xl backdrop-blur-md animate-fade-in space-y-2 border-l-4 border-l-[#C6A56A]">
+                  <div className="flex items-center gap-2 text-[#C6A56A]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span className="text-[10px] font-serif uppercase tracking-[0.25em]">
+                      WISH INSCRIBED IN THE STARS
+                    </span>
+                  </div>
+                  <p className="font-cormorant text-base sm:text-lg text-[#F4EDE1] italic leading-snug">
+                    &ldquo;Your wish is whispered to the heavens, my love. May every star in the night sky conspire to make this year the sweetest of your life.&rdquo;
+                  </p>
+                  <p className="text-[10px] font-sans text-[#D5A1A9]/80 uppercase tracking-widest pt-1">
+                    Blessed with eternal devotion · Tanvir ❤️
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -328,7 +367,7 @@ export default function CelebrationSection() {
           onClick={scrollToNext}
           className="inline-flex flex-col items-center gap-1 text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60 hover:text-[#C6A56A] transition-colors focus-visible:outline-none"
         >
-          <span>Chapter II · Visual Memories</span>
+          <span>Chapter 04 · Little Surprises</span>
           <ChevronDown className="h-4 w-4 animate-bounce" />
         </button>
       </div>

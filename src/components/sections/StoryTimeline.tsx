@@ -23,7 +23,7 @@ export default function StoryTimeline() {
           <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>MEMOIR</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>CHAPTER III</span>
+            <span>CHAPTER 05 (PART II)</span>
             <span className="text-[#C6A56A]/40">·</span>
             <span>CHRONOLOGY OF US</span>
           </div>

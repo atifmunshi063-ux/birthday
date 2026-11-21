@@ -5,16 +5,16 @@ import CinematicIntro from "@/components/cinematic/CinematicIntro";
 import PasswordScreen from "@/components/sections/PasswordScreen";
 import WelcomeSection from "@/components/sections/WelcomeSection";
 import CelebrationSection from "@/components/sections/CelebrationSection";
+import LittleSurprisesSection from "@/components/sections/LittleSurprisesSection";
 import GallerySection from "@/components/sections/GallerySection";
 import StoryTimeline from "@/components/sections/StoryTimeline";
 import LoveLetterSection from "@/components/sections/LoveLetterSection";
-import HiddenMessages from "@/components/sections/HiddenMessages";
-import PavilionsSection from "@/components/sections/PavilionsSection";
 import GiftSection from "@/components/sections/GiftSection";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import CustomCursor from "@/components/ui/CustomCursor";
 import RosePetalsCanvas from "@/components/ambient/RosePetalsCanvas";
 import StarFieldCanvas from "@/components/ambient/StarFieldCanvas";
+import { romanticAudio } from "@/lib/audio";
 import { Lock, ArrowUp, Menu, X, Play } from "lucide-react";
 
 export default function Home() {
@@ -58,7 +58,7 @@ export default function Home() {
 
   // Scroll listener for progress bar, back-to-top button, and active section spy
   useEffect(() => {
-    const sections = ["welcome", "celebration", "gallery", "story", "letter", "secrets", "pavilions", "gift"];
+    const sections = ["welcome", "celebration", "surprises", "gallery", "story", "letter", "gift"];
 
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -97,6 +97,9 @@ export default function Home() {
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
+    if (romanticAudio) {
+      romanticAudio.playButtonFeedback();
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -104,14 +107,12 @@ export default function Home() {
   };
 
   const navChapters = [
-    { id: "welcome", label: "PROLOGUE" },
-    { id: "celebration", label: "I · SALON" },
-    { id: "gallery", label: "II · EXHIBITION" },
-    { id: "story", label: "III · MEMOIR" },
-    { id: "letter", label: "IV · MANUSCRIPT" },
-    { id: "secrets", label: "V · RELIQUARY" },
-    { id: "pavilions", label: "VI · PAVILIONS" },
-    { id: "gift", label: "VII · EPILOGUE" },
+    { id: "welcome", label: "02 · THE WORLD" },
+    { id: "celebration", label: "03 · BIRTHDAY" },
+    { id: "surprises", label: "04 · SURPRISES" },
+    { id: "gallery", label: "05 · MEMORIES" },
+    { id: "letter", label: "06 · MANUSCRIPT" },
+    { id: "gift", label: "07 · THE FINALE" },
   ];
 
   return (
@@ -265,28 +266,23 @@ export default function Home() {
             )}
           </header>
 
-          {/* SECTION 02: Welcome Experience (Prologue) */}
+          {/* CHAPTER 02: The World of Subhana */}
           <WelcomeSection onEnter={() => scrollToSection("celebration")} />
 
-          {/* SECTION 03: Birthday Celebration (Salon) */}
+          {/* CHAPTER 03: The Birthday Celebration */}
           <CelebrationSection />
 
-          {/* SECTION 04: Beautiful Photo Gallery (Exhibition) */}
-          <GallerySection />
+          {/* CHAPTER 04: Little Surprises (Interactive Gift Selection) */}
+          <LittleSurprisesSection />
 
-          {/* SECTION 05: Our Little Story Timeline (Memoir) */}
+          {/* CHAPTER 05: Our Memories (Photo Gallery & Chronology Memoir) */}
+          <GallerySection />
           <StoryTimeline />
 
-          {/* SECTION 06: A Letter From Tanvir (Manuscript) */}
+          {/* CHAPTER 06: From Tanvir's Heart (Love Letter Manuscript) */}
           <LoveLetterSection />
 
-          {/* SECTION 08: Hidden Love Messages (Reliquary) */}
-          <HiddenMessages />
-
-          {/* SECTION 09: Special Interactive Pavilions */}
-          <PavilionsSection />
-
-          {/* SECTION 10: Final Surprise Gift (Epilogue) */}
+          {/* CHAPTER 07: The Final Surprise (Theatrical Finale & Warm Hug) */}
           <GiftSection />
 
           {/* Floating Scroll-to-Top Button */}

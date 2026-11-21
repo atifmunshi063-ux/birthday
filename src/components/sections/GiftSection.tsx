@@ -52,18 +52,21 @@ export default function GiftSection() {
   const triggerVirtualHug = () => {
     setShowHugAnimation(true);
     if (romanticAudio) {
-      romanticAudio.playWhisperChime();
+      romanticAudio.playCinematicSweep();
+      setTimeout(() => {
+        romanticAudio?.playWhisperChime();
+      }, 350);
     }
     confetti({
-      particleCount: 70,
-      spread: 75,
+      particleCount: 85,
+      spread: 80,
       origin: { y: 0.7 },
-      colors: ["#fb7185", "#C6A56A", "#fff"],
+      colors: ["#fb7185", "#C6A56A", "#fff", "#461426"],
     });
 
     setTimeout(() => {
       setShowHugAnimation(false);
-    }, 4500);
+    }, 5500);
   };
 
   return (
@@ -81,9 +84,9 @@ export default function GiftSection() {
           <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>EPILOGUE</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>CHAPTER VI</span>
+            <span>CHAPTER 07</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>THE ATELIER GIFT</span>
+            <span>THE FINAL SURPRISE</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#F4EDE1]">
@@ -264,17 +267,32 @@ export default function GiftSection() {
 
             {/* Hug Animation Modal / Float */}
             {showHugAnimation && (
-              <div className="mt-4 p-4 border border-[#C6A56A]/40 bg-[#210912] rounded-lg animate-fade-in space-y-2">
-                <div className="flex items-center justify-center gap-3">
-                  <span className="text-3xl animate-bounce">🐧</span>
-                  <span className="text-2xl text-[#C6A56A] animate-pulse">❤️</span>
-                  <span className="text-3xl animate-bounce" style={{ animationDelay: "0.2s" }}>🐧</span>
+              <div className="mt-4 p-5 border border-[#C6A56A]/50 bg-gradient-to-b from-[#210912] to-[#15060E] rounded-xl animate-fade-in space-y-3 shadow-2xl border-l-4 border-l-[#C6A56A]">
+                <div className="flex items-center justify-center gap-4 py-2">
+                  {/* Tanvir Penguin Avatar */}
+                  <div className="flex flex-col items-center">
+                    <span className="text-4xl animate-penguin-float inline-block">🐧</span>
+                    <span className="text-[9px] font-sans uppercase text-[#C6A56A] font-semibold mt-1">
+                      Tanvir (Bow Tie &amp; Pin)
+                    </span>
+                  </div>
+
+                  <span className="text-3xl text-[#C6A56A] animate-pulse">❤️</span>
+
+                  {/* Subhana Penguin Avatar */}
+                  <div className="flex flex-col items-center">
+                    <span className="text-4xl animate-penguin-tilt inline-block">🐧</span>
+                    <span className="text-[9px] font-sans uppercase text-[#D5A1A9] font-semibold mt-1">
+                      Subhana (Ribbon &amp; Flower)
+                    </span>
+                  </div>
                 </div>
-                <p className="font-handwriting text-xl text-[#F4EDE1] font-bold">
+
+                <p className="font-handwriting text-2xl sm:text-3xl text-[#F4EDE1] font-bold">
                   Wrapped tightly in Tanvir&apos;s warmest hug!
                 </p>
-                <p className="text-[11px] font-serif italic text-[#D5A1A9]">
-                  &ldquo;No distance or cold winter can ever diminish the warmth my heart holds for you.&rdquo;
+                <p className="text-xs font-serif italic text-[#D5A1A9] leading-relaxed max-w-md mx-auto">
+                  &ldquo;No distance, quiet night, or cold winter can ever diminish the eternal warmth my heart holds for you, Subhana. You are loved beyond words.&rdquo;
                 </p>
               </div>
             )}

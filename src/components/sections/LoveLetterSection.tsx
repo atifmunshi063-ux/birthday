@@ -49,6 +49,11 @@ export default function LoveLetterSection() {
     setCurrentParagraphIndex(0);
     setCurrentCharIndex(0);
     setIsTypingComplete(false);
+
+    // Play soft realistic paper unfolding sound
+    if (romanticAudio) {
+      romanticAudio.playPaperRustle();
+    }
   };
 
   const handleCloseEnvelope = () => {
@@ -56,6 +61,10 @@ export default function LoveLetterSection() {
     setIsDelivering(false);
     setIsTypingComplete(false);
     setDisplayedParagraphs([]);
+
+    if (romanticAudio) {
+      romanticAudio.playPaperRustle();
+    }
   };
 
   const handleSkipTyping = () => {
@@ -112,9 +121,9 @@ export default function LoveLetterSection() {
           <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>CORRESPONDENCE</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>CHAPTER IV</span>
+            <span>CHAPTER 06</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>PRIVATE MANUSCRIPT</span>
+            <span>FROM TANVIR&apos;S HEART</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#F4EDE1]">

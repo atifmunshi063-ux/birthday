@@ -127,7 +127,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
           {/* Chapter Metadata */}
           <div className="flex items-center gap-3">
             <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
-              CHAPTER I · THE THRESHOLD
+              CHAPTER 01 · THE SECRET
             </span>
             <span className="h-[1px] w-12 bg-[#C6A56A]/30" />
             <span className="text-[10px] font-sans tracking-[0.2em] uppercase text-[#D5A1A9]/70">

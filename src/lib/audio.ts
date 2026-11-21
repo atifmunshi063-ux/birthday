@@ -314,6 +314,101 @@ class RomanticAudioEngine {
       osc.stop(now + idx * 0.09 + 1.4);
     });
   }
+
+  public playButtonFeedback() {
+    this.initContext();
+    if (!this.ctx || !this.sfxGain) return;
+    if (this.ctx.state === "suspended") this.ctx.resume();
+
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(600, now);
+    osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  public playPaperRustle() {
+    this.initContext();
+    if (!this.ctx || !this.sfxGain) return;
+    if (this.ctx.state === "suspended") this.ctx.resume();
+
+    const now = this.ctx.currentTime;
+    // Acoustic paper friction simulation using layered noise burst
+    [520, 780, 1040].forEach((freq, idx) => {
+      const osc = this.ctx!.createOscillator();
+      const gain = this.ctx!.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.03);
+
+      gain.gain.setValueAtTime(0.06, now + idx * 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.18);
+
+      osc.connect(gain);
+      gain.connect(this.sfxGain!);
+
+      osc.start(now + idx * 0.03);
+      osc.stop(now + idx * 0.03 + 0.18);
+    });
+  }
+
+  public playCinematicSweep() {
+    this.initContext();
+    if (!this.ctx || !this.sfxGain) return;
+    if (this.ctx.state === "suspended") this.ctx.resume();
+
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(140, now);
+    osc.frequency.exponentialRampToValueAtTime(420, now + 0.9);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.12, now + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+
+    osc.start(now);
+    osc.stop(now + 1.2);
+  }
+
+  public playBoxOpenSound() {
+    this.initContext();
+    if (!this.ctx || !this.sfxGain) return;
+    if (this.ctx.state === "suspended") this.ctx.resume();
+
+    const now = this.ctx.currentTime;
+    [392, 523.25, 659.25, 783.99].forEach((freq, idx) => {
+      const osc = this.ctx!.createOscillator();
+      const gain = this.ctx!.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+      gain.gain.setValueAtTime(0, now + idx * 0.06);
+      gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.06 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.8);
+
+      osc.connect(gain);
+      gain.connect(this.sfxGain!);
+
+      osc.start(now + idx * 0.06);
+      osc.stop(now + idx * 0.06 + 0.8);
+    });
+  }
 }
 
 export const romanticAudio = typeof window !== "undefined" ? new RomanticAudioEngine() : null;

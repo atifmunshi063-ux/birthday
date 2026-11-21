@@ -198,9 +198,9 @@ export default function GallerySection() {
           <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>EXHIBITION</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>CHAPTER II</span>
+            <span>CHAPTER 05</span>
             <span className="text-[#C6A56A]/40">·</span>
-            <span>VISUAL RETROSPECTIVE</span>
+            <span>OUR MEMORIES</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#F4EDE1]">
