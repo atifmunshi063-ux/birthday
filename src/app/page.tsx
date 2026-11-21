@@ -10,6 +10,7 @@ import GallerySection from "@/components/sections/GallerySection";
 import StoryTimeline from "@/components/sections/StoryTimeline";
 import LoveLetterSection from "@/components/sections/LoveLetterSection";
 import GiftSection from "@/components/sections/GiftSection";
+import SecretRoomModal from "@/components/secret-room/SecretRoomModal";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import CustomCursor from "@/components/ui/CustomCursor";
 import RosePetalsCanvas from "@/components/ambient/RosePetalsCanvas";
@@ -24,6 +25,7 @@ export default function Home() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [activeSection, setActiveSection] = useState("welcome");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [secretRoomOpen, setSecretRoomOpen] = useState(false);
 
   // Check existing session and intro status on mount
   useEffect(() => {
@@ -203,8 +205,18 @@ export default function Home() {
                 ))}
               </nav>
 
-              {/* Right Controls: Replay Intro, Lock & Mobile Trigger */}
-              <div className="flex items-center gap-3">
+              {/* Right Controls: Secret Room, Replay Intro, Lock & Mobile Trigger */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                <button
+                  onClick={() => setSecretRoomOpen(true)}
+                  className="flex min-h-[32px] items-center gap-1.5 border border-[#E5C78A]/60 bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#F4EDE1] hover:border-[#E5C78A] hover:brightness-110 transition-all shadow-sm"
+                  aria-label="Secret Room 🔒"
+                  title="Open Secret Couple Challenge Room"
+                >
+                  <Lock className="h-3 w-3 text-[#E5C78A]" />
+                  <span>Secret Room 🔒</span>
+                </button>
+
                 <button
                   onClick={handleReplayIntro}
                   className="hidden sm:flex min-h-[32px] items-center gap-1.5 border border-[#C6A56A]/30 bg-[#15060E] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#C6A56A] hover:border-[#C6A56A] hover:bg-[#210912] transition-colors"
@@ -257,8 +269,18 @@ export default function Home() {
                 ))}
 
                 <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setSecretRoomOpen(true);
+                  }}
+                  className="block w-full text-left py-2 px-3 text-xs font-serif text-[#E5C78A] border-t border-[#C6A56A]/20 mt-3 pt-3 font-semibold"
+                >
+                  🔒 Open Secret Couple Room 🎮
+                </button>
+
+                <button
                   onClick={handleReplayIntro}
-                  className="block w-full text-left py-2 px-3 text-xs font-serif text-[#C6A56A] border-t border-[#C6A56A]/20 mt-3 pt-3"
+                  className="block w-full text-left py-2 px-3 text-xs font-serif text-[#C6A56A] mt-1"
                 >
                   ▶ Replay Prologue Introduction
                 </button>
@@ -284,6 +306,12 @@ export default function Home() {
 
           {/* CHAPTER 07: The Final Surprise (Theatrical Finale & Warm Hug) */}
           <GiftSection />
+
+          {/* Secret Couple Challenge Room Modal */}
+          <SecretRoomModal
+            isOpen={secretRoomOpen}
+            onClose={() => setSecretRoomOpen(false)}
+          />
 
           {/* Floating Scroll-to-Top Button */}
           {showScrollTop && (
