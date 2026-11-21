@@ -25,7 +25,7 @@ export default function StoryTimeline() {
   return (
     <section
       id="story"
-      className="relative min-h-screen w-full bg-gradient-to-b from-[#19030e] via-[#260515] to-[#16020c] px-4 py-20 sm:py-24 text-white"
+      className="relative min-h-screen w-full bg-gradient-to-b from-[#19030e] via-[#260515] to-[#16020c] px-4 py-20 sm:py-28 text-white"
     >
       {/* Background glow */}
       <div
@@ -36,7 +36,7 @@ export default function StoryTimeline() {
       <div className="relative z-10 mx-auto max-w-5xl space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="text-center space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg">
+          <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg animate-fade-in">
             <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
             <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-rose-200">
               Scrapbook of Memories
@@ -55,8 +55,8 @@ export default function StoryTimeline() {
 
         {/* Central Romantic Timeline Line */}
         <div className="relative">
-          {/* Vertical Golden Vine */}
-          <div className="absolute left-4 sm:left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-gradient-to-b from-rose-500/20 via-amber-400/60 to-rose-500/20" />
+          {/* Vertical Golden Vine with Animated Gradient */}
+          <div className="absolute left-4 sm:left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-gradient-to-b from-rose-500/20 via-amber-400/80 to-rose-500/20 shadow-[0_0_10px_rgba(251,191,36,0.6)]" />
 
           {/* Timeline Cards */}
           <div className="space-y-8 sm:space-y-12">
@@ -71,29 +71,29 @@ export default function StoryTimeline() {
                     isEven ? "sm:flex-row-reverse" : ""
                   } gap-6 sm:gap-8`}
                 >
-                  {/* Timeline Node Marker */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 border-amber-400 bg-gradient-to-tr from-[#38081f] to-[#1f0511] shadow-[0_0_20px_rgba(212,175,55,0.6)] z-20">
+                  {/* Timeline Node Marker with Golden Aura */}
+                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-amber-300 bg-gradient-to-tr from-[#410925] to-[#1f0511] shadow-[0_0_20px_rgba(212,175,55,0.7)] z-20 transition-transform duration-300 hover:scale-125">
                     {renderIcon(item.icon)}
                   </div>
 
                   {/* Card Content */}
                   <div
                     className={`ml-10 sm:ml-0 w-[calc(100%-2.5rem)] sm:w-[calc(50%-2.5rem)] ${
-                      isMilestone ? "scale-[1.01] sm:scale-[1.02]" : ""
+                      isMilestone ? "scale-[1.01] sm:scale-[1.03]" : ""
                     }`}
                   >
                     <div
                       className={`group relative overflow-hidden rounded-3xl p-5 sm:p-7 shadow-xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 ${
                         isMilestone
-                          ? "border-2 border-amber-400/80 bg-gradient-to-b from-[#410925]/90 to-[#220413]/90 shadow-[0_15px_45px_rgba(212,175,55,0.3)] hover:border-amber-300"
+                          ? "border-2 border-amber-400 bg-gradient-to-b from-[#460b29]/95 to-[#240414]/95 shadow-[0_15px_45px_rgba(212,175,55,0.35)] hover:border-amber-300 hover:shadow-[0_20px_55px_rgba(251,191,36,0.5)]"
                           : "border border-rose-900/60 bg-[#280718]/80 hover:border-rose-400/50"
                       }`}
                     >
-                      {/* Wax Seal Badge for the Landmark Milestone */}
+                      {/* Wax Seal Badge for Landmark Milestone */}
                       {isMilestone && (
-                        <div className="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-1 sm:gap-1.5 rounded-full border border-amber-400/50 bg-rose-950/80 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-serif text-amber-200">
-                          <Sparkles className="h-3 w-3 text-amber-300" />
-                          <span>Special Milestone</span>
+                        <div className="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-1 sm:gap-1.5 rounded-full border border-amber-400/60 bg-rose-950/90 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-serif text-amber-200 shadow-md">
+                          <Sparkles className="h-3 w-3 text-amber-300 animate-spin" />
+                          <span>Our Eternal Milestone</span>
                         </div>
                       )}
 
@@ -111,7 +111,7 @@ export default function StoryTimeline() {
                       <h3
                         className={`font-serif text-lg sm:text-2xl font-bold mb-2 sm:mb-3 ${
                           isMilestone
-                            ? "text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-amber-100"
+                            ? "text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-amber-100 drop-shadow-[0_0_10px_rgba(251,191,36,0.4)]"
                             : "text-rose-100"
                         }`}
                       >
@@ -125,15 +125,15 @@ export default function StoryTimeline() {
 
                       {/* Scrapbook Handwritten Quote */}
                       {item.quote && (
-                        <div className="rounded-2xl border-l-2 border-amber-400 bg-black/30 p-3 sm:p-3.5 italic text-[11px] sm:text-xs font-serif text-amber-200/90 leading-relaxed">
+                        <div className="rounded-2xl border-l-2 border-amber-400 bg-black/40 p-3 sm:p-3.5 italic text-[11px] sm:text-xs font-serif text-amber-200/95 leading-relaxed">
                           &ldquo;{item.quote}&rdquo;
                         </div>
                       )}
 
                       {/* Stamped Date seal */}
                       {item.dateStr && (
-                        <div className="mt-3 sm:mt-4 flex items-center justify-end gap-1.5 text-[11px] sm:text-xs text-rose-300/60 font-sans">
-                          <Calendar className="h-3.5 w-3.5" />
+                        <div className="mt-3 sm:mt-4 flex items-center justify-end gap-1.5 text-[11px] sm:text-xs text-rose-300/70 font-sans">
+                          <Calendar className="h-3.5 w-3.5 text-amber-400" />
                           <span>{item.dateStr}</span>
                         </div>
                       )}
@@ -146,11 +146,11 @@ export default function StoryTimeline() {
         </div>
 
         {/* Milestone callout bar */}
-        <div className="rounded-3xl border border-amber-500/40 bg-gradient-to-r from-[#32081d] via-[#480c29] to-[#250516] p-5 sm:p-6 text-center shadow-xl">
-          <p className="font-serif text-sm sm:text-lg text-amber-200 font-medium">
+        <div className="rounded-3xl border border-amber-500/50 bg-gradient-to-r from-[#32081d] via-[#480c29] to-[#250516] p-5 sm:p-7 text-center shadow-2xl">
+          <p className="font-serif text-sm sm:text-xl text-amber-200 font-medium tracking-wide">
             &ldquo;{SITE_CONFIG.dates.relationshipMilestoneText}&rdquo;
           </p>
-          <p className="mt-1 text-[11px] sm:text-xs text-rose-200/70 font-sans">
+          <p className="mt-1.5 text-[11px] sm:text-xs text-rose-200/80 font-sans">
             Held in my heart forever and always • Tanvir ❤️ Subhana
           </p>
         </div>

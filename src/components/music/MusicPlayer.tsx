@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Volume2, VolumeX, Play, Pause, Music, Sparkles } from "lucide-react";
+import { Volume2, VolumeX, Play, Pause, Music, Sparkles, Disc } from "lucide-react";
 import { romanticAudio } from "@/lib/audio";
 import { SITE_CONFIG } from "@/config/content";
 
@@ -75,12 +75,13 @@ export default function MusicPlayer() {
         <div
           role="region"
           aria-label="Romantic Music Controls"
-          className="mr-2 sm:mr-3 flex flex-col gap-2.5 sm:gap-3 rounded-2xl border border-amber-500/30 bg-[#1f0612]/95 p-3.5 sm:p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 w-64 sm:w-72 max-w-[calc(100vw-5rem)]"
+          className="mr-2 sm:mr-3 flex flex-col gap-3 rounded-2xl border border-amber-500/40 bg-[#1f0612]/95 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 w-64 sm:w-72 max-w-[calc(100vw-5rem)]"
         >
+          {/* Header */}
           <div className="flex items-center justify-between border-b border-rose-900/40 pb-2">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-amber-300/80 font-medium">
+              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-amber-300/80 font-medium font-serif">
                 Love Soundtrack
               </span>
             </div>
@@ -93,15 +94,34 @@ export default function MusicPlayer() {
             </button>
           </div>
 
-          <div>
-            <p className="text-xs sm:text-sm font-serif font-semibold text-rose-100 truncate">
-              {SITE_CONFIG.music.trackTitle}
-            </p>
-            <p className="text-[11px] text-rose-300/70">{SITE_CONFIG.music.artist}</p>
+          {/* Animated Vinyl Record Graphic */}
+          <div className="flex items-center gap-3.5 py-1">
+            <div
+              className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-black via-neutral-900 to-black p-1 shadow-lg border border-neutral-700 ${
+                isPlaying ? "animate-spin-slow" : ""
+              }`}
+            >
+              {/* Concentric Grooves */}
+              <div className="h-full w-full rounded-full border border-neutral-800 flex items-center justify-center">
+                <div className="h-10 w-10 rounded-full border border-neutral-700/60 flex items-center justify-center">
+                  {/* Gold Center Label */}
+                  <div className="h-5 w-5 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center shadow-inner">
+                    <div className="h-1.5 w-1.5 rounded-full bg-black" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="overflow-hidden">
+              <p className="text-xs sm:text-sm font-serif font-semibold text-rose-100 truncate">
+                {SITE_CONFIG.music.trackTitle}
+              </p>
+              <p className="text-[11px] text-rose-300/70">{SITE_CONFIG.music.artist}</p>
+            </div>
           </div>
 
-          {/* Animated sound wave bars */}
-          <div className="flex items-end justify-center gap-1.5 h-8 sm:h-10 py-1 bg-black/30 rounded-lg px-3">
+          {/* Minimal Waveform Visualizer */}
+          <div className="flex items-end justify-center gap-1.5 h-8 py-1 bg-black/40 rounded-lg px-3">
             {visualizerBars.map((height, i) => (
               <span
                 key={i}
@@ -142,7 +162,7 @@ export default function MusicPlayer() {
         </div>
       )}
 
-      {/* Main floating pill button */}
+      {/* Main floating pill button with rotating vinyl icon */}
       <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-amber-500/40 bg-gradient-to-r from-[#2c0817] via-[#3a0a1f] to-[#1f0511] p-1.5 shadow-[0_8px_30px_rgba(244,63,94,0.35)] backdrop-blur-xl">
         <button
           onClick={handleTogglePlay}
@@ -158,14 +178,18 @@ export default function MusicPlayer() {
 
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 text-xs font-serif text-rose-100 hover:text-amber-200 transition-colors focus-visible:outline-none"
+          className="flex items-center gap-2 px-2.5 sm:px-3 py-1 text-xs font-serif text-rose-100 hover:text-amber-200 transition-colors focus-visible:outline-none"
           aria-label="Toggle music controller panel"
         >
-          <Music
-            className={`h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-300 transition-transform ${
-              isPlaying ? "animate-bounce" : ""
+          {/* Mini Rotating Vinyl */}
+          <div
+            className={`flex h-4 w-4 items-center justify-center rounded-full bg-neutral-900 border border-amber-400/60 text-amber-300 ${
+              isPlaying ? "animate-spin-slow" : ""
             }`}
-          />
+          >
+            <div className="h-1 w-1 rounded-full bg-amber-400" />
+          </div>
+
           <span className="hidden sm:inline-block max-w-[120px] truncate">
             {isPlaying ? "Playing Melody" : "Play Music"}
           </span>

@@ -19,10 +19,10 @@ export default function GiftSection() {
         romanticAudio.playGiftFanfare();
       }
 
-      // Fireworks style confetti explosion
-      const count = 220;
+      // Grand multi-directional fireworks confetti explosion
+      const count = 250;
       const defaults = {
-        origin: { y: 0.7 },
+        origin: { y: 0.65 },
         colors: ["#f43f5e", "#fb7185", "#d4af37", "#fef08a", "#ffffff"],
       };
 
@@ -34,28 +34,11 @@ export default function GiftSection() {
         });
       }
 
-      fire(0.25, {
-        spread: 26,
-        startVelocity: 55,
-      });
-      fire(0.2, {
-        spread: 60,
-      });
-      fire(0.35, {
-        spread: 100,
-        decay: 0.91,
-        scalar: 0.8,
-      });
-      fire(0.1, {
-        spread: 120,
-        startVelocity: 25,
-        decay: 0.92,
-        scalar: 1.2,
-      });
-      fire(0.1, {
-        spread: 120,
-        startVelocity: 45,
-      });
+      fire(0.25, { spread: 30, startVelocity: 60 });
+      fire(0.2, { spread: 65 });
+      fire(0.35, { spread: 110, decay: 0.91, scalar: 0.8 });
+      fire(0.1, { spread: 130, startVelocity: 30, decay: 0.92, scalar: 1.2 });
+      fire(0.1, { spread: 130, startVelocity: 50 });
     }
   };
 
@@ -66,7 +49,7 @@ export default function GiftSection() {
   return (
     <section
       id="gift"
-      className="relative min-h-screen w-full bg-gradient-to-b from-[#1a020d] via-[#240513] to-[#0d0107] px-4 py-20 sm:py-24 text-white"
+      className="relative min-h-screen w-full bg-gradient-to-b from-[#1a020d] via-[#240513] to-[#0d0107] px-4 py-20 sm:py-28 text-white"
     >
       {/* Background radial glow */}
       <div
@@ -74,10 +57,10 @@ export default function GiftSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl space-y-10 sm:space-y-12 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl space-y-10 sm:space-y-14 text-center">
         {/* Header */}
         <div className="space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg animate-fade-in">
             <Gift className="h-4 w-4 text-amber-300" />
             <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-amber-200">
               The Grand Finale
@@ -85,7 +68,7 @@ export default function GiftSection() {
             <Sparkles className="h-4 w-4 text-amber-300" />
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2">
+          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2 drop-shadow-[0_0_30px_rgba(244,63,94,0.5)]">
             {gift.sectionHeading}
           </h2>
 
@@ -95,13 +78,13 @@ export default function GiftSection() {
         </div>
 
         {/* 3D GIFT BOX PRESENTATION */}
-        <div className="relative mx-auto max-w-lg py-2 sm:py-4">
+        <div className="relative mx-auto max-w-lg py-2 sm:py-4 perspective-1000">
           {!isOpened ? (
             /* CLOSED 3D GIFT BOX */
             <div className="space-y-6 sm:space-y-8">
               <div
                 onClick={handleOpenGift}
-                className="group relative mx-auto flex h-56 w-56 sm:h-64 sm:w-64 cursor-pointer flex-col items-center justify-center transition-all duration-500 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-3xl"
+                className="group relative mx-auto flex h-60 w-60 sm:h-64 sm:w-64 cursor-pointer flex-col items-center justify-center transition-all duration-500 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-3xl"
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -110,19 +93,19 @@ export default function GiftSection() {
                 aria-label="Open your birthday gift box"
               >
                 {/* Glowing Aura Ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500/20 to-rose-500/30 blur-2xl group-hover:scale-125 transition-transform duration-500" />
+                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500/25 to-rose-500/35 blur-2xl group-hover:scale-125 transition-transform duration-500" />
 
                 {/* Gift Box Lid with Satin Bow */}
-                <div className="relative z-20 flex flex-col items-center">
+                <div className="relative z-20 flex flex-col items-center transition-transform duration-500 group-hover:-translate-y-1">
                   {/* Satin Bow */}
                   <div className="flex items-center -mb-2 z-30">
-                    <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-full border-2 border-amber-300 bg-gradient-to-br from-amber-300 to-amber-500 shadow-md rotate-[-25deg]" />
+                    <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-full border-2 border-amber-300 bg-gradient-to-br from-amber-300 to-amber-500 shadow-md rotate-[-25deg] animate-pulse" />
                     <div className="h-4 w-4 sm:h-5 sm:w-5 rounded-full bg-amber-400 border border-amber-200 z-10 -mx-1" />
-                    <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-full border-2 border-amber-300 bg-gradient-to-bl from-amber-300 to-amber-500 shadow-md rotate-[25deg]" />
+                    <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-full border-2 border-amber-300 bg-gradient-to-bl from-amber-300 to-amber-500 shadow-md rotate-[25deg] animate-pulse" />
                   </div>
 
-                  {/* Lid Rect */}
-                  <div className="relative h-12 w-44 sm:h-14 sm:w-52 rounded-t-xl border-2 border-amber-400/80 bg-gradient-to-r from-[#6e133d] via-[#8e194e] to-[#6e133d] shadow-lg flex items-center justify-center overflow-hidden">
+                  {/* Lid Rect with 3D drop shadow */}
+                  <div className="relative h-12 w-44 sm:h-14 sm:w-52 rounded-t-xl border-2 border-amber-400/80 bg-gradient-to-r from-[#6e133d] via-[#8e194e] to-[#6e133d] shadow-[0_8px_20px_rgba(0,0,0,0.5)] flex items-center justify-center overflow-hidden">
                     {/* Vertical golden ribbon strip */}
                     <div className="h-full w-7 sm:w-8 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 border-x border-amber-500 shadow-sm" />
                   </div>
@@ -150,10 +133,10 @@ export default function GiftSection() {
               </div>
             </div>
           ) : (
-            /* OPENED GIFT REVEAL */
+            /* OPENED GIFT REVEAL WITH ASCENDING HEART */
             <div className="space-y-6 sm:space-y-8 animate-fade-in">
-              {/* Ascending Heart Animation */}
-              <div className="mx-auto flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border-2 border-amber-400 bg-gradient-to-tr from-rose-700 via-rose-500 to-amber-500 shadow-[0_0_50px_rgba(244,63,94,0.8)] animate-bounce">
+              {/* Ascending Radiant Heart */}
+              <div className="mx-auto flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border-2 border-amber-300 bg-gradient-to-tr from-rose-700 via-rose-500 to-amber-500 shadow-[0_0_50px_rgba(244,63,94,0.9)] animate-bounce">
                 <Heart className="h-10 w-10 sm:h-12 sm:w-12 fill-white text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]" />
               </div>
 

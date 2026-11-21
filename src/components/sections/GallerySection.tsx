@@ -1,9 +1,107 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { Camera, ChevronLeft, ChevronRight, X, Heart, Sparkles, PlusCircle, ZoomIn, ZoomOut } from "lucide-react";
 import { SITE_CONFIG, GalleryPhoto } from "@/config/content";
+
+function PolaroidCard({
+  photo,
+  index,
+  onClick,
+}: {
+  photo: GalleryPhoto;
+  index: number;
+  onClick: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [transformStyle, setTransformStyle] = useState("");
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = ((y - centerY) / centerY) * -8;
+    const rotateY = ((x - centerX) / centerX) * 8;
+
+    setTransformStyle(
+      `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`
+    );
+  };
+
+  const handleMouseLeave = () => {
+    setTransformStyle("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onClick={onClick}
+      style={{
+        transform: transformStyle,
+        transition: "transform 0.15s ease-out",
+      }}
+      className="group relative cursor-pointer rounded-2xl bg-gradient-to-b from-[#2e081c] to-[#1c0411] p-3.5 sm:p-4 shadow-[0_15px_35px_rgba(0,0,0,0.6)] border border-amber-400/30 transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(244,63,94,0.4)] hover:border-amber-400/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") onClick();
+      }}
+      aria-label={`Open photo: ${photo.title}`}
+    >
+      {/* Decorative Gold Washi Tape on top */}
+      <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 h-4 w-16 bg-gradient-to-r from-amber-300/80 via-yellow-200/90 to-amber-300/80 rotate-[-2deg] rounded-sm shadow-sm z-20 opacity-80 group-hover:opacity-100 transition-opacity" />
+
+      {/* Image Container */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40">
+        <Image
+          src={photo.url}
+          alt={photo.title}
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-108"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading="lazy"
+        />
+
+        {/* Romantic vignette overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1b030e] via-transparent to-black/20 opacity-70 group-hover:opacity-40 transition-opacity" />
+
+        {/* Tag Badge */}
+        {photo.tag && (
+          <span className="absolute top-3 left-3 rounded-full border border-amber-400/50 bg-black/60 px-2.5 py-0.5 text-[10px] font-serif text-amber-200 backdrop-blur-md">
+            {photo.tag}
+          </span>
+        )}
+
+        {/* Date badge */}
+        {photo.date && (
+          <span className="absolute top-3 right-3 rounded-full bg-rose-950/80 px-2 py-0.5 text-[9px] font-sans text-rose-200 backdrop-blur-md">
+            {photo.date}
+          </span>
+        )}
+      </div>
+
+      {/* Polaroid Title & Handwritten Caption */}
+      <div className="pt-4 pb-2 px-1 text-center space-y-1">
+        <div className="flex items-center justify-center gap-1.5">
+          <h3 className="font-serif text-base sm:text-lg font-bold text-amber-200 group-hover:text-amber-100 transition-colors">
+            {photo.title}
+          </h3>
+          <Sparkles className="h-3.5 w-3.5 text-amber-300 opacity-60 group-hover:opacity-100 transition-opacity" />
+        </div>
+        <p className="font-handwriting text-base sm:text-lg text-rose-200/90 leading-tight line-clamp-2">
+          &ldquo;{photo.caption}&rdquo;
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function GallerySection() {
   const [photos] = useState<GalleryPhoto[]>(SITE_CONFIG.gallery.photos);
@@ -67,9 +165,9 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative min-h-screen w-full bg-gradient-to-b from-[#17030b] via-[#240614] to-[#19030e] px-4 py-20 sm:py-24 text-white"
+      className="relative min-h-screen w-full bg-gradient-to-b from-[#17030b] via-[#240614] to-[#19030e] px-4 py-20 sm:py-28 text-white"
     >
-      <div className="relative z-10 mx-auto max-w-6xl space-y-10 sm:space-y-12">
+      <div className="relative z-10 mx-auto max-w-6xl space-y-10 sm:space-y-14">
         {/* Section Pill & Title */}
         <div className="text-center space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg">
@@ -114,97 +212,21 @@ export default function GallerySection() {
 
         {/* SINGLE PHOTO CASE */}
         {photos.length === 1 && (
-          <div className="mx-auto max-w-lg">
-            <div
-              onClick={() => setSelectedIndex(0)}
-              className="group relative cursor-pointer overflow-hidden rounded-3xl border-2 border-amber-400/60 bg-[#280717]/90 shadow-2xl transition-all duration-500 hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-amber-300"
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setSelectedIndex(0);
-              }}
-              aria-label={`Open photo ${photos[0].title}`}
-            >
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-black/40">
-                <Image
-                  src={photos[0].url}
-                  alt={photos[0].title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, 500px"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1b030e] via-transparent to-black/20" />
-              </div>
-              <div className="p-6 text-center space-y-2">
-                <h3 className="font-serif text-xl font-bold text-amber-200">
-                  {photos[0].title}
-                </h3>
-                <p className="text-xs sm:text-sm text-rose-200/80 font-sans">
-                  {photos[0].caption}
-                </p>
-              </div>
-            </div>
+          <div className="mx-auto max-w-md">
+            <PolaroidCard photo={photos[0]} index={0} onClick={() => setSelectedIndex(0)} />
           </div>
         )}
 
-        {/* MULTIPLE PHOTOS CASE (MASONRY / EDITORIAL GRID) */}
+        {/* MULTIPLE PHOTOS CASE (3D POLAROID SCRAPBOOK GRID) */}
         {photos.length > 1 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {photos.map((photo, index) => (
-              <div
+              <PolaroidCard
                 key={photo.id}
+                photo={photo}
+                index={index}
                 onClick={() => setSelectedIndex(index)}
-                className="group relative cursor-pointer overflow-hidden rounded-3xl border border-rose-900/60 bg-[#280717]/80 shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-amber-400/60 hover:shadow-[0_15px_40px_rgba(244,63,94,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setSelectedIndex(index);
-                }}
-                aria-label={`Open photo ${photo.title}`}
-              >
-                {/* Image Container */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-black/40">
-                  <Image
-                    src={photo.url}
-                    alt={photo.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    loading="lazy"
-                  />
-
-                  {/* Vignette overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1b030e] via-transparent to-black/20 opacity-80 group-hover:opacity-50 transition-opacity" />
-
-                  {/* Tag Badge */}
-                  {photo.tag && (
-                    <span className="absolute top-3 sm:top-4 left-3 sm:left-4 rounded-full border border-amber-400/40 bg-black/60 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-serif text-amber-200 backdrop-blur-md">
-                      {photo.tag}
-                    </span>
-                  )}
-
-                  {/* Date badge */}
-                  {photo.date && (
-                    <span className="absolute top-3 sm:top-4 right-3 sm:right-4 rounded-full bg-rose-950/70 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-sans text-rose-200 backdrop-blur-md">
-                      {photo.date}
-                    </span>
-                  )}
-                </div>
-
-                {/* Caption & Title */}
-                <div className="p-4 sm:p-5 space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-rose-100 group-hover:text-amber-200 transition-colors">
-                      {photo.title}
-                    </h3>
-                    <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-400/50 group-hover:text-amber-300 transition-colors" />
-                  </div>
-                  <p className="text-xs text-rose-200/70 font-sans line-clamp-2 leading-relaxed">
-                    {photo.caption}
-                  </p>
-                </div>
-              </div>
+              />
             ))}
           </div>
         )}
@@ -234,7 +256,7 @@ export default function GallerySection() {
                 <code className="text-amber-300">gallery.photos</code> array with your titles, captions, and file paths.
               </p>
               <p className="text-rose-300/70 italic">
-                The gallery automatically adapts to zero, one, or any number of photos with full lightbox preview!
+                The gallery automatically adapts to zero, one, or any number of photos with 3D tilt effects and lightbox preview!
               </p>
             </div>
           )}

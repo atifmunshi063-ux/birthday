@@ -31,6 +31,23 @@
   font-family: var(--font-handwriting), "Dancing Script", "Caveat", "Brush Script MT", cursive;
 }
 
+/* 3D Transform Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
 /* Custom Rose-Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -79,6 +96,66 @@
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+/* Slow Vinyl Spin */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+/* Golden Starlight Shimmer */
+@keyframes shimmerText {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer-text {
+  background-size: 200% auto;
+  animation: shimmerText 6s linear infinite;
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(244, 63, 94, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.8));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Realistic Candle Flame Flicker */
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.08, 0.95) skewX(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.96, 1.05) skewX(-1.5deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(1.04, 0.98) skewX(0.8deg);
+    opacity: 1;
+  }
+}
+
+.animate-flicker {
+  animation: flicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
 }
 
 /* Accessible prefers-reduced-motion */

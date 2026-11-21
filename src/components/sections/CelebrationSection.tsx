@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
-import { Sparkles, Heart, Flame, RefreshCw } from "lucide-react";
+import { Sparkles, Heart, Flame, RefreshCw, ChevronDown } from "lucide-react";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
 
@@ -61,7 +61,7 @@ export default function CelebrationSection() {
 
       // Trigger grand celebratory confetti
       confetti({
-        particleCount: 130,
+        particleCount: 140,
         spread: 85,
         origin: { y: 0.65 },
         colors: ["#f43f5e", "#fb7185", "#d4af37", "#fef08a", "#ffffff"],
@@ -74,14 +74,14 @@ export default function CelebrationSection() {
 
   const triggerExtraConfetti = () => {
     confetti({
-      particleCount: 75,
+      particleCount: 80,
       angle: 60,
       spread: 60,
       origin: { x: 0 },
       colors: ["#f43f5e", "#fb7185", "#d4af37"],
     });
     confetti({
-      particleCount: 75,
+      particleCount: 80,
       angle: 120,
       spread: 60,
       origin: { x: 1 },
@@ -91,10 +91,17 @@ export default function CelebrationSection() {
 
   const showCelebrationMessage = isBirthdayReached || forceCelebration;
 
+  const scrollToNext = () => {
+    const nextEl = document.getElementById("gallery");
+    if (nextEl) {
+      nextEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       id="celebration"
-      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#1a030c] via-[#2a0616] to-[#17030b] px-4 py-20 sm:py-24 text-white"
+      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#1a030c] via-[#2a0616] to-[#17030b] px-4 py-20 sm:py-28 text-white flex flex-col justify-between"
     >
       {/* Decorative floating balloons in background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -103,20 +110,24 @@ export default function CelebrationSection() {
         <div className="absolute top-1/3 left-1/4 h-24 w-18 rounded-full bg-gradient-to-tr from-pink-500 to-rose-300 opacity-30" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl text-center space-y-10 sm:space-y-12">
+      <div className="relative z-10 mx-auto max-w-5xl text-center space-y-10 sm:space-y-14 my-auto">
         {/* Section Pill */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg">
-          <Sparkles className="h-4 w-4 text-amber-300" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg animate-fade-in">
+          <Sparkles className="h-4 w-4 text-amber-300 animate-pulse" />
           <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-rose-200">
             A Milestone Of Pure Love
           </span>
           <Heart className="h-4 w-4 text-rose-500 fill-rose-500" />
         </div>
 
-        {/* Section Heading */}
-        <div className="space-y-3 sm:space-y-4">
-          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2">
-            {SITE_CONFIG.celebrationSection.mainHeading}
+        {/* Cinematic Title with Staggered Word Reveal */}
+        <div className="space-y-4">
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2 drop-shadow-[0_0_35px_rgba(244,63,94,0.5)]">
+            <span className="inline-block transition-transform hover:scale-105 duration-300">HAPPY</span>{" "}
+            <span className="inline-block transition-transform hover:scale-105 duration-300">BIRTHDAY,</span>{" "}
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 transition-transform hover:scale-105 duration-300">
+              SUBHANA!
+            </span>
           </h2>
           <p className="mx-auto max-w-2xl text-xs sm:text-sm md:text-base font-sans text-rose-200/80 px-2 leading-relaxed">
             December 19th — The day the stars aligned to bring the sweetest soul into the world.
@@ -128,7 +139,7 @@ export default function CelebrationSection() {
           {!showCelebrationMessage ? (
             <div className="space-y-5 sm:space-y-6">
               <div className="flex items-center justify-center gap-2 text-amber-300 text-xs sm:text-sm font-serif">
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 animate-spin" />
                 <span>{SITE_CONFIG.celebrationSection.countdownTitle} (Asia/Kolkata)</span>
               </div>
 
@@ -142,7 +153,7 @@ export default function CelebrationSection() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center justify-center rounded-2xl border border-rose-500/20 bg-black/40 p-3 sm:p-4 shadow-inner"
+                    className="flex flex-col items-center justify-center rounded-2xl border border-rose-500/20 bg-black/40 p-3 sm:p-4 shadow-inner hover:border-amber-400/40 transition-colors"
                   >
                     <span className="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-amber-200">
                       {String(item.value).padStart(2, "0")}
@@ -201,7 +212,7 @@ export default function CelebrationSection() {
               : SITE_CONFIG.celebrationSection.cakeSubtitle}
           </p>
 
-          {/* Handcrafted Cake Illustration with interactive candles */}
+          {/* Handcrafted Cake with Realistic Candle Flames */}
           <div
             onClick={handleBlowCandles}
             className="group relative mx-auto flex h-60 w-60 sm:h-64 sm:w-64 cursor-pointer flex-col items-center justify-center rounded-3xl border border-rose-500/20 bg-gradient-to-b from-[#3d0b24]/40 to-transparent p-3 sm:p-4 transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
@@ -212,14 +223,14 @@ export default function CelebrationSection() {
             }}
             aria-label="Interactive birthday cake: click to blow out or light candles"
           >
-            {/* Candle Flames */}
+            {/* Candle Flames with realistic flicker */}
             <div className="flex gap-5 sm:gap-6 mb-1">
               {[0, 1, 2].map((idx) => (
                 <div key={idx} className="flex flex-col items-center">
                   {!candlesBlown ? (
-                    <div className="relative flex flex-col items-center">
-                      <div className="h-6 w-3 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_15px_rgba(251,191,36,0.9)] animate-pulse" />
-                      <Flame className="h-3.5 w-3.5 text-amber-300 -mt-2 animate-bounce" />
+                    <div className="relative flex flex-col items-center animate-flicker">
+                      <div className="h-6 w-3 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_15px_rgba(251,191,36,0.9)]" />
+                      <Flame className="h-3.5 w-3.5 text-amber-300 -mt-2" />
                     </div>
                   ) : (
                     <div className="h-6 w-2 flex flex-col items-center justify-center">
@@ -268,6 +279,17 @@ export default function CelebrationSection() {
             </span>
           </button>
         </div>
+      </div>
+
+      {/* Subtle Cinematic Scroll Down Indicator */}
+      <div className="relative z-10 pt-8 pb-4 text-center">
+        <button
+          onClick={scrollToNext}
+          className="inline-flex flex-col items-center gap-1 text-rose-300/60 hover:text-amber-200 transition-colors focus-visible:outline-none"
+        >
+          <span className="text-[11px] uppercase tracking-widest font-serif">Explore Memories</span>
+          <ChevronDown className="h-4 w-4 animate-bounce" />
+        </button>
       </div>
     </section>
   );

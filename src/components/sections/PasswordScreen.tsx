@@ -16,6 +16,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
   const [error, setError] = useState<string | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,23 +37,35 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
       if (res.ok && data.success) {
         setIsUnlocked(true);
 
-        // Sound chime
+        // Play romantic unlock chime
         if (romanticAudio) {
           romanticAudio.playUnlockChime();
         }
 
-        // Celebration explosion
-        confetti({
-          particleCount: 90,
-          spread: 75,
+        // Multi-stage celebratory confetti explosion
+        const count = 180;
+        const defaults = {
           origin: { y: 0.6 },
-          colors: ["#f43f5e", "#fb7185", "#d4af37", "#fef08a", "#ffe4e6"],
-        });
+          colors: ["#f43f5e", "#fb7185", "#d4af37", "#fef08a", "#ffffff"],
+        };
+
+        function fire(particleRatio: number, opts: confetti.Options) {
+          confetti({
+            ...defaults,
+            ...opts,
+            particleCount: Math.floor(count * particleRatio),
+          });
+        }
+
+        fire(0.3, { spread: 60, startVelocity: 45 });
+        fire(0.2, { spread: 100 });
+        fire(0.35, { spread: 120, decay: 0.91, scalar: 0.8 });
+        fire(0.15, { spread: 140, startVelocity: 35 });
 
         // Trigger transition to next screen after lock animation
         setTimeout(() => {
           onUnlockSuccess();
-        }, 1600);
+        }, 1800);
       } else {
         setError(data.error || "That secret key didn't work, my love. Please try again.");
       }
@@ -64,7 +77,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-gradient-to-b from-[#18030b] via-[#240613] to-[#120208] px-4 py-8 text-white">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#18030b] via-[#240613] to-[#120208] px-4 py-8 text-white">
       {/* Background radial glow */}
       <div
         className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-rose-900/25 blur-[120px]"
@@ -74,6 +87,13 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
         className="pointer-events-none absolute bottom-0 left-1/2 h-[450px] w-[600px] -translate-x-1/2 rounded-full bg-amber-600/15 blur-[140px]"
         aria-hidden="true"
       />
+
+      {/* Golden Expanding Shockwave upon Unlock */}
+      {isUnlocked && (
+        <div className="pointer-events-none fixed inset-0 z-30 flex items-center justify-center">
+          <div className="h-40 w-40 rounded-full bg-gradient-to-tr from-amber-400 via-yellow-200 to-rose-400 opacity-80 blur-xl animate-[ping_1.8s_ease-out_forwards]" />
+        </div>
+      )}
 
       {/* Decorative floral and romantic top badge */}
       <div className="mb-6 flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/40 px-4 py-1.5 backdrop-blur-md shadow-lg animate-fade-in">
@@ -86,25 +106,45 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
 
       {/* Card container */}
       <div className="relative z-10 w-full max-w-md rounded-3xl border border-rose-900/50 bg-[#280716]/85 p-6 sm:p-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-all duration-500">
-        {/* Animated Golden Lock */}
-        <div className="relative mx-auto mb-6 sm:mb-8 flex h-24 w-24 items-center justify-center">
+        {/* 3D Realistic Golden Lock */}
+        <div className="relative mx-auto mb-6 sm:mb-8 flex h-28 w-28 items-center justify-center perspective-1000">
           {/* Glowing Aura Ring */}
           <div
             className={`absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500/30 to-rose-500/30 blur-xl transition-all duration-700 ${
-              isUnlocked ? "scale-150 opacity-100 bg-amber-400/50" : "animate-pulse opacity-70"
+              isUnlocked ? "scale-150 opacity-100 bg-amber-400/60" : "animate-pulse opacity-70"
             }`}
           />
 
+          {/* 3D Golden Padlock SVG Container */}
           <div
-            className={`relative flex h-20 w-20 items-center justify-center rounded-2xl border border-amber-400/50 bg-gradient-to-b from-[#3d0b23] to-[#1f0511] shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all duration-700 ${
-              isUnlocked ? "rotate-6 scale-110 border-amber-300 shadow-[0_0_50px_rgba(212,175,55,0.8)]" : ""
+            className={`relative flex flex-col items-center justify-center transition-all duration-700 ${
+              isUnlocked ? "rotate-12 scale-110 drop-shadow-[0_0_35px_rgba(251,191,36,0.9)]" : ""
             }`}
           >
-            {isUnlocked ? (
-              <Unlock className="h-10 w-10 text-amber-300 animate-bounce" />
-            ) : (
-              <Lock className="h-10 w-10 text-amber-300 drop-shadow-[0_2px_10px_rgba(212,175,55,0.6)]" />
-            )}
+            {/* Shackle */}
+            <div
+              className={`h-12 w-14 rounded-t-full border-4 border-amber-300 transition-all duration-500 ${
+                isUnlocked
+                  ? "-translate-y-3.5 rotate-[-35deg] origin-top-left border-yellow-200"
+                  : "border-amber-400 shadow-sm"
+              }`}
+            />
+
+            {/* Lock Body */}
+            <div className="relative -mt-2 flex h-16 w-20 items-center justify-center rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-[#e2c974] via-[#c59b27] to-[#8d6910] shadow-[0_8px_25px_rgba(0,0,0,0.6)]">
+              {/* Inner bevel */}
+              <div className="flex h-12 w-16 items-center justify-center rounded-xl bg-gradient-to-b from-[#8f6e16] to-[#594206] shadow-inner">
+                {isUnlocked ? (
+                  <Sparkles className="h-6 w-6 text-amber-200 animate-spin" />
+                ) : (
+                  /* Glowing Keyhole */
+                  <div className="flex flex-col items-center">
+                    <div className="h-3 w-3 rounded-full bg-black shadow-[0_0_6px_rgba(251,191,36,0.8)]" />
+                    <div className="h-3 w-1.5 -mt-0.5 bg-black" />
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -119,7 +159,13 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
 
         {/* Password Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="relative">
+          <div
+            className={`relative rounded-2xl p-[1px] transition-all duration-300 ${
+              isInputFocused
+                ? "bg-gradient-to-r from-amber-400 via-rose-500 to-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.35)]"
+                : "bg-rose-500/30"
+            }`}
+          >
             <input
               type="password"
               value={password}
@@ -127,9 +173,11 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
                 setPassword(e.target.value);
                 if (error) setError(null);
               }}
+              onFocus={() => setIsInputFocused(true)}
+              onBlur={() => setIsInputFocused(false)}
               placeholder={SITE_CONFIG.passwordProtection.inputPlaceholder}
               disabled={isLoading || isUnlocked}
-              className="w-full min-h-[48px] rounded-2xl border border-rose-500/40 bg-black/40 px-4 py-3 sm:py-3.5 text-center text-sm font-medium text-rose-100 placeholder-rose-300/40 shadow-inner backdrop-blur-sm transition-all focus:border-amber-400 focus:bg-black/60 focus:outline-none focus:ring-2 focus:ring-amber-400/40 disabled:opacity-50"
+              className="w-full min-h-[48px] rounded-2xl bg-black/60 px-4 py-3 sm:py-3.5 text-center text-sm font-medium text-rose-100 placeholder-rose-300/40 shadow-inner backdrop-blur-sm transition-all focus:bg-black/80 focus:outline-none disabled:opacity-50"
               autoFocus
               aria-label="Secret password"
             />
