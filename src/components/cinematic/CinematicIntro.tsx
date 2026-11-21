@@ -90,9 +90,9 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
               <circle cx="50" cy="45" r="7" fill="#fbbf24" />
               <defs>
                 <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fb7185" />
-                  <stop offset="50%" stop-color="#f43f5e" />
-                  <stop offset="100%" stop-color="#be123c" />
+                  <stop offset="0%" stopColor="#fb7185" />
+                  <stop offset="50%" stopColor="#f43f5e" />
+                  <stop offset="100%" stopColor="#be123c" />
                 </linearGradient>
               </defs>
             </svg>
