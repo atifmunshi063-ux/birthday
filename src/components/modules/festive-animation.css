@@ -1,0 +1,405 @@
+/* Scoped Styles for Festive Birthday Gift Animation Module */
+.festive-anim-container {
+  --color-pink: #fdf2f4;
+  --color-white: #ffffff;
+  --color-black: #2b0818;
+  --color-text-pink: #e11d48;
+  --color-heart: #be123c;
+  --color-bg-letter: #fffaf0;
+  --color-border: #C6A56A;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 650px;
+  overflow: hidden;
+  background-color: #1a040e;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(198, 165, 106, 0.08) 25%, rgba(198, 165, 106, 0.08) 26%, transparent 27%, transparent 74%, rgba(198, 165, 106, 0.08) 75%, rgba(198, 165, 106, 0.08) 76%, transparent 77%, transparent), 
+    linear-gradient(90deg, transparent 24%, rgba(198, 165, 106, 0.08) 25%, rgba(198, 165, 106, 0.08) 26%, transparent 27%, transparent 74%, rgba(198, 165, 106, 0.08) 75%, rgba(198, 165, 106, 0.08) 76%, transparent 77%, transparent);
+  background-size: 60px 60px;
+  user-select: none;
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.festive-anim-container .flag-birthday {
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-200px);
+  animation: translateYFlag 1.2s 0.3s forwards;
+  pointer-events: none;
+  z-index: 5;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+@keyframes translateYFlag {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+.festive-anim-container .flag-left {
+  transform: rotate(-10deg) translate(-20px, 30px);
+  width: clamp(140px, 25vw, 280px);
+}
+
+.festive-anim-container .flag-right {
+  transform: rotate(10deg) translate(20px, 30px) scaleX(-1);
+  width: clamp(140px, 25vw, 280px);
+}
+
+.festive-anim-container .festive-content {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem 3rem;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .festive-anim-container .festive-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding-top: 6rem;
+  }
+}
+
+.festive-anim-container .festive-left,
+.festive-anim-container .festive-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.festive-anim-container .festive-left {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+.festive-anim-container .festive-right {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .festive-anim-container .festive-right {
+    margin-top: 0;
+  }
+}
+
+/* Title typography */
+.festive-anim-container .festive-title {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  flex-direction: column;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.festive-anim-container .happy-row,
+.festive-anim-container .birthday-row {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.festive-anim-container .happy-row {
+  color: #fff4ea;
+  text-shadow: 2px 2px 0 #461426, -2px 2px 0 #461426, 2px -2px 0 #461426, -2px -2px 0 #461426, 0 4px 15px rgba(198, 165, 106, 0.4);
+}
+
+.festive-anim-container .birthday-row {
+  color: #e11d48;
+  text-shadow: 2px 2px 0 #210912, -2px 2px 0 #210912, 2px -2px 0 #210912, -2px -2px 0 #210912, 0 4px 20px rgba(225, 29, 72, 0.5);
+}
+
+.festive-anim-container .happy-row span,
+.festive-anim-container .birthday-row span {
+  display: inline-block;
+  transform: translateY(40px);
+  opacity: 0;
+  animation: letterTranslateY 0.5s var(--t) forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes letterTranslateY {
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.festive-anim-container .festive-hat {
+  position: absolute;
+  right: 15px;
+  top: -300px;
+  transform: rotate(-35deg);
+  z-index: -1;
+  animation: hatDrop 2.5s 1s forwards ease;
+}
+
+@keyframes hatDrop {
+  70% {
+    top: -20px;
+    transform: rotate(-35deg);
+  }
+  100% {
+    top: -20px;
+    transform: rotate(-15deg);
+  }
+}
+
+.festive-anim-container .date-of-birth {
+  margin-top: 1.5rem;
+  padding: 0.4rem 1.2rem;
+  background: rgba(33, 9, 18, 0.85);
+  border: 1px solid rgba(198, 165, 106, 0.5);
+  border-radius: 999px;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #C6A56A;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Button to open letter */
+.festive-anim-container .btn-letter-wrap {
+  margin-top: 2rem;
+}
+
+.festive-anim-container .btn-letter {
+  position: relative;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #fff;
+  border: 2px solid #C6A56A;
+  padding: 10px 24px;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(225, 29, 72, 0.4);
+  transition: all 0.3s ease;
+}
+
+.festive-anim-container .btn-letter:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #be123c, #9f1239);
+  border-color: #fff;
+  box-shadow: 0 12px 30px rgba(225, 29, 72, 0.6);
+}
+
+.festive-anim-container .btn-letter:active {
+  transform: scale(0.95);
+}
+
+/* Right card / profile with balloons */
+.festive-anim-container .account-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  background: rgba(33, 9, 18, 0.9);
+  border: 2px solid rgba(198, 165, 106, 0.5);
+  border-radius: 2rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.festive-anim-container .account-image {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #C6A56A;
+  background: #10090C;
+}
+
+.festive-anim-container .account-name {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #F4EDE1;
+}
+
+.festive-anim-container .balloon-one {
+  position: absolute;
+  left: -40px;
+  top: -20px;
+  animation: balloonFloat 3s ease-in-out infinite alternate;
+}
+
+.festive-anim-container .balloon-two {
+  position: absolute;
+  right: -40px;
+  top: -30px;
+  animation: balloonFloat 3.5s 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes balloonFloat {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-16px) rotate(4deg); }
+}
+
+/* Orbiting circle */
+.festive-anim-container .orbit-circle {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px dashed rgba(198, 165, 106, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotateCircle 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateCircle {
+  100% { transform: rotate(360deg); }
+}
+
+.festive-anim-container .orbit-text span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 110px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #C6A56A;
+  text-transform: uppercase;
+}
+
+/* Animated Letter Box Modal / Drawer */
+.festive-anim-container .letter-box-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 9, 12, 0.95);
+  backdrop-filter: blur(12px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.festive-anim-container .letter-modal-card {
+  position: relative;
+  max-width: 580px;
+  width: 100%;
+  background: #FFF8E7;
+  color: #210912;
+  border: 2px solid #C6A56A;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.festive-anim-container .letter-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #210912;
+  color: #F4EDE1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid #C6A56A;
+  transition: transform 0.2s ease;
+}
+
+.festive-anim-container .letter-close-btn:hover {
+  transform: scale(1.1);
+  background: #461426;
+}
+
+.festive-anim-container .letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+@media (min-width: 640px) {
+  .festive-anim-container .letter-body {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.festive-anim-container .letter-left-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 120px;
+}
+
+.festive-anim-container .letter-right-text {
+  flex: 1;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.festive-anim-container .letter-typing-text {
+  font-style: italic;
+  color: #210912;
+  min-height: 100px;
+}
+
+.festive-anim-container .letter-signature {
+  margin-top: 1rem;
+  text-align: right;
+  font-family: var(--font-handwriting), cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #be123c;
+}
+
+/* Floating heart trail styling */
+.festive-heart-particle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 20px;
+  color: #ff3366;
+  opacity: 0.8;
+  animation: floatUp 1s forwards ease-out;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  100% { transform: translateY(-60px) scale(1.4); opacity: 0; }
+}

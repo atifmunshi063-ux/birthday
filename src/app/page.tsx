@@ -9,6 +9,7 @@ import GallerySection from "@/components/sections/GallerySection";
 import StoryTimeline from "@/components/sections/StoryTimeline";
 import LoveLetterSection from "@/components/sections/LoveLetterSection";
 import HiddenMessages from "@/components/sections/HiddenMessages";
+import PavilionsSection from "@/components/sections/PavilionsSection";
 import GiftSection from "@/components/sections/GiftSection";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import CustomCursor from "@/components/ui/CustomCursor";
@@ -57,7 +58,7 @@ export default function Home() {
 
   // Scroll listener for progress bar, back-to-top button, and active section spy
   useEffect(() => {
-    const sections = ["welcome", "celebration", "gallery", "story", "letter", "secrets", "gift"];
+    const sections = ["welcome", "celebration", "gallery", "story", "letter", "secrets", "pavilions", "gift"];
 
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -109,7 +110,8 @@ export default function Home() {
     { id: "story", label: "III · MEMOIR" },
     { id: "letter", label: "IV · MANUSCRIPT" },
     { id: "secrets", label: "V · RELIQUARY" },
-    { id: "gift", label: "VI · EPILOGUE" },
+    { id: "pavilions", label: "VI · PAVILIONS" },
+    { id: "gift", label: "VII · EPILOGUE" },
   ];
 
   return (
@@ -281,7 +283,10 @@ export default function Home() {
           {/* SECTION 08: Hidden Love Messages (Reliquary) */}
           <HiddenMessages />
 
-          {/* SECTION 09: Final Surprise Gift (Epilogue) */}
+          {/* SECTION 09: Special Interactive Pavilions */}
+          <PavilionsSection />
+
+          {/* SECTION 10: Final Surprise Gift (Epilogue) */}
           <GiftSection />
 
           {/* Floating Scroll-to-Top Button */}
