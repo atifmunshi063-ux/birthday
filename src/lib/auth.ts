@@ -16,7 +16,6 @@ const CONFIGURED_PASSWORD =
 const CONFIGURED_PASSWORD_HASH = process.env.SURPRISE_PASSWORD_HASH;
 
 // Precomputed bcrypt hash for the default password if no hash is explicitly supplied in env
-// This guarantees bcrypt is always used for constant-time, secure cryptographic comparison
 let cachedBcryptHash: string | null = CONFIGURED_PASSWORD_HASH || null;
 
 async function getExpectedHash(): Promise<string> {
@@ -28,17 +27,30 @@ async function getExpectedHash(): Promise<string> {
   return cachedBcryptHash;
 }
 
-// In-Memory Rate Limiting
+// In-Memory Rate Limiting with Auto-Pruning
 interface RateLimitRecord {
   attempts: number;
   blockedUntil: number;
+  lastAttemptTime: number;
 }
 
 const rateLimitMap = new Map<string, RateLimitRecord>();
 const MAX_ATTEMPTS = 5;
 const BLOCK_DURATION_MS = 15 * 60 * 1000; // 15 minutes lockout after 5 failed attempts
+const RECORD_EXPIRY_MS = 60 * 60 * 1000; // 1 hour memory cleanup threshold
+
+// Clean expired records to prevent unbounded memory growth
+function pruneRateLimitMap() {
+  const now = Date.now();
+  for (const [ip, record] of rateLimitMap.entries()) {
+    if (now - record.lastAttemptTime > RECORD_EXPIRY_MS && record.blockedUntil < now) {
+      rateLimitMap.delete(ip);
+    }
+  }
+}
 
 export function checkRateLimit(ip: string): { allowed: boolean; remaining: number; retryAfterSeconds?: number } {
+  pruneRateLimitMap();
   const now = Date.now();
   const record = rateLimitMap.get(ip);
 
@@ -63,8 +75,9 @@ export function checkRateLimit(ip: string): { allowed: boolean; remaining: numbe
 
 export function recordFailedAttempt(ip: string): { remaining: number; blocked: boolean } {
   const now = Date.now();
-  const record = rateLimitMap.get(ip) || { attempts: 0, blockedUntil: 0 };
+  const record = rateLimitMap.get(ip) || { attempts: 0, blockedUntil: 0, lastAttemptTime: now };
   record.attempts += 1;
+  record.lastAttemptTime = now;
 
   if (record.attempts >= MAX_ATTEMPTS) {
     record.blockedUntil = now + BLOCK_DURATION_MS;
@@ -80,23 +93,29 @@ export function resetRateLimit(ip: string): void {
   rateLimitMap.delete(ip);
 }
 
-// Password verification
+// Password verification with strict length checks to prevent CPU denial-of-service
 export async function verifyPassword(providedPassword: string): Promise<boolean> {
   if (!providedPassword || typeof providedPassword !== "string") {
     return false;
   }
 
-  // Trim and normalize
-  const trimmed = providedPassword.trim();
+  // Max length safeguard against excessive hashing payload attacks
+  if (providedPassword.length > 128) {
+    return false;
+  }
 
-  // If a direct bcrypt hash is provided or computed:
+  const trimmed = providedPassword.trim();
+  if (trimmed.length === 0) {
+    return false;
+  }
+
+  // Compare against cryptographic hash
   const expectedHash = await getExpectedHash();
   const isMatch = await bcrypt.compare(trimmed, expectedHash);
 
-  // If bcrypt matches, return true
   if (isMatch) return true;
 
-  // Fallback direct case-insensitive check against configured plaintext if needed
+  // Case-insensitive comparison fallback against trimmed configured password
   if (trimmed.toLowerCase() === CONFIGURED_PASSWORD.trim().toLowerCase()) {
     return true;
   }
@@ -129,7 +148,7 @@ export async function verifySessionToken(token: string): Promise<boolean> {
   }
 }
 
-// Client IP resolver
+// Client IP resolver with local/proxy handling
 export function getClientIp(req: NextRequest): string {
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) {

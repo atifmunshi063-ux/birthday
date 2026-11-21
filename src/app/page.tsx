@@ -12,13 +12,13 @@ import GiftSection from "@/components/sections/GiftSection";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import RosePetalsCanvas from "@/components/ambient/RosePetalsCanvas";
 import StarFieldCanvas from "@/components/ambient/StarFieldCanvas";
-import { Lock, Heart, ArrowUp, Menu, X, Sparkles } from "lucide-react";
-import { SITE_CONFIG } from "@/config/content";
+import { Lock, Heart, ArrowUp, Menu, X } from "lucide-react";
 
 export default function Home() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [activeSection, setActiveSection] = useState("welcome");
 
   // Check existing session on mount
   useEffect(() => {
@@ -34,12 +34,25 @@ export default function Home() {
     checkSession();
   }, []);
 
-  // Scroll listener for back-to-top button
+  // Scroll listener for back-to-top button and active section spy
   useEffect(() => {
+    const sections = ["welcome", "celebration", "gallery", "story", "letter", "secrets", "gift"];
+
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
+
+      // Determine active section by scroll position
+      const scrollPosition = window.scrollY + 200;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -94,7 +107,7 @@ export default function Home() {
 
   // Authenticated: Full Luxury Experience
   return (
-    <main className="relative min-h-screen w-full bg-[#140209] selection:bg-rose-500 selection:text-white">
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-[#140209] selection:bg-rose-500 selection:text-white">
       {/* Ambient background particles & petals */}
       <StarFieldCanvas particleCount={50} />
       <RosePetalsCanvas count={24} density="medium" />
@@ -108,7 +121,7 @@ export default function Home() {
           {/* Logo / Title */}
           <button
             onClick={() => scrollToSection("welcome")}
-            className="flex items-center gap-2 text-left focus:outline-none"
+            className="flex items-center gap-2 text-left focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg p-1"
             aria-label="Scroll to top"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-600/30 border border-amber-400/40 text-rose-400">
@@ -125,7 +138,7 @@ export default function Home() {
           </button>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
             {[
               { id: "welcome", label: "Welcome" },
               { id: "celebration", label: "Celebration" },
@@ -138,7 +151,11 @@ export default function Home() {
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className="text-xs font-serif tracking-wider text-rose-200/80 hover:text-amber-200 transition-colors focus:outline-none"
+                className={`text-xs font-serif tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-300 rounded px-1.5 py-0.5 ${
+                  activeSection === link.id
+                    ? "text-amber-200 font-semibold border-b border-amber-400"
+                    : "text-rose-200/80 hover:text-amber-200"
+                }`}
               >
                 {link.label}
               </button>
@@ -149,7 +166,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button
               onClick={handleLockSurprise}
-              className="flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/60 px-3 py-1 text-xs font-serif text-rose-300 hover:text-amber-200 hover:border-amber-400 transition-colors focus:outline-none"
+              className="flex min-h-[34px] items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/60 px-3 py-1 text-xs font-serif text-rose-300 hover:text-amber-200 hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
               aria-label="Lock website"
               title="Lock website"
             >
@@ -159,8 +176,9 @@ export default function Home() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex md:hidden h-8 w-8 items-center justify-center rounded-full text-rose-200 hover:text-white focus:outline-none"
+              className="flex md:hidden h-9 w-9 items-center justify-center rounded-full text-rose-200 hover:text-white focus-visible:ring-2 focus-visible:ring-amber-300"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -169,7 +187,7 @@ export default function Home() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-rose-900/40 bg-[#1a030d] px-4 py-4 space-y-2 animate-fade-in">
+          <div className="md:hidden border-t border-rose-900/40 bg-[#1a030d] px-4 py-4 space-y-1 animate-fade-in shadow-2xl">
             {[
               { id: "welcome", label: "Welcome" },
               { id: "celebration", label: "Birthday Celebration" },
@@ -182,7 +200,11 @@ export default function Home() {
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className="block w-full text-left py-2 text-sm font-serif text-rose-200 hover:text-amber-200 transition-colors"
+                className={`block w-full text-left py-2.5 px-3 rounded-xl text-sm font-serif transition-colors ${
+                  activeSection === link.id
+                    ? "bg-rose-900/40 text-amber-200 font-semibold"
+                    : "text-rose-200 hover:text-amber-200 hover:bg-rose-950/40"
+                }`}
               >
                 {link.label}
               </button>
@@ -216,7 +238,7 @@ export default function Home() {
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-24 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/40 bg-[#250514]/90 text-amber-200 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:bg-rose-900 focus:outline-none"
+          className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/40 bg-[#250514]/90 text-amber-200 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:bg-rose-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           aria-label="Scroll back to top"
         >
           <ArrowUp className="h-4 w-4" />
