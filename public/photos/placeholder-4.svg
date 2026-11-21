@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a0515"/>
+      <stop offset="50%" stop-color="#460d26"/>
+      <stop offset="100%" stop-color="#14020a"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="700" fill="url(#bg4)"/>
+
+  <!-- Ornate Golden Geometric Border -->
+  <rect x="35" y="35" width="630" height="630" rx="18" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.6"/>
+  <rect x="45" y="45" width="610" height="610" rx="14" fill="none" stroke="#fb7185" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"/>
+
+  <!-- Blooming Lotus / Floral Mandala -->
+  <g transform="translate(350, 310)">
+    <circle cx="0" cy="0" r="160" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#fb7185" stroke-width="1.5" opacity="0.4"/>
+    
+    <!-- 8 Petals Radial -->
+    <path d="M0 -110 Q25 -60 0 0 Q-25 -60 0 -110 Z" fill="#fb7185" opacity="0.75"/>
+    <path d="M0 110 Q25 60 0 0 Q-25 60 0 110 Z" fill="#fb7185" opacity="0.75"/>
+    <path d="M-110 0 Q-60 25 0 0 Q-60 -25 -110 0 Z" fill="#fb7185" opacity="0.75"/>
+    <path d="M110 0 Q60 25 0 0 Q60 -25 110 0 Z" fill="#fb7185" opacity="0.75"/>
+    
+    <path d="M-78 -78 Q-25 -55 0 0 Q-55 -25 -78 -78 Z" fill="#f43f5e" opacity="0.8"/>
+    <path d="M78 78 Q25 55 0 0 Q55 25 78 78 Z" fill="#f43f5e" opacity="0.8"/>
+    <path d="M-78 78 Q-55 25 0 0 Q-25 55 -78 78 Z" fill="#f43f5e" opacity="0.8"/>
+    <path d="M78 -78 Q55 -25 0 0 Q25 -55 78 -78 Z" fill="#f43f5e" opacity="0.8"/>
+
+    <circle cx="0" cy="0" r="18" fill="#fef08a"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="350" y="540" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#fef3c7" text-anchor="middle" letter-spacing="2">ELEGANCE IN SIMPLICITY</text>
+  <text x="350" y="580" font-family="'Times New Roman', serif" font-style="italic" font-size="16" fill="#fbcfe8" text-anchor="middle">"Poetry written in kindness, empathy, and sheer beauty"</text>
+</svg>

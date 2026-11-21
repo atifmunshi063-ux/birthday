@@ -1,0 +1,270 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import confetti from "canvas-confetti";
+import { Sparkles, Heart, Flame, Gift, RefreshCw } from "lucide-react";
+import { SITE_CONFIG } from "@/config/content";
+
+export default function CelebrationSection() {
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+  }>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  const [isBirthdayReached, setIsBirthdayReached] = useState(false);
+  const [forceCelebration, setForceCelebration] = useState(false);
+  const [candlesBlown, setCandlesBlown] = useState(false);
+  const [wishMade, setWishMade] = useState(false);
+
+  // Target date computation for Asia/Kolkata (UTC+5:30)
+  useEffect(() => {
+    const targetTimestamp = new Date(SITE_CONFIG.dates.birthdayTarget).getTime();
+
+    const calculateTime = () => {
+      const now = new Date().getTime();
+      const diff = targetTimestamp - now;
+
+      if (diff <= 0) {
+        setIsBirthdayReached(true);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      } else {
+        setIsBirthdayReached(false);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        setTimeLeft({
+          days: Math.max(0, days),
+          hours: Math.max(0, hours),
+          minutes: Math.max(0, minutes),
+          seconds: Math.max(0, seconds),
+        });
+      }
+    };
+
+    calculateTime();
+    const interval = setInterval(calculateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleBlowCandles = () => {
+    if (!candlesBlown) {
+      setCandlesBlown(true);
+      setWishMade(true);
+
+      // Trigger grand celebratory confetti
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.65 },
+        colors: ["#f43f5e", "#fb7185", "#d4af37", "#fef08a", "#ffffff"],
+      });
+    } else {
+      // Relight candles
+      setCandlesBlown(false);
+    }
+  };
+
+  const triggerExtraConfetti = () => {
+    confetti({
+      particleCount: 70,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 },
+      colors: ["#f43f5e", "#fb7185", "#d4af37"],
+    });
+    confetti({
+      particleCount: 70,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 },
+      colors: ["#f43f5e", "#fb7185", "#d4af37"],
+    });
+  };
+
+  const showCelebrationMessage = isBirthdayReached || forceCelebration;
+
+  return (
+    <section
+      id="celebration"
+      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#1a030c] via-[#2a0616] to-[#17030b] px-4 py-24 text-white"
+    >
+      {/* Decorative floating balloons in background */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-12 left-8 h-28 w-20 rounded-full bg-gradient-to-tr from-rose-600 to-rose-400 opacity-60 blur-[1px] animate-pulse" />
+        <div className="absolute top-24 right-10 h-32 w-24 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 opacity-50 blur-[1px] animate-bounce" />
+        <div className="absolute top-1/3 left-1/5 h-24 w-18 rounded-full bg-gradient-to-tr from-pink-500 to-rose-300 opacity-40" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-5xl text-center space-y-12">
+        {/* Section Pill */}
+        <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-5 py-2 backdrop-blur-md shadow-lg">
+          <Sparkles className="h-4 w-4 text-amber-300" />
+          <span className="text-xs uppercase tracking-widest font-serif text-rose-200">
+            A Milestone Of Pure Love
+          </span>
+          <Heart className="h-4 w-4 text-rose-500 fill-rose-500" />
+        </div>
+
+        {/* Section Heading */}
+        <div className="space-y-4">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 sm:text-5xl md:text-6xl">
+            {SITE_CONFIG.celebrationSection.mainHeading}
+          </h2>
+          <p className="mx-auto max-w-2xl text-sm font-sans text-rose-200/80 sm:text-base">
+            December 19th — The day the stars aligned to bring the sweetest soul into the world.
+          </p>
+        </div>
+
+        {/* COUNTDOWN OR CELEBRATION BANNER */}
+        <div className="mx-auto max-w-3xl rounded-3xl border border-amber-500/30 bg-gradient-to-b from-[#33081c]/80 to-[#1e0410]/80 p-8 shadow-[0_15px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+          {!showCelebrationMessage ? (
+            <div className="space-y-6">
+              <div className="flex items-center justify-center gap-2 text-amber-300 text-sm font-serif">
+                <Sparkles className="h-4 w-4" />
+                <span>{SITE_CONFIG.celebrationSection.countdownTitle} (Asia/Kolkata)</span>
+              </div>
+
+              {/* Countdown Digits Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {[
+                  { label: "Days", value: timeLeft.days },
+                  { label: "Hours", value: timeLeft.hours },
+                  { label: "Minutes", value: timeLeft.minutes },
+                  { label: "Seconds", value: timeLeft.seconds },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col items-center justify-center rounded-2xl border border-rose-500/20 bg-black/40 p-4 shadow-inner"
+                  >
+                    <span className="font-serif text-4xl font-extrabold text-amber-200 sm:text-5xl">
+                      {String(item.value).padStart(2, "0")}
+                    </span>
+                    <span className="mt-1 text-xs uppercase tracking-widest text-rose-300/70 font-sans">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-xs text-rose-300/60 font-sans">
+                Target: 19 December 2026, 00:00:00 IST
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4 py-6 animate-fade-in">
+              <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-rose-600/30 border border-rose-400 text-amber-300 mx-auto">
+                <Sparkles className="h-8 w-8 animate-spin" />
+              </div>
+              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-amber-200">
+                It&apos;s Your Birthday, Subhana! 🎉
+              </h3>
+              <p className="mx-auto max-w-xl text-base text-rose-100 font-sans leading-relaxed">
+                {SITE_CONFIG.celebrationSection.celebrationArrivalText}
+              </p>
+            </div>
+          )}
+
+          {/* Interactive Toggle for Birthday Celebration preview */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-rose-900/40">
+            <button
+              onClick={() => setForceCelebration(!forceCelebration)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/40 px-3.5 py-1.5 text-xs text-rose-200 hover:text-amber-200 transition-colors"
+            >
+              <RefreshCw className="h-3 w-3" />
+              <span>
+                {forceCelebration ? "Switch back to Live Countdown" : "Preview Celebration Mode 🎉"}
+              </span>
+            </button>
+            <button
+              onClick={triggerExtraConfetti}
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-950/40 px-3.5 py-1.5 text-xs text-amber-200 hover:text-white transition-colors"
+            >
+              <Sparkles className="h-3 w-3" />
+              <span>Burst Confetti!</span>
+            </button>
+          </div>
+        </div>
+
+        {/* INTERACTIVE BIRTHDAY CAKE */}
+        <div className="mx-auto max-w-md pt-6 space-y-6">
+          <p className="font-serif text-lg text-rose-200">
+            {candlesBlown
+              ? SITE_CONFIG.celebrationSection.blownWishText
+              : SITE_CONFIG.celebrationSection.cakeSubtitle}
+          </p>
+
+          {/* Handcrafted Cake SVG Illustration with interactive candles */}
+          <div
+            onClick={handleBlowCandles}
+            className="group relative mx-auto flex h-64 w-64 cursor-pointer flex-col items-center justify-center rounded-3xl border border-rose-500/20 bg-gradient-to-b from-[#3d0b24]/40 to-transparent p-4 transition-all duration-300 hover:scale-105 active:scale-95"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") handleBlowCandles();
+            }}
+            aria-label="Interactive birthday cake: click to blow out or light candles"
+          >
+            {/* Candle Flames */}
+            <div className="flex gap-6 mb-1">
+              {[0, 1, 2].map((idx) => (
+                <div key={idx} className="flex flex-col items-center">
+                  {!candlesBlown ? (
+                    <div className="relative flex flex-col items-center">
+                      <div className="h-6 w-3 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_15px_rgba(251,191,36,0.9)] animate-pulse" />
+                      <Flame className="h-3.5 w-3.5 text-amber-300 -mt-2 animate-bounce" />
+                    </div>
+                  ) : (
+                    <div className="h-6 w-1 flex items-center justify-center">
+                      <span className="text-[10px] text-gray-400 font-sans italic opacity-70">~</span>
+                    </div>
+                  )}
+                  {/* Candle Stick */}
+                  <div className="h-7 w-2 rounded-t-sm bg-gradient-to-b from-amber-200 via-rose-300 to-rose-400 border border-white/20" />
+                </div>
+              ))}
+            </div>
+
+            {/* Cake Tier Top */}
+            <div className="relative h-14 w-40 rounded-t-2xl bg-gradient-to-r from-rose-300 via-pink-200 to-rose-300 border-t-2 border-amber-300 shadow-md flex items-center justify-around px-2">
+              <span className="h-2 w-2 rounded-full bg-rose-500 shadow-sm" />
+              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-sm" />
+              <span className="h-2 w-2 rounded-full bg-rose-500 shadow-sm" />
+              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-sm" />
+            </div>
+
+            {/* Cake Middle Tier */}
+            <div className="relative h-14 w-52 bg-gradient-to-r from-[#591032] via-[#751642] to-[#591032] border-t-2 border-rose-400/50 shadow-lg flex items-center justify-center">
+              <span className="font-serif text-xs font-semibold tracking-widest text-amber-200 uppercase">
+                Subhana ❤️
+              </span>
+            </div>
+
+            {/* Cake Base Tier */}
+            <div className="relative h-16 w-60 rounded-b-2xl bg-gradient-to-r from-[#3e0821] via-[#5c0e33] to-[#3e0821] border-b-4 border-amber-500 shadow-2xl flex items-center justify-around px-4">
+              <span className="text-xs text-amber-300/80">✨ 19 • 12 • 2026 ✨</span>
+            </div>
+
+            {/* Plate */}
+            <div className="h-3 w-64 rounded-full bg-gradient-to-r from-amber-400 via-yellow-100 to-amber-500 shadow-xl -mt-1" />
+          </div>
+
+          <button
+            onClick={handleBlowCandles}
+            className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-gradient-to-r from-rose-600 to-amber-500 px-6 py-2.5 text-xs font-serif font-semibold text-white shadow-lg transition-transform hover:scale-105"
+          >
+            <Flame className="h-4 w-4" />
+            <span>
+              {candlesBlown
+                ? "Click to Re-Light Candles 🔥"
+                : SITE_CONFIG.celebrationSection.birthdayWishPrompt}
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

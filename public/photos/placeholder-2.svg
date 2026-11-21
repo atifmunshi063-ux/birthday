@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b071e"/>
+      <stop offset="50%" stop-color="#54112e"/>
+      <stop offset="100%" stop-color="#21030f"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="65%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#fb7185" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#3b071e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <circle cx="520" cy="210" r="280" fill="url(#sunGlow)"/>
+
+  <!-- Border -->
+  <rect x="30" y="30" width="740" height="540" rx="20" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+
+  <!-- Golden Sunset Waves and Silhouettes -->
+  <path d="M50 420 Q200 380 400 410 T750 400 L750 550 L50 550 Z" fill="#290514" opacity="0.8"/>
+  <path d="M50 450 Q250 420 500 440 T750 430 L750 550 L50 550 Z" fill="#1b030d" opacity="0.95"/>
+
+  <!-- Golden Sun -->
+  <circle cx="520" cy="220" r="60" fill="#fef08a" opacity="0.9"/>
+
+  <!-- Flying Birds -->
+  <path d="M220 180 Q235 165 250 180 Q265 165 280 180" fill="none" stroke="#fbcfe8" stroke-width="2.5" opacity="0.8"/>
+  <path d="M290 210 Q300 198 310 210 Q320 198 330 210" fill="none" stroke="#fbcfe8" stroke-width="2" opacity="0.7"/>
+
+  <!-- Typography -->
+  <text x="400" y="480" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#fef3c7" text-anchor="middle" letter-spacing="2">GOLDEN HOUR GLOW</text>
+  <text x="400" y="515" font-family="'Times New Roman', serif" font-style="italic" font-size="16" fill="#fbcfe8" text-anchor="middle">"The sun itself seems to pause whenever you laugh"</text>
+</svg>
