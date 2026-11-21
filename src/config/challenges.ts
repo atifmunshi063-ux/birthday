@@ -6,7 +6,8 @@ export type ChallengeCategory =
   | "blush"
   | "truth-dare"
   | "penguin"
-  | "mystery";
+  | "mystery"
+  | "surprise";
 
 export type ChallengeDifficulty = "Sweet" | "Playful" | "Heartfelt" | "Adventurous";
 
@@ -77,6 +78,13 @@ export const CATEGORY_DEFINITIONS: Record<
     icon: "🎁",
     color: "#E2C974",
     bgGradient: "from-[#4a3411] via-[#241708] to-[#15060E]",
+  },
+  surprise: {
+    name: "Surprise Quests",
+    subtitle: "Spontaneous romantic adventures & wildcard moments",
+    icon: "✨",
+    color: "#F3A953",
+    bgGradient: "from-[#4c1d24] via-[#2d121c] to-[#15060E]",
   },
 };
 
@@ -641,6 +649,63 @@ export const COUPLE_CHALLENGES: CoupleChallenge[] = [
     description: "An open invitation for a peaceful evening date under the night stars with warm cocoa, blankets, and quiet conversations about the future.",
     difficulty: "Adventurous",
     rewardPoints: 210,
+  },
+
+  // --- 6. SURPRISE CHALLENGES ✨ ---
+  {
+    id: "surp-01",
+    category: "surprise",
+    name: "The Spontaneous Polaroid Kiss Pose",
+    description: "Tanvir and Subhana must pose for a romantic couple snapshot, holding their sweetest and most genuine smile for 10 seconds.",
+    difficulty: "Sweet",
+    rewardPoints: 120,
+    imageUrl: "/challenges/challenge-40.png",
+  },
+  {
+    id: "surp-02",
+    category: "surprise",
+    name: "The 30-Second Sweet Voice Whisper",
+    description: "Whisper into Subhana's ear the sweetest memory from the past year that always brings a gentle smile to your face whenever you think of her.",
+    difficulty: "Heartfelt",
+    rewardPoints: 130,
+    imageUrl: "/challenges/challenge-41.png",
+  },
+  {
+    id: "surp-03",
+    category: "surprise",
+    name: "The Midnight Treat Promise",
+    description: "Tanvir owes Subhana her favorite dessert, sweet treat, or drink of her choice, to be delivered unconditionally at the very next opportunity.",
+    difficulty: "Playful",
+    rewardPoints: 140,
+    imageUrl: "/challenges/challenge-42.png",
+  },
+  {
+    id: "surp-04",
+    category: "surprise",
+    name: "The Secret Handshake of Lovers",
+    description: "Invent a 5-step secret couple handshake right now that ends with a gentle finger interlock and a forehead touch.",
+    difficulty: "Playful",
+    rewardPoints: 150,
+    imageUrl: "/challenges/challenge-43.png",
+  },
+  {
+    id: "surp-05",
+    category: "surprise",
+    name: "Subhana's Wildcard Decree",
+    description: "Subhana gets to make one spontaneous romantic rule or request for Tanvir right now that must be carried out with complete devotion.",
+    difficulty: "Heartfelt",
+    rewardPoints: 180,
+    imageUrl: "/challenges/challenge-44.png",
+  },
+  {
+    id: "surp-06",
+    category: "surprise",
+    name: "Slow Dance in the Shadows",
+    description: "Without any music, hold each other closely and sway slowly in rhythm with each other's breathing for 45 seconds.",
+    difficulty: "Sweet",
+    rewardPoints: 160,
+    suggestedDurationSeconds: 45,
+    imageUrl: "/challenges/challenge-45.png",
   },
 ];
 

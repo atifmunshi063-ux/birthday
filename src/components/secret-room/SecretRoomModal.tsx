@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { Lock, Unlock, Key, Sparkles, X, Trophy, Timer as TimerIcon, Disc, ChevronLeft, ArrowRight, Heart } from "lucide-react";
+import { Lock, Unlock, Key, Sparkles, X, Trophy, Timer as TimerIcon } from "lucide-react";
 import confetti from "canvas-confetti";
 import {
   COUPLE_CHALLENGES,
-  CATEGORY_DEFINITIONS,
   ChallengeCategory,
   CoupleChallenge,
 } from "@/config/challenges";
@@ -34,8 +33,7 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
   const [completedCount, setCompletedCount] = useState(0);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
 
-  // Sub-modal states
-  const [showWheel, setShowWheel] = useState(false);
+  // Sub-modal overlays (for Timer and ScoreBoard)
   const [showTimer, setShowTimer] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(30);
   const [showScoreBoard, setShowScoreBoard] = useState(false);
@@ -76,9 +74,7 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
   };
 
   // Helper to pick a random photo from the 94 challenge photos
-  const getRandomChallengeImage = (seedId: string) => {
-    // 94 photos in /public/challenges/challenge-01.png to challenge-94.png
-    // Generate a pseudo-random yet consistent or random index
+  const getRandomChallengeImage = () => {
     const randomNum = Math.floor(Math.random() * 94) + 1;
     const pad = String(randomNum).padStart(2, "0");
     return `/challenges/challenge-${pad}.png`;
@@ -99,7 +95,7 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
 
       const finalChallenge: CoupleChallenge = {
         ...picked,
-        imageUrl: picked.imageUrl || getRandomChallengeImage(picked.id),
+        imageUrl: picked.imageUrl || getRandomChallengeImage(),
       };
 
       setCurrentChallenge(finalChallenge);
@@ -108,12 +104,12 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
     [recentChallengeIds]
   );
 
-  // Set default initial challenge when category changes
+  // Set default initial challenge when unlocked
   useEffect(() => {
-    if (selectedCategory && !currentChallenge) {
+    if (isUnlocked && selectedCategory && !currentChallenge) {
       pickRandomChallenge(selectedCategory);
     }
-  }, [selectedCategory, currentChallenge, pickRandomChallenge]);
+  }, [isUnlocked, selectedCategory, currentChallenge, pickRandomChallenge]);
 
   // Handle Password Verification
   const handleVerifyPassword = async (e: React.FormEvent) => {
@@ -143,7 +139,7 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
           origin: { y: 0.6 },
           colors: ["#C6A56A", "#D5A1A9", "#E5C78A", "#461426"],
         });
-        // Select initial challenge
+        // Select initial romantic challenge
         pickRandomChallenge("romantic");
       } else {
         setError(data.error || "Secret lock refused. Try 'forever1912'.");
@@ -155,13 +151,10 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
     }
   };
 
-  const handleSelectCategory = (category: ChallengeCategory) => {
+  // Wheel category selection handler (Wheel is the Master Controller)
+  const handleWheelCategorySelected = (category: ChallengeCategory) => {
     setSelectedCategory(category);
     pickRandomChallenge(category);
-    setShowWheel(false);
-    if (romanticAudio) {
-      romanticAudio.playButtonFeedback();
-    }
   };
 
   const handleAcceptChallenge = (challenge: CoupleChallenge) => {
@@ -197,12 +190,12 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
       role="dialog"
       aria-modal="true"
       aria-label="Secret Couple Challenge Room"
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/95 p-3 sm:p-6 backdrop-blur-3xl animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/95 p-2 sm:p-4 md:p-6 backdrop-blur-3xl animate-fade-in"
     >
       {/* Outer Luxury Chassis */}
-      <div className="relative w-full max-w-5xl my-auto min-h-[600px] border border-[#C6A56A]/40 bg-gradient-to-b from-[#18060F] via-[#10090C] to-[#0A0407] rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col justify-between">
-        {/* Subtle Top Ambient Spotlight */}
-        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-2xl bg-[radial-gradient(ellipse_at_top,_rgba(198,165,106,0.18)_0%,_transparent_75%)]" />
+      <div className="relative w-full max-w-6xl xl:max-w-7xl my-auto max-h-[95vh] border border-[#C6A56A]/40 bg-gradient-to-b from-[#18060F] via-[#10090C] to-[#0A0407] rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col justify-between">
+        {/* Subtle Ambient Spotlight */}
+        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-3xl bg-[radial-gradient(ellipse_at_top,_rgba(198,165,106,0.18)_0%,_transparent_75%)]" />
 
         {/* TOP BAR / NAVIGATION */}
         <div className="relative z-10 flex items-center justify-between border-b border-[#C6A56A]/20 bg-[#15060E]/90 px-4 py-3 sm:px-8 backdrop-blur-md">
@@ -221,7 +214,7 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
             </div>
           </div>
 
-          {/* Right Action Icons */}
+          {/* Right Action Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
             {isUnlocked && (
               <>
@@ -232,15 +225,6 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
                 >
                   <Trophy className="h-3.5 w-3.5 text-[#C6A56A]" />
                   <span>{score} pts</span>
-                </button>
-
-                <button
-                  onClick={() => setShowWheel(!showWheel)}
-                  className="flex items-center gap-1 border border-[#C6A56A]/40 bg-[#210912] px-3 py-1 rounded-full text-xs font-serif text-[#D5A1A9] hover:text-white transition-colors"
-                  title="Spin Mystery Wheel"
-                >
-                  <Disc className="h-3.5 w-3.5 text-[#C6A56A]" />
-                  <span className="hidden sm:inline">Wheel</span>
                 </button>
 
                 <button
@@ -264,8 +248,8 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
           </div>
         </div>
 
-        {/* MAIN BODY: LOCKED GATE vs UNLOCKED GAME DASHBOARD */}
-        <div className="relative z-10 flex-1 p-4 sm:p-8 flex flex-col justify-center">
+        {/* MAIN BODY: LOCKED GATE vs PERMANENT TWO-COLUMN GAME DASHBOARD */}
+        <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
           {!isUnlocked ? (
             /* --- STATE 1: CINEMATIC PASSWORD GATE --- */
             <div className="mx-auto max-w-md w-full text-center space-y-8 animate-fade-in py-6">
@@ -321,95 +305,57 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
               </form>
             </div>
           ) : (
-            /* --- STATE 2: UNLOCKED GAME DASHBOARD --- */
-            <div className="space-y-8 animate-fade-in">
-              {/* Dashboard Header */}
-              <div className="text-center space-y-2">
+            /* --- STATE 2: PERMANENT TWO-COLUMN GAME DASHBOARD --- */
+            <div className="space-y-6 animate-fade-in w-full">
+              {/* Dashboard Sub-Header */}
+              <div className="text-center space-y-1 max-w-2xl mx-auto">
                 <span className="text-[10px] font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
                   COUPLE CHALLENGE ARENA
                 </span>
-                <h2 className="font-cormorant text-3xl sm:text-5xl text-[#F4EDE1]">
+                <h2 className="font-cormorant text-2xl sm:text-4xl text-[#F4EDE1] leading-tight">
                   Welcome to Our Secret Little World
                 </h2>
-                <p className="font-serif italic text-sm text-[#D5A1A9]">
-                  Ready for a little surprise, Subhana? Select a category or spin the mystery wheel!
+                <p className="font-serif italic text-xs sm:text-sm text-[#D5A1A9]">
+                  Spin the permanent wheel to let destiny choose tonight&apos;s category, then scratch the card to unveil the illustration &amp; challenge!
                 </p>
               </div>
 
-              {/* 5 CATEGORY SELECTOR CARDS */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto">
-                {(
-                  [
-                    "romantic",
-                    "blush",
-                    "truth-dare",
-                    "penguin",
-                    "mystery",
-                  ] as ChallengeCategory[]
-                ).map((catKey) => {
-                  const info = CATEGORY_DEFINITIONS[catKey];
-                  const isSelected = selectedCategory === catKey && !showWheel;
+              {/* TWO-COLUMN LAYOUT: Desktop Side-by-Side / Mobile Stack */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center max-w-6xl mx-auto w-full pt-2">
+                {/* LEFT COLUMN: Large Permanent Spinning Wheel */}
+                <div className="lg:col-span-5 flex flex-col items-center justify-center w-full">
+                  <MysteryWheel
+                    selectedCategory={selectedCategory}
+                    onCategorySelected={handleWheelCategorySelected}
+                  />
+                </div>
 
-                  return (
-                    <button
-                      key={catKey}
-                      onClick={() => handleSelectCategory(catKey)}
-                      className={`group p-3 sm:p-4 rounded-xl border text-center transition-all duration-300 flex flex-col items-center justify-between gap-2 ${
-                        isSelected
-                          ? "border-[#C6A56A] bg-[#2d0f1c] shadow-[0_0_20px_rgba(198,165,106,0.3)] scale-[1.02]"
-                          : "border-[#C6A56A]/25 bg-[#16060F]/80 hover:border-[#C6A56A]/60 hover:bg-[#210912]"
-                      }`}
-                    >
-                      <span className="text-2xl group-hover:scale-110 transition-transform">
-                        {info.icon}
-                      </span>
-                      <div className="space-y-0.5">
-                        <h4 className="font-serif text-xs sm:text-sm text-[#F4EDE1] font-semibold leading-tight">
-                          {info.name.split(" ")[0]}
-                        </h4>
-                        <span className="text-[9px] font-sans uppercase tracking-wider text-[#D5A1A9]/80 line-clamp-1">
-                          {catKey === "mystery" ? "Golden Voucher" : "Cards"}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
+                {/* RIGHT COLUMN: Interactive Scratch Card */}
+                <div className="lg:col-span-7 flex flex-col items-center justify-center w-full">
+                  {currentChallenge ? (
+                    <ScratchCard
+                      challenge={currentChallenge}
+                      onAccept={handleAcceptChallenge}
+                      onSkip={handleSkipChallenge}
+                      onTryAnother={handleTryAnother}
+                      onStartTimer={handleStartTimer}
+                    />
+                  ) : (
+                    <div className="p-8 border border-[#C6A56A]/30 bg-[#15060E]/80 rounded-2xl text-center space-y-2">
+                      <Sparkles className="h-6 w-6 text-[#C6A56A] mx-auto animate-pulse" />
+                      <p className="font-serif text-[#F4EDE1]">Loading challenge...</p>
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* SUB-PANEL: MYSTERY WHEEL vs SCRATCH CARD ARENA */}
-              {showWheel ? (
-                <div className="pt-2 animate-fade-in">
-                  <MysteryWheel
-                    onCategorySelected={(cat) => {
-                      setSelectedCategory(cat);
-                      pickRandomChallenge(cat);
-                      setTimeout(() => setShowWheel(false), 2000);
-                    }}
-                  />
-                  <div className="text-center pt-4">
-                    <button
-                      onClick={() => setShowWheel(false)}
-                      className="text-xs text-[#D5A1A9] underline hover:text-white"
-                    >
-                      Back to Scratch Card
-                    </button>
-                  </div>
-                </div>
-              ) : currentChallenge ? (
-                <div className="pt-2">
-                  <ScratchCard
-                    challenge={currentChallenge}
-                    onAccept={handleAcceptChallenge}
-                    onSkip={handleSkipChallenge}
-                    onTryAnother={handleTryAnother}
-                    onStartTimer={handleStartTimer}
-                  />
-                </div>
-              ) : null}
-
-              {/* POPUP / OVERLAY: Challenge Timer */}
+              {/* FLOATING OVERLAY: Challenge Timer */}
               {showTimer && (
-                <div className="pt-4 animate-fade-in">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fade-in"
+                >
                   <ChallengeTimer
                     initialSeconds={timerSeconds}
                     onClose={() => setShowTimer(false)}
@@ -417,7 +363,7 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
                 </div>
               )}
 
-              {/* POPUP / OVERLAY: Score Board */}
+              {/* FLOATING OVERLAY: Score Board */}
               {showScoreBoard && (
                 <div
                   role="dialog"
@@ -437,8 +383,8 @@ export default function SecretRoomModal({ isOpen, onClose }: SecretRoomModalProp
         </div>
 
         {/* BOTTOM COLOPHON FOOTER */}
-        <div className="relative z-10 border-t border-[#C6A56A]/15 bg-[#12050B]/80 px-6 py-3 text-center text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60 flex items-center justify-between">
-          <span>PRIVATE COUPLE MINI-GAME</span>
+        <div className="relative z-10 border-t border-[#C6A56A]/15 bg-[#12050B]/80 px-6 py-2.5 text-center text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60 flex items-center justify-between">
+          <span>PERMANENT WHEEL &amp; SCRATCH GAME</span>
           <span>DEVOTED TO SUBHANA · 19 DECEMBER 2026</span>
         </div>
       </div>
