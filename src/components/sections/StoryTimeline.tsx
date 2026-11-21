@@ -1,139 +1,141 @@
 "use client";
 
 import React from "react";
-import { Heart, GraduationCap, Compass, Sparkles, Calendar, Bookmark } from "lucide-react";
-import { SITE_CONFIG, TimelineEvent } from "@/config/content";
+import { Sparkles, Calendar } from "lucide-react";
+import { SITE_CONFIG } from "@/config/content";
 
 export default function StoryTimeline() {
   const events = SITE_CONFIG.timeline;
-
-  const renderIcon = (type: TimelineEvent["icon"]) => {
-    switch (type) {
-      case "school":
-        return <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300" />;
-      case "journey":
-        return <Compass className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300" />;
-      case "heart":
-        return <Heart className="h-4 w-4 sm:h-5 sm:w-5 fill-rose-500 text-rose-500 animate-pulse" />;
-      case "sparkles":
-        return <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300" />;
-      default:
-        return <Bookmark className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300" />;
-    }
-  };
+  const chapterNumerals = ["I", "II", "III", "IV", "V"];
 
   return (
     <section
       id="story"
-      className="relative min-h-screen w-full bg-gradient-to-b from-[#19030e] via-[#260515] to-[#16020c] px-4 py-20 sm:py-28 text-white"
+      className="relative min-h-screen w-full bg-[#10090C] px-4 py-24 sm:py-32 text-[#F4EDE1] overflow-hidden"
     >
-      {/* Background glow */}
-      <div
-        className="pointer-events-none absolute top-1/3 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-900/15 blur-[160px]"
-        aria-hidden="true"
-      />
+      {/* Background Ambient Vignettes */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(70,20,38,0.3)_0%,_transparent_65%)]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-5xl bg-[radial-gradient(ellipse_at_bottom,_rgba(198,165,106,0.08)_0%,_transparent_70%)]" />
 
-      <div className="relative z-10 mx-auto max-w-5xl space-y-12 sm:space-y-16">
-        {/* Section Header */}
-        <div className="text-center space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg animate-fade-in">
-            <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-rose-200">
-              Scrapbook of Memories
-            </span>
-            <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
+      <div className="relative z-10 mx-auto max-w-4xl space-y-16 sm:space-y-20">
+        {/* Curatorial Chapter Header */}
+        <div className="text-center space-y-4">
+          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+            <span>MEMOIR</span>
+            <span className="text-[#C6A56A]/40">·</span>
+            <span>CHAPTER III</span>
+            <span className="text-[#C6A56A]/40">·</span>
+            <span>CHRONOLOGY OF US</span>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2">
-            Our Little Story ❤️
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#F4EDE1]">
+            The Chapters of Our Story
           </h2>
 
-          <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-sans text-rose-200/80 px-2 leading-relaxed">
-            Every step you took was quietly leading toward the day our paths converged into something beautiful.
+          <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-serif italic text-[#D5A1A9]/80 leading-relaxed px-4">
+            &ldquo;Every quiet step, every distant hallway, and every prayer was silently converging toward the day two separate lives became one melody.&rdquo;
           </p>
+
+          <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C6A56A]/50 to-transparent" />
         </div>
 
-        {/* Central Romantic Timeline Line */}
+        {/* Vertical Editorial Timeline */}
         <div className="relative">
-          {/* Vertical Golden Vine with Animated Gradient */}
-          <div className="absolute left-4 sm:left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-gradient-to-b from-rose-500/20 via-amber-400/80 to-rose-500/20 shadow-[0_0_10px_rgba(251,191,36,0.6)]" />
+          {/* Continuous Fine Antique Gold Thread */}
+          <div className="absolute left-4 sm:left-1/2 top-4 bottom-8 w-[1px] -translate-x-1/2 bg-gradient-to-b from-[#C6A56A]/10 via-[#C6A56A]/50 to-[#C6A56A]/10" />
 
-          {/* Timeline Cards */}
-          <div className="space-y-8 sm:space-y-12">
+          {/* Chapters */}
+          <div className="space-y-12 sm:space-y-16">
             {events.map((item, idx) => {
               const isEven = idx % 2 === 0;
               const isMilestone = item.id === "relationship-start";
+              const chapterNum = chapterNumerals[idx] || `${idx + 1}`;
 
               return (
                 <div
                   key={item.id}
                   className={`relative flex flex-col sm:flex-row items-start ${
                     isEven ? "sm:flex-row-reverse" : ""
-                  } gap-6 sm:gap-8`}
+                  } gap-6 sm:gap-12`}
                 >
-                  {/* Timeline Node Marker with Golden Aura */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-amber-300 bg-gradient-to-tr from-[#410925] to-[#1f0511] shadow-[0_0_20px_rgba(212,175,55,0.7)] z-20 transition-transform duration-300 hover:scale-125">
-                    {renderIcon(item.icon)}
+                  {/* Antique Roman Chapter Stop Node */}
+                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#C6A56A]/60 bg-[#10090C] text-[#C6A56A] shadow-[0_0_15px_rgba(198,165,106,0.25)] z-20">
+                    <span className="font-serif text-xs sm:text-sm tracking-wider font-semibold">
+                      {chapterNum}
+                    </span>
                   </div>
 
-                  {/* Card Content */}
+                  {/* Chapter Plaque Content */}
                   <div
-                    className={`ml-10 sm:ml-0 w-[calc(100%-2.5rem)] sm:w-[calc(50%-2.5rem)] ${
-                      isMilestone ? "scale-[1.01] sm:scale-[1.03]" : ""
-                    }`}
+                    className={`ml-12 sm:ml-0 w-[calc(100%-3rem)] sm:w-[calc(50%-2.5rem)]`}
                   >
                     <div
-                      className={`group relative overflow-hidden rounded-3xl p-5 sm:p-7 shadow-xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 ${
+                      className={`relative overflow-hidden p-6 sm:p-8 transition-all duration-500 ${
                         isMilestone
-                          ? "border-2 border-amber-400 bg-gradient-to-b from-[#460b29]/95 to-[#240414]/95 shadow-[0_15px_45px_rgba(212,175,55,0.35)] hover:border-amber-300 hover:shadow-[0_20px_55px_rgba(251,191,36,0.5)]"
-                          : "border border-rose-900/60 bg-[#280718]/80 hover:border-rose-400/50"
+                          ? "border border-[#C6A56A] bg-[#210912]/95 shadow-[0_20px_60px_rgba(198,165,106,0.18)]"
+                          : "border border-[#C6A56A]/20 bg-[#15060E]/90 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:border-[#C6A56A]/45"
                       }`}
                     >
-                      {/* Wax Seal Badge for Landmark Milestone */}
+                      {/* Milestone Gold Leaf Corner Accent */}
                       {isMilestone && (
-                        <div className="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-1 sm:gap-1.5 rounded-full border border-amber-400/60 bg-rose-950/90 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-serif text-amber-200 shadow-md">
-                          <Sparkles className="h-3 w-3 text-amber-300 animate-spin" />
-                          <span>Our Eternal Milestone</span>
+                        <>
+                          <div className="absolute top-0 right-0 border-t-2 border-r-2 border-[#C6A56A] h-5 w-5" />
+                          <div className="absolute bottom-0 left-0 border-b-2 border-l-2 border-[#C6A56A] h-5 w-5" />
+                          
+                          {/* Stamped Golden Chapter Header */}
+                          <div className="mb-3 flex items-center justify-between border-b border-[#C6A56A]/30 pb-2">
+                            <span className="flex items-center gap-1.5 text-[9px] sm:text-[10px] tracking-[0.25em] text-[#C6A56A] uppercase font-sans font-semibold">
+                              <Sparkles className="h-3 w-3 text-[#C6A56A]" />
+                              OUR ETERNAL MILESTONE
+                            </span>
+                            <span className="font-sans text-[10px] tracking-widest text-[#D5A1A9] uppercase">
+                              19 MAY 2026
+                            </span>
+                          </div>
+                        </>
+                      )}
+
+                      {/* Ordinary Chapter Meta */}
+                      {!isMilestone && (
+                        <div className="mb-3 flex items-center justify-between border-b border-[#C6A56A]/15 pb-2 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase font-sans">
+                          <span className="text-[#C6A56A]">
+                            CHAPTER {chapterNum} · {item.year}
+                          </span>
+                          <span className="text-[#D5A1A9]/60">{item.tag}</span>
                         </div>
                       )}
 
-                      {/* Top metadata */}
-                      <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-3">
-                        <span className="rounded-full bg-rose-950/80 border border-rose-800/40 px-2.5 sm:px-3 py-0.5 text-[11px] sm:text-xs font-serif font-medium text-amber-300">
-                          {item.year}
-                        </span>
-                        <span className="text-[11px] sm:text-xs text-rose-300/60 font-sans tracking-wide">
-                          • {item.tag}
-                        </span>
-                      </div>
-
-                      {/* Title */}
+                      {/* Chapter Title */}
                       <h3
-                        className={`font-serif text-lg sm:text-2xl font-bold mb-2 sm:mb-3 ${
-                          isMilestone
-                            ? "text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-amber-100 drop-shadow-[0_0_10px_rgba(251,191,36,0.4)]"
-                            : "text-rose-100"
+                        className={`font-serif text-xl sm:text-2xl font-normal mb-3 ${
+                          isMilestone ? "text-[#F4EDE1]" : "text-[#F4EDE1]/95"
                         }`}
                       >
                         {item.title}
                       </h3>
 
                       {/* Description */}
-                      <p className="text-xs sm:text-sm font-sans leading-relaxed text-rose-200/85 mb-3 sm:mb-4">
+                      <p className="text-xs sm:text-sm font-sans leading-relaxed text-[#F4EDE1]/80 mb-4 font-light">
                         {item.description}
                       </p>
 
-                      {/* Scrapbook Handwritten Quote */}
+                      {/* Pull-Quote Plaque */}
                       {item.quote && (
-                        <div className="rounded-2xl border-l-2 border-amber-400 bg-black/40 p-3 sm:p-3.5 italic text-[11px] sm:text-xs font-serif text-amber-200/95 leading-relaxed">
+                        <div
+                          className={`border-l-2 p-3 sm:p-4 italic font-serif text-xs sm:text-[13px] leading-relaxed ${
+                            isMilestone
+                              ? "border-[#C6A56A] bg-[#10090C]/60 text-[#F4EDE1]"
+                              : "border-[#C6A56A]/40 bg-[#10090C]/40 text-[#D5A1A9]"
+                          }`}
+                        >
                           &ldquo;{item.quote}&rdquo;
                         </div>
                       )}
 
-                      {/* Stamped Date seal */}
+                      {/* Subtle Date Stamping */}
                       {item.dateStr && (
-                        <div className="mt-3 sm:mt-4 flex items-center justify-end gap-1.5 text-[11px] sm:text-xs text-rose-300/70 font-sans">
-                          <Calendar className="h-3.5 w-3.5 text-amber-400" />
+                        <div className="mt-4 flex items-center justify-end gap-1.5 text-[10px] sm:text-[11px] text-[#C6A56A]/75 font-sans tracking-widest uppercase">
+                          <Calendar className="h-3 w-3 text-[#C6A56A]" />
                           <span>{item.dateStr}</span>
                         </div>
                       )}
@@ -145,14 +147,21 @@ export default function StoryTimeline() {
           </div>
         </div>
 
-        {/* Milestone callout bar */}
-        <div className="rounded-3xl border border-amber-500/50 bg-gradient-to-r from-[#32081d] via-[#480c29] to-[#250516] p-5 sm:p-7 text-center shadow-2xl">
-          <p className="font-serif text-sm sm:text-xl text-amber-200 font-medium tracking-wide">
+        {/* Curator's Epilogue Inscription Plaque */}
+        <div className="border border-[#C6A56A]/30 bg-[#15060E] p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 text-[9px] tracking-[0.3em] uppercase text-[#C6A56A]/60 font-sans">
+            ETERNAL CHRONICLE
+          </div>
+          <p className="pt-3 font-serif text-base sm:text-xl md:text-2xl text-[#F4EDE1] font-normal leading-relaxed">
             &ldquo;{SITE_CONFIG.dates.relationshipMilestoneText}&rdquo;
           </p>
-          <p className="mt-1.5 text-[11px] sm:text-xs text-rose-200/80 font-sans">
-            Held in my heart forever and always • Tanvir ❤️ Subhana
-          </p>
+          <div className="mt-3 flex items-center justify-center gap-3 text-xs sm:text-sm text-[#D5A1A9]/80 font-serif">
+            <span>Navodaya to AVA</span>
+            <span className="text-[#C6A56A]">·</span>
+            <span>19 May 2026</span>
+            <span className="text-[#C6A56A]">·</span>
+            <span className="font-handwriting text-lg sm:text-xl text-[#C6A56A]">Tanvir &amp; Subhana</span>
+          </div>
         </div>
       </div>
     </section>

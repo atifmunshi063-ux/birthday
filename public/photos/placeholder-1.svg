@@ -1,45 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2d0818"/>
-      <stop offset="50%" stop-color="#4a0e28"/>
-      <stop offset="100%" stop-color="#19040e"/>
-    </linearGradient>
-    <radialGradient id="goldGlow" cx="50%" cy="40%" r="50%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    <radialGradient id="p1Grad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3b0f20"/>
+      <stop offset="60%" stop-color="#1f0911"/>
+      <stop offset="100%" stop-color="#10090C"/>
     </radialGradient>
+    <linearGradient id="goldPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C78A"/>
+      <stop offset="50%" stop-color="#C6A56A"/>
+      <stop offset="100%" stop-color="#917237"/>
+    </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#bg1)"/>
-  <circle cx="300" cy="350" r="280" fill="url(#goldGlow)"/>
+
+  <!-- Museum Mat Canvas -->
+  <rect width="800" height="1000" fill="#140a0e"/>
   
-  <!-- Decorative Floral Frame -->
-  <rect x="30" y="30" width="540" height="740" rx="20" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-  <rect x="45" y="45" width="510" height="710" rx="16" fill="none" stroke="#fb7185" stroke-width="1" opacity="0.4"/>
-  
-  <!-- Central Romantic Silhouette & Rose Motif -->
-  <g transform="translate(300, 340)">
-    <!-- Blooming Petals -->
-    <path d="M0 -90 C-40 -120 -80 -80 0 0 C80 -80 40 -120 0 -90 Z" fill="#f43f5e" opacity="0.85"/>
-    <path d="M-60 -40 C-100 -50 -90 10 0 0 C-90 10 -100 -50 -60 -40 Z" fill="#fb7185" opacity="0.7"/>
-    <path d="M60 -40 C100 -50 90 10 0 0 C90 10 100 -50 60 -40 Z" fill="#fb7185" opacity="0.7"/>
-    <path d="M-40 40 C-60 80 -10 90 0 0 C-10 90 -60 80 -40 40 Z" fill="#e11d48" opacity="0.9"/>
-    <path d="M40 40 C60 80 10 90 0 0 C10 90 60 80 40 40 Z" fill="#e11d48" opacity="0.9"/>
-    <circle cx="0" cy="0" r="14" fill="#fbbf24"/>
-    
-    <!-- Delicate Rose Stem and Leaves -->
-    <path d="M0 0 Q-10 80 10 160 Q0 210 -5 260" fill="none" stroke="#10b981" stroke-width="3" opacity="0.7"/>
-    <path d="M-3 90 Q-40 70 -50 100 Q-20 110 -3 90 Z" fill="#059669" opacity="0.6"/>
-    <path d="M6 140 Q40 120 50 150 Q20 160 6 140 Z" fill="#059669" opacity="0.6"/>
+  <!-- Passe-Partout Inner Window -->
+  <rect x="50" y="50" width="700" height="900" fill="url(#p1Grad)" stroke="url(#goldPlate)" stroke-width="0.8" opacity="0.95"/>
+  <rect x="65" y="65" width="670" height="870" fill="none" stroke="#D5A1A9" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.3"/>
+
+  <!-- Botanical Rose Silhouette Motif -->
+  <g transform="translate(400, 420)">
+    <circle cx="0" cy="0" r="180" fill="#461426" opacity="0.4" filter="blur(30px)"/>
+    <path d="M0 -120 C-60 -150 -130 -80 -70 20 C-140 60 -40 160 0 140 C40 160 140 60 70 20 C130 -80 60 -150 0 -120 Z" fill="#6a1a35" opacity="0.85" stroke="url(#goldPlate)" stroke-width="0.75"/>
+    <path d="M-30 -60 C-80 -70 -70 10 0 40 C70 10 80 -70 30 -60 C10 -80 -10 -80 -30 -60 Z" fill="#912449" opacity="0.9"/>
+    <circle cx="0" cy="-10" r="10" fill="url(#goldPlate)"/>
   </g>
 
-  <!-- Golden Stars & Sparkles -->
-  <polygon points="120,150 125,165 140,170 125,175 120,190 115,175 100,170 115,165" fill="#fef08a" opacity="0.7"/>
-  <polygon points="480,200 484,212 496,216 484,220 480,232 476,220 464,216 476,212" fill="#fef08a" opacity="0.8"/>
-  <polygon points="450,580 453,590 463,593 453,596 450,606 447,596 437,593 447,590" fill="#fef08a" opacity="0.6"/>
-  
-  <!-- Typography & Poetic Quote -->
-  <text x="300" y="650" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#fef3c7" text-anchor="middle" letter-spacing="2">GRACE &amp; RADIANCE</text>
-  <text x="300" y="685" font-family="'Times New Roman', serif" font-style="italic" font-size="16" fill="#fbcfe8" text-anchor="middle" opacity="0.9">"Your smile brings peace to my entire universe"</text>
-  <text x="300" y="720" font-family="sans-serif" font-size="12" fill="#f59e0b" text-anchor="middle" letter-spacing="3">SUBHANA ❤️</text>
+  <!-- Roman Numeral & Museum Plate Info -->
+  <text x="400" y="720" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" letter-spacing="6" fill="url(#goldPlate)" text-anchor="middle">PLATE I · GRACE &amp; RADIANCE</text>
+  <line x1="320" y1="740" x2="480" y2="740" stroke="url(#goldPlate)" stroke-width="0.6" opacity="0.5"/>
+  <text x="400" y="780" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-style="italic" fill="#F4EDE1" text-anchor="middle">"Your smile brings peace to my entire universe."</text>
+  <text x="400" y="820" font-family="'Inter', sans-serif" font-size="10" letter-spacing="4" fill="#D5A1A9" text-anchor="middle" opacity="0.8">EDITION NO. 01 · SUBHANA</text>
 </svg>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Heart, Star, Lock, Wine, X, CheckCircle2 } from "lucide-react";
+import { Sparkles, Star, Lock, Wine, X, Check, Compass } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG, HiddenMessage } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
@@ -11,6 +11,7 @@ export default function HiddenMessages() {
   const [activeMessage, setActiveMessage] = useState<HiddenMessage | null>(null);
 
   const messages = SITE_CONFIG.hiddenMessages;
+  const romanNumerals = ["I", "II", "III", "IV"];
 
   const handleOpenMessage = (item: HiddenMessage) => {
     setActiveMessage(item);
@@ -22,169 +23,201 @@ export default function HiddenMessages() {
 
     if (!discoveredIds.includes(item.id)) {
       setDiscoveredIds((prev) => [...prev, item.id]);
-      // Small celebratory burst
+      // Gentle celebratory stardust burst
       confetti({
-        particleCount: 35,
-        spread: 55,
-        origin: { y: 0.7 },
-        colors: ["#fb7185", "#d4af37", "#fef08a"],
+        particleCount: 40,
+        spread: 60,
+        origin: { y: 0.65 },
+        colors: ["#C6A56A", "#D5A1A9", "#F4EDE1", "#461426"],
       });
     }
   };
 
-  const renderTriggerIcon = (icon: HiddenMessage["icon"]) => {
+  const renderRelicIcon = (icon: HiddenMessage["icon"]) => {
     switch (icon) {
       case "rose":
-        return <span className="text-3xl filter drop-shadow-[0_0_10px_rgba(244,63,94,0.8)]">🌹</span>;
+        return (
+          <svg className="h-7 w-7 text-[#D5A1A9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9s-9 4.03-9 9a9 9 0 0 0 9 9z" stroke="#C6A56A" strokeWidth="1" />
+            <path d="M12 7c-2 0-3.5 1.5-3.5 3.5 0 2 2 3.5 3.5 4.5 1.5-1 3.5-2.5 3.5-4.5C15.5 8.5 14 7 12 7z" fill="#461426" stroke="#C6A56A" />
+            <circle cx="12" cy="10" r="1.5" fill="#C6A56A" />
+          </svg>
+        );
       case "star":
-        return (
-          <Star className="h-7 w-7 sm:h-8 sm:w-8 text-amber-300 fill-amber-300 animate-spin filter drop-shadow-[0_0_12px_rgba(251,191,36,0.9)]" />
-        );
+        return <Star className="h-7 w-7 text-[#C6A56A] fill-[#C6A56A]/20" strokeWidth={1.5} />;
       case "bottle":
-        return (
-          <Wine className="h-7 w-7 sm:h-8 sm:w-8 text-rose-300 filter drop-shadow-[0_0_10px_rgba(251,113,133,0.8)]" />
-        );
+        return <Wine className="h-7 w-7 text-[#D5A1A9]" strokeWidth={1.5} />;
       case "lock":
-        return (
-          <Lock className="h-7 w-7 sm:h-8 sm:w-8 text-amber-400 fill-amber-400 filter drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
-        );
+        return <Lock className="h-7 w-7 text-[#C6A56A]" strokeWidth={1.5} />;
       default:
-        return <Heart className="h-7 w-7 sm:h-8 sm:w-8 text-rose-500 fill-rose-500" />;
+        return <Compass className="h-7 w-7 text-[#C6A56A]" strokeWidth={1.5} />;
     }
   };
 
   return (
     <section
       id="secrets"
-      className="relative min-h-screen w-full bg-gradient-to-b from-[#18020d] via-[#240615] to-[#1a020d] px-4 py-20 sm:py-24 text-white"
+      className="relative min-h-screen w-full bg-[#10090C] px-4 py-24 sm:py-32 text-[#F4EDE1] overflow-hidden"
     >
-      <div className="relative z-10 mx-auto max-w-5xl space-y-10 sm:space-y-12 text-center">
-        {/* Section Header */}
-        <div className="space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg">
-            <Sparkles className="h-4 w-4 text-amber-300" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-amber-200">
-              Secret Whispers
-            </span>
-            <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
+      {/* Subtle Ambient Vignettes */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(70,20,38,0.3)_0%,_transparent_65%)]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-5xl bg-[radial-gradient(ellipse_at_bottom,_rgba(198,165,106,0.06)_0%,_transparent_70%)]" />
+
+      <div className="relative z-10 mx-auto max-w-5xl space-y-12 sm:space-y-16 text-center">
+        {/* Curatorial Header */}
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+            <span>RELIQUARY</span>
+            <span className="text-[#C6A56A]/40">·</span>
+            <span>CHAPTER V</span>
+            <span className="text-[#C6A56A]/40">·</span>
+            <span>SECRET DISCOVERIES</span>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2">
-            Hidden Love Messages 🌸✨
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#F4EDE1]">
+            Private Relics &amp; Hidden Whispers
           </h2>
 
-          <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-sans text-rose-200/80 px-2 leading-relaxed">
-            I have hidden little tokens of affection across this world. Tap each one to discover a secret message written only for you.
+          <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-serif italic text-[#D5A1A9]/80 leading-relaxed px-4">
+            &ldquo;Four intimate tokens preserved in this digital atelier. Touch each heirloom to unveil a private thought written only for you.&rdquo;
           </p>
 
-          {/* Discovery progress indicator */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-black/40 px-3.5 sm:px-4 py-1 text-xs text-rose-200">
-            <CheckCircle2 className="h-3.5 w-3.5 text-amber-400" />
-            <span>
-              {discoveredIds.length} of {messages.length} Secrets Unlocked
+          <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C6A56A]/50 to-transparent" />
+
+          {/* Discovery Progress Indicator */}
+          <div className="pt-2 inline-flex items-center gap-2 border border-[#C6A56A]/30 bg-[#15060E] px-4 py-1.5 text-xs text-[#C6A56A] font-sans tracking-wider">
+            <Sparkles className="h-3 w-3 text-[#C6A56A]" />
+            <span className="uppercase text-[10px]">
+              {discoveredIds.length} OF {messages.length} RELICS UNVEILED
             </span>
           </div>
         </div>
 
-        {/* 4 Interactive Treasures Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2 sm:pt-4">
-          {messages.map((item) => {
+        {/* 4 Bespoke Relics Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+          {messages.map((item, idx) => {
             const isDiscovered = discoveredIds.includes(item.id);
+            const roman = romanNumerals[idx] || `${idx + 1}`;
 
             return (
               <div
                 key={item.id}
                 onClick={() => handleOpenMessage(item)}
-                className={`group relative flex flex-col items-center justify-between rounded-3xl border p-5 sm:p-6 text-center cursor-pointer transition-all duration-500 hover:-translate-y-2 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+                className={`group relative flex flex-col items-center justify-between border p-6 sm:p-7 text-center cursor-pointer transition-all duration-500 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A] ${
                   isDiscovered
-                    ? "border-amber-400/60 bg-gradient-to-b from-[#3d0a24]/90 to-[#220413]/90 shadow-[0_10px_35px_rgba(212,175,55,0.25)]"
-                    : "border-rose-900/50 bg-[#280718]/70 hover:border-rose-400/60 hover:shadow-[0_10px_30px_rgba(244,63,94,0.3)]"
+                    ? "border-[#C6A56A]/60 bg-[#210912]/90 shadow-[0_15px_45px_rgba(198,165,106,0.15)]"
+                    : "border-[#C6A56A]/20 bg-[#15060E]/90 hover:border-[#C6A56A]/50 hover:shadow-[0_15px_40px_rgba(0,0,0,0.7)]"
                 }`}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") handleOpenMessage(item);
                 }}
-                aria-label={`Unlock ${item.triggerName}`}
+                aria-label={`Unveil relic ${roman}: ${item.triggerName}`}
               >
-                {/* Glowing Icon Orb */}
-                <div className="relative mb-4 sm:mb-5 flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl border border-amber-400/30 bg-black/40 shadow-inner group-hover:scale-110 transition-transform">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-rose-500/20 to-amber-500/20 blur-md group-hover:opacity-100 opacity-60 transition-opacity" />
-                  <div className="relative z-10">{renderTriggerIcon(item.icon)}</div>
+                {/* Relic Inscription Header */}
+                <div className="w-full flex items-center justify-between border-b border-[#C6A56A]/15 pb-2 mb-6 text-[9px] sm:text-[10px] tracking-[0.25em] text-[#C6A56A] uppercase font-sans">
+                  <span>RELIC {roman}</span>
+                  {isDiscovered ? (
+                    <span className="text-[#D5A1A9] flex items-center gap-1">
+                      <Check className="h-3 w-3 text-[#C6A56A]" /> UNVEILED
+                    </span>
+                  ) : (
+                    <span className="text-[#D5A1A9]/50">LOCKED</span>
+                  )}
                 </div>
 
-                <div className="space-y-1.5 mb-4">
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-rose-100 group-hover:text-amber-200 transition-colors">
+                {/* Engraved Medallion Orb */}
+                <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-[#C6A56A]/40 bg-[#10090C] shadow-inner transition-transform duration-500 group-hover:scale-110">
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#461426]/30 to-[#C6A56A]/10 blur-sm" />
+                  <div className="relative z-10">{renderRelicIcon(item.icon)}</div>
+                </div>
+
+                {/* Relic Title & Teaser */}
+                <div className="space-y-2 mb-6">
+                  <h3 className="font-serif text-lg sm:text-xl text-[#F4EDE1] group-hover:text-[#C6A56A] transition-colors">
                     {item.triggerName}
                   </h3>
-                  <p className="text-[11px] sm:text-xs text-rose-300/70 font-sans line-clamp-2">
+                  <p className="text-xs text-[#D5A1A9]/75 font-serif italic line-clamp-2">
                     {item.triggerHint}
                   </p>
                 </div>
 
+                {/* Inscribed Action Pill */}
                 <span
-                  className={`mt-auto rounded-full px-3 py-1 text-[10px] sm:text-[11px] font-serif transition-colors ${
+                  className={`mt-auto border px-3.5 py-1 text-[10px] font-sans tracking-widest uppercase transition-colors ${
                     isDiscovered
-                      ? "bg-amber-400/20 text-amber-200 border border-amber-400/40"
-                      : "bg-rose-950/60 text-rose-300 border border-rose-800/40 group-hover:border-rose-400"
+                      ? "border-[#C6A56A]/40 bg-[#10090C] text-[#C6A56A]"
+                      : "border-[#C6A56A]/20 bg-[#10090C]/60 text-[#D5A1A9]/70 group-hover:border-[#C6A56A]/60 group-hover:text-[#F4EDE1]"
                   }`}
                 >
-                  {isDiscovered ? "Read Again ✨" : "Tap to Reveal ❤️"}
+                  {isDiscovered ? "RE-READ WHISPER" : "TOUCH TO UNVEIL"}
                 </span>
               </div>
             );
           })}
         </div>
 
-        {/* All discovered celebration note */}
+        {/* All Relics Completed Epilogue */}
         {discoveredIds.length === messages.length && (
-          <div className="mx-auto max-w-lg rounded-2xl border border-amber-400/60 bg-gradient-to-r from-rose-950 via-pink-950 to-amber-950 p-4 text-xs sm:text-sm font-serif text-amber-200 shadow-xl animate-fade-in">
-            🎉 You have found every secret whisper, Subhana! But the greatest secret of all is that my love for you grows with every breath.
+          <div className="mx-auto max-w-xl border border-[#C6A56A]/50 bg-[#210912]/95 p-6 text-center shadow-2xl animate-fade-in space-y-2">
+            <p className="font-serif text-base sm:text-lg text-[#F4EDE1] font-normal leading-relaxed">
+              &ldquo;Every secret whisper has now been unveiled, Subhana. Yet the greatest truth is not a hidden secret: my heart is unconditionally and eternally yours.&rdquo;
+            </p>
+            <p className="font-handwriting text-xl text-[#C6A56A] pt-1">
+              With all my devotion, Tanvir
+            </p>
           </div>
         )}
       </div>
 
-      {/* SECRET MESSAGE REVEAL MODAL */}
+      {/* PRIVATE RELIC REVEAL SALON MODAL */}
       {activeMessage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#070205]/95 p-4 backdrop-blur-2xl animate-fade-in"
           onClick={() => setActiveMessage(null)}
           role="dialog"
           aria-modal="true"
           aria-label={activeMessage.title}
         >
+          {/* Overhead Ambient Light */}
+          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-[#C6A56A]/10 blur-[100px]" />
+
           <div
-            className="relative max-w-lg w-full rounded-3xl border-2 border-amber-400/60 bg-gradient-to-b from-[#35081f] to-[#1c030f] p-6 sm:p-8 text-center text-white shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-h-[90vh] overflow-y-auto"
+            className="relative max-w-lg w-full border border-[#C6A56A]/50 bg-[#15060E] p-7 sm:p-10 text-center text-[#F4EDE1] shadow-[0_30px_90px_rgba(0,0,0,0.95)] max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close button */}
+            {/* Close Button */}
             <button
               onClick={() => setActiveMessage(null)}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-rose-300 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-amber-300"
-              aria-label="Close message"
+              className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center border border-[#C6A56A]/30 text-[#F4EDE1] transition-colors hover:border-[#C6A56A] hover:bg-[#210912]"
+              aria-label="Close whisper"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
 
-            {/* Icon Banner */}
-            <div className="mx-auto mb-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-amber-400/40 bg-gradient-to-tr from-rose-600/40 to-amber-500/40 shadow-lg">
-              {renderTriggerIcon(activeMessage.icon)}
+            {/* Medallion Icon */}
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#C6A56A]/50 bg-[#10090C] shadow-lg">
+              {renderRelicIcon(activeMessage.icon)}
             </div>
 
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-200 mb-1">
+            {/* Title & Subtitle */}
+            <h3 className="font-serif text-2xl sm:text-3xl text-[#F4EDE1] font-normal mb-1">
               {activeMessage.title}
             </h3>
-            <p className="text-[11px] sm:text-xs uppercase tracking-wider text-rose-300/70 font-sans mb-5 sm:mb-6">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#C6A56A] font-sans mb-6">
               {activeMessage.subtitle}
             </p>
 
-            <div className="rounded-2xl border border-rose-500/30 bg-black/30 p-4 sm:p-6 text-sm sm:text-base font-serif italic text-rose-100 leading-relaxed shadow-inner">
+            {/* Inscribed Message Box */}
+            <div className="border border-[#C6A56A]/25 bg-[#10090C]/80 p-5 sm:p-7 text-sm sm:text-base font-serif italic text-[#F4EDE1]/90 leading-relaxed text-left">
               &ldquo;{activeMessage.message}&rdquo;
             </div>
 
-            <div className="mt-5 sm:mt-6 flex items-center justify-center gap-2 text-xs font-serif text-amber-300/80">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Whispered with love by Tanvir</span>
+            {/* Curatorial Seal Footer */}
+            <div className="mt-6 flex items-center justify-center gap-2 text-xs font-serif text-[#D5A1A9]/80">
+              <Sparkles className="h-3 w-3 text-[#C6A56A]" />
+              <span>Whispered in reverence by Tanvir</span>
             </div>
           </div>
         </div>

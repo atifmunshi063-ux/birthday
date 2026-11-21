@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Lock, Unlock, Sparkles, Heart, AlertCircle, HelpCircle } from "lucide-react";
+import Image from "next/image";
+import { AlertCircle, HelpCircle, ArrowRight } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
@@ -46,7 +47,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
         const count = 180;
         const defaults = {
           origin: { y: 0.6 },
-          colors: ["#f43f5e", "#fb7185", "#d4af37", "#fef08a", "#ffffff"],
+          colors: ["#C6A56A", "#D5A1A9", "#F4EDE1", "#461426", "#ffffff"],
         };
 
         function fire(particleRatio: number, opts: confetti.Options) {
@@ -77,173 +78,190 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#18030b] via-[#240613] to-[#120208] px-4 py-8 text-white">
-      {/* Background radial glow */}
+    <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#10090C] text-[#F4EDE1] px-6 py-12 lg:py-0">
+      {/* Background Film Grain */}
+      <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-0" />
+
+      {/* Dramatic Atmosphere Vignette */}
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-rose-900/25 blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/3 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-br from-[#461426]/30 via-[#210912]/20 to-transparent blur-[160px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[450px] w-[600px] -translate-x-1/2 rounded-full bg-amber-600/15 blur-[140px]"
+        className="pointer-events-none absolute bottom-0 right-1/4 h-[600px] w-[600px] rounded-full bg-[#C6A56A]/10 blur-[180px]"
         aria-hidden="true"
       />
 
       {/* Golden Expanding Shockwave upon Unlock */}
       {isUnlocked && (
-        <div className="pointer-events-none fixed inset-0 z-30 flex items-center justify-center">
-          <div className="h-40 w-40 rounded-full bg-gradient-to-tr from-amber-400 via-yellow-200 to-rose-400 opacity-80 blur-xl animate-[ping_1.8s_ease-out_forwards]" />
+        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
+          <div className="h-44 w-44 rounded-full bg-gradient-to-tr from-[#C6A56A] via-[#F4EDE1] to-[#D5A1A9] opacity-80 blur-2xl animate-[ping_1.8s_ease-out_forwards]" />
         </div>
       )}
 
-      {/* Decorative floral and romantic top badge */}
-      <div className="mb-6 flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/40 px-4 py-1.5 backdrop-blur-md shadow-lg animate-fade-in">
-        <Sparkles className="h-4 w-4 text-amber-300 animate-pulse" />
-        <span className="text-[11px] sm:text-xs tracking-widest uppercase font-serif text-rose-200">
-          A Private Gift for Subhana
-        </span>
-        <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
-      </div>
+      {/* Main Asymmetrical Editorial Container */}
+      <div className="relative z-10 mx-auto max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        
+        {/* Left Editorial Art Column (7 cols on desktop) */}
+        <div className="lg:col-span-7 space-y-8 text-left">
+          
+          {/* Chapter Metadata */}
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
+              CHAPTER I · THE THRESHOLD
+            </span>
+            <span className="h-[1px] w-12 bg-[#C6A56A]/30" />
+            <span className="text-[10px] font-sans tracking-[0.2em] uppercase text-[#D5A1A9]/70">
+              SUBHANA&apos;S PRIVATE WORLD
+            </span>
+          </div>
 
-      {/* Card container */}
-      <div className="relative z-10 w-full max-w-md rounded-3xl border border-rose-900/50 bg-[#280716]/85 p-6 sm:p-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-all duration-500">
-        {/* 3D Realistic Golden Lock */}
-        <div className="relative mx-auto mb-6 sm:mb-8 flex h-28 w-28 items-center justify-center perspective-1000">
-          {/* Glowing Aura Ring */}
-          <div
-            className={`absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500/30 to-rose-500/30 blur-xl transition-all duration-700 ${
-              isUnlocked ? "scale-150 opacity-100 bg-amber-400/60" : "animate-pulse opacity-70"
-            }`}
-          />
+          {/* Grand Headline */}
+          <div className="space-y-4">
+            <h1 className="font-cormorant text-4xl sm:text-6xl lg:text-7xl font-normal tracking-[0.04em] leading-[1.08] text-[#F4EDE1]">
+              A Little Surprise Awaits You,{" "}
+              <span className="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#F4EDE1] via-[#E5C78A] to-[#D5A1A9]">
+                Subhana.
+              </span>
+            </h1>
+            
+            <p className="max-w-xl text-sm sm:text-base font-sans font-light leading-relaxed text-[#F4EDE1]/75">
+              Someone special who holds you closer than the stars has prepared a little world just for you.
+              Enter the secret password whispered to your heart to open the door.
+            </p>
+          </div>
 
-          {/* 3D Golden Padlock SVG Container */}
-          <div
-            className={`relative flex flex-col items-center justify-center transition-all duration-700 ${
-              isUnlocked ? "rotate-12 scale-110 drop-shadow-[0_0_35px_rgba(251,191,36,0.9)]" : ""
-            }`}
-          >
-            {/* Shackle */}
-            <div
-              className={`h-12 w-14 rounded-t-full border-4 border-amber-300 transition-all duration-500 ${
-                isUnlocked
-                  ? "-translate-y-3.5 rotate-[-35deg] origin-top-left border-yellow-200"
-                  : "border-amber-400 shadow-sm"
-              }`}
+          {/* Framed Botanical Fine Art Vignette */}
+          <div className="relative h-48 sm:h-64 w-full sm:w-[480px] overflow-hidden rounded-sm border border-[#C6A56A]/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+            <Image
+              src="/editorial/cinematic-rose.svg"
+              alt="Atelier Floral Still Life"
+              fill
+              className="object-cover transition-transform duration-700 hover:scale-105"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10090C] via-transparent to-transparent opacity-75" />
+            
+            <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] font-serif uppercase tracking-[0.2em] text-[#C6A56A]/90">
+              <span>PLATE 01 · DEVOTION</span>
+              <span>19 · 12 · 2026</span>
+            </div>
+          </div>
+        </div>
 
-            {/* Lock Body */}
-            <div className="relative -mt-2 flex h-16 w-20 items-center justify-center rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-[#e2c974] via-[#c59b27] to-[#8d6910] shadow-[0_8px_25px_rgba(0,0,0,0.6)]">
-              {/* Inner bevel */}
-              <div className="flex h-12 w-16 items-center justify-center rounded-xl bg-gradient-to-b from-[#8f6e16] to-[#594206] shadow-inner">
-                {isUnlocked ? (
-                  <Sparkles className="h-6 w-6 text-amber-200 animate-spin" />
-                ) : (
-                  /* Glowing Keyhole */
-                  <div className="flex flex-col items-center">
-                    <div className="h-3 w-3 rounded-full bg-black shadow-[0_0_6px_rgba(251,191,36,0.8)]" />
-                    <div className="h-3 w-1.5 -mt-0.5 bg-black" />
-                  </div>
-                )}
+        {/* Right Haute Couture Unlock Column (5 cols on desktop) */}
+        <div className="lg:col-span-5 bg-[#17060e]/80 border border-[#C6A56A]/25 p-8 sm:p-10 rounded-sm shadow-[0_25px_60px_rgba(0,0,0,0.85)] backdrop-blur-md space-y-8">
+          
+          {/* Minimalist Emblem Header */}
+          <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-5">
+            <div>
+              <p className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
+                PRIVATE ACCESS
+              </p>
+              <h2 className="font-cormorant text-xl font-bold tracking-wider text-[#F4EDE1] mt-0.5">
+                The Secret Key
+              </h2>
+            </div>
+            
+            {/* Antique Keyhole Seal */}
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C6A56A]/40 bg-[#210912] shadow-inner">
+              <span className="text-sm font-serif text-[#C6A56A]">✦</span>
+            </div>
+          </div>
+
+          {/* Password Form */}
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <label className="block text-[10px] font-serif uppercase tracking-[0.2em] text-[#D5A1A9]/80">
+                Secret Phrase
+              </label>
+              
+              <div
+                className={`relative border-b transition-colors duration-300 pb-2 ${
+                  isInputFocused ? "border-[#C6A56A]" : "border-[#C6A56A]/30"
+                }`}
+              >
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (error) setError(null);
+                  }}
+                  onFocus={() => setIsInputFocused(true)}
+                  onBlur={() => setIsInputFocused(false)}
+                  placeholder="Enter your secret password"
+                  disabled={isLoading || isUnlocked}
+                  className="w-full bg-transparent px-0 text-base font-serif tracking-widest text-[#F4EDE1] placeholder-[#D5A1A9]/40 focus:outline-none"
+                  autoFocus
+                  aria-label="Secret password"
+                />
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Headings */}
-        <h1 className="mb-3 font-serif text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-rose-200 to-amber-200">
-          {SITE_CONFIG.passwordProtection.welcomeMessage}
-        </h1>
+            {/* Error Message */}
+            {error && (
+              <div
+                role="alert"
+                className="flex items-center gap-2 rounded-sm bg-[#461426]/60 p-3 text-xs text-[#F4EDE1] border border-[#C6A56A]/30 animate-shake"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#C6A56A]" />
+                <span className="font-sans leading-relaxed">{error}</span>
+              </div>
+            )}
 
-        <p className="mb-6 sm:mb-8 text-xs sm:text-sm leading-relaxed text-rose-200/80 font-sans">
-          {SITE_CONFIG.passwordProtection.welcomeSubtitle}
-        </p>
-
-        {/* Password Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div
-            className={`relative rounded-2xl p-[1px] transition-all duration-300 ${
-              isInputFocused
-                ? "bg-gradient-to-r from-amber-400 via-rose-500 to-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.35)]"
-                : "bg-rose-500/30"
-            }`}
-          >
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                if (error) setError(null);
-              }}
-              onFocus={() => setIsInputFocused(true)}
-              onBlur={() => setIsInputFocused(false)}
-              placeholder={SITE_CONFIG.passwordProtection.inputPlaceholder}
-              disabled={isLoading || isUnlocked}
-              className="w-full min-h-[48px] rounded-2xl bg-black/60 px-4 py-3 sm:py-3.5 text-center text-sm font-medium text-rose-100 placeholder-rose-300/40 shadow-inner backdrop-blur-sm transition-all focus:bg-black/80 focus:outline-none disabled:opacity-50"
-              autoFocus
-              aria-label="Secret password"
-            />
-          </div>
-
-          {/* Error Message */}
-          {error && (
-            <div
-              role="alert"
-              className="flex items-center justify-center gap-2 rounded-xl bg-rose-950/70 p-3 text-xs text-rose-300 border border-rose-800/60 animate-shake"
+            {/* Unlock Button */}
+            <button
+              type="submit"
+              disabled={isLoading || isUnlocked || !password.trim()}
+              className="group relative flex w-full min-h-[48px] items-center justify-center overflow-hidden rounded-full border border-[#C6A56A] bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-6 py-3.5 text-xs font-serif uppercase tracking-[0.25em] text-[#F4EDE1] shadow-[0_10px_30px_rgba(33,9,18,0.7)] transition-all duration-300 hover:border-[#E5C78A] hover:text-[#FFF9EB] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
-              <span>{error}</span>
-            </div>
-          )}
+              <span className="relative z-10 flex items-center gap-2">
+                {isLoading ? (
+                  <>
+                    <span className="h-3.5 w-3.5 animate-spin rounded-full border border-white border-t-transparent" />
+                    <span>Unlocking Sanctuary...</span>
+                  </>
+                ) : isUnlocked ? (
+                  <>
+                    <span className="text-[#C6A56A]">✦</span>
+                    <span>Welcome, Subhana</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Unlock Your Surprise</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 text-[#C6A56A]" />
+                  </>
+                )}
+              </span>
+            </button>
+          </form>
 
-          {/* Unlock Button */}
-          <button
-            type="submit"
-            disabled={isLoading || isUnlocked || !password.trim()}
-            className="group relative flex w-full min-h-[48px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 px-6 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_25px_rgba(244,63,94,0.4)] transition-all duration-300 hover:shadow-[0_12px_30px_rgba(244,63,94,0.6)] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <span className="relative z-10 flex items-center gap-2 font-serif">
-              {isLoading ? (
-                <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  <span>Unlocking Magic...</span>
-                </>
-              ) : isUnlocked ? (
-                <>
-                  <Sparkles className="h-4 w-4 text-amber-200" />
-                  <span>Door Opened ❤️</span>
-                </>
-              ) : (
-                <>
-                  <span>{SITE_CONFIG.passwordProtection.unlockButtonText}</span>
-                  <Heart className="h-4 w-4 transition-transform group-hover:scale-125 fill-white text-white" />
-                </>
-              )}
-            </span>
-          </button>
-        </form>
+          {/* Hint Citation */}
+          <div className="pt-2 border-t border-[#C6A56A]/15 text-center">
+            <button
+              type="button"
+              onClick={() => setShowHint(!showHint)}
+              className="inline-flex items-center gap-1.5 text-[10px] font-serif uppercase tracking-[0.2em] text-[#D5A1A9]/60 hover:text-[#C6A56A] transition-colors focus-visible:outline-none"
+            >
+              <HelpCircle className="h-3 w-3" />
+              <span>{showHint ? "Hide Footnote" : "Footnote · Need A Hint?"}</span>
+            </button>
 
-        {/* Password Hint toggle */}
-        <div className="mt-6 border-t border-rose-950/80 pt-4">
-          <button
-            type="button"
-            onClick={() => setShowHint(!showHint)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-xs text-rose-300/60 hover:text-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-300 rounded-lg px-2"
-          >
-            <HelpCircle className="h-3.5 w-3.5" />
-            <span>{showHint ? "Hide Hint" : "Need a little hint?"}</span>
-          </button>
-
-          {showHint && (
-            <p className="mt-2 text-xs italic text-amber-300/90 bg-rose-950/40 p-2.5 rounded-xl border border-amber-500/20 animate-fade-in">
-              {SITE_CONFIG.passwordProtection.hint}
-            </p>
-          )}
+            {showHint && (
+              <p className="mt-3 text-xs italic text-[#C6A56A] bg-[#210912]/80 p-3 rounded-sm border border-[#C6A56A]/20 font-serif animate-fade-in leading-relaxed text-left">
+                {SITE_CONFIG.passwordProtection.hint}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Subtle bottom note */}
-      <p className="mt-8 text-xs font-serif tracking-wider text-rose-300/50">
-        Crafted with love by Tanvir for Subhana
-      </p>
+      {/* Bottom Atelier Fine Print */}
+      <div className="absolute bottom-6 left-0 right-0 text-center">
+        <p className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/40">
+          Handcrafted with devotion by Tanvir for Subhana · 19 December 2026
+        </p>
+      </div>
     </div>
   );
 }

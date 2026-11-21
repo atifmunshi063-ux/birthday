@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Heart, Sparkles, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
 
@@ -11,7 +12,6 @@ interface WelcomeSectionProps {
 
 export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
   const handleEnterClick = () => {
-    // Optionally start audio smoothly if not already playing
     if (romanticAudio && !romanticAudio.getIsPlaying()) {
       romanticAudio.play(SITE_CONFIG.music.audioSrc);
     }
@@ -21,64 +21,97 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
   return (
     <section
       id="welcome"
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-gradient-to-b from-[#140209] via-[#240513] to-[#1a030c] px-4 py-20 text-center text-white"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#10090C] text-[#F4EDE1] px-6 py-20 lg:py-24"
     >
-      {/* Cinematic subtle light spots */}
+      {/* Film Grain Texture */}
+      <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-0" />
+
+      {/* Dramatic Overhead Spotlight and Warm Radiance */}
       <div
-        className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-rose-600/15 blur-[120px]"
+        className="pointer-events-none absolute -top-40 right-1/4 h-[800px] w-[800px] rounded-full bg-gradient-to-b from-[#C6A56A]/12 via-[#461426]/20 to-transparent blur-[160px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-1/2 right-1/4 h-72 w-72 sm:h-96 sm:w-96 -translate-y-1/2 rounded-full bg-amber-500/10 blur-[130px]"
+        className="pointer-events-none absolute bottom-0 left-10 h-[600px] w-[600px] rounded-full bg-[#210912]/40 blur-[180px]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl space-y-6 sm:space-y-8">
-        {/* Elegant top pill */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-rose-950/50 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg animate-fade-in">
-          <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-300 animate-pulse" />
-          <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-amber-200">
-            {SITE_CONFIG.welcomeSection.preTitle}
-          </span>
-          <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-300 animate-pulse" />
-        </div>
+      {/* Top Editorial Bar */}
+      <div className="relative z-10 mx-auto max-w-7xl w-full flex items-center justify-between border-b border-[#C6A56A]/20 pb-4">
+        <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
+          N° 1912 · PRIVATE ATELIER ARCHIVE
+        </span>
+        <span className="text-[10px] font-sans tracking-[0.2em] uppercase text-[#D5A1A9]/70 hidden sm:inline">
+          DEDICATED TO SUBHANA
+        </span>
+        <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
+          19 DECEMBER 2026
+        </span>
+      </div>
 
-        {/* Cinematic Main Heading */}
-        <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-wide text-rose-200 px-2 drop-shadow-[0_2px_15px_rgba(244,63,94,0.3)]">
-          {SITE_CONFIG.welcomeSection.mainHeading}
-        </h2>
+      {/* Main Campaign Hero Content — Asymmetrical Editorial Composition */}
+      <div className="relative z-10 mx-auto max-w-7xl w-full my-auto py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        {/* Left Typography Block (8 cols on desktop) */}
+        <div className="lg:col-span-8 space-y-6 text-left">
+          
+          <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.35em] text-[#C6A56A] flex items-center gap-3">
+            <span className="h-[1px] w-8 bg-[#C6A56A]" />
+            <span>To The Most Beautiful Part Of My World</span>
+          </p>
 
-        {/* Display Title with radiant golden glow */}
-        <div className="py-2">
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight px-2">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200 drop-shadow-[0_0_35px_rgba(244,63,94,0.6)]">
-              {SITE_CONFIG.welcomeSection.birthdayGreeting}
+          <h1 className="font-cormorant text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-normal tracking-[0.03em] leading-[0.98] text-[#F4EDE1]">
+            Happy Birthday, <br />
+            <span className="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#F4EDE1] via-[#E5C78A] to-[#D5A1A9] drop-shadow-[0_4px_25px_rgba(198,165,106,0.3)]">
+              Subhana.
             </span>
           </h1>
+
+          <p className="max-w-xl text-base sm:text-xl font-cormorant italic font-light text-[#F4EDE1]/85 leading-relaxed pt-2">
+            &ldquo;Today is all about you, your smile, your happiness, and all the quiet wonders you deserve in this lifetime.&rdquo;
+          </p>
+
+          {/* Luxury CTA Button */}
+          <div className="pt-6">
+            <button
+              onClick={handleEnterClick}
+              className="group inline-flex min-h-[48px] items-center gap-3 rounded-full border border-[#C6A56A] bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-8 py-4 text-xs font-serif uppercase tracking-[0.25em] text-[#F4EDE1] shadow-[0_12px_35px_rgba(33,9,18,0.7)] transition-all duration-500 hover:border-[#E5C78A] hover:text-[#FFF9EB] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
+            >
+              <span>{SITE_CONFIG.welcomeSection.enterButtonText}</span>
+              <ArrowDown className="h-4 w-4 text-[#C6A56A] transition-transform duration-300 group-hover:translate-y-1" />
+            </button>
+          </div>
         </div>
 
-        {/* Supporting text */}
-        <p className="mx-auto max-w-2xl text-xs sm:text-base md:text-xl font-light leading-relaxed text-rose-100/90 font-sans px-4">
-          {SITE_CONFIG.welcomeSection.supportingText}
-        </p>
+        {/* Right Editorial Still Life Artwork (4 cols on desktop) */}
+        <div className="lg:col-span-4 flex justify-center lg:justify-end">
+          <div className="relative h-80 w-64 sm:h-96 sm:w-72 overflow-hidden rounded-sm border border-[#C6A56A]/40 shadow-[0_25px_70px_rgba(0,0,0,0.85)] group">
+            <Image
+              src="/editorial/cinematic-rose.svg"
+              alt="Atelier Still Life"
+              fill
+              className="object-cover transition-transform duration-1000 group-hover:scale-105"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10090C] via-transparent to-transparent opacity-60" />
 
-        {/* Floating decorative elements */}
-        <div className="flex items-center justify-center gap-4 py-2 sm:py-4">
-          <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
-          <Heart className="h-4 w-4 sm:h-5 sm:w-5 text-rose-500 fill-rose-500 animate-pulse" />
-          <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
-        </div>
+            {/* Inset Hairline Passe-Partout border */}
+            <div className="absolute inset-3 border border-[#C6A56A]/30 pointer-events-none" />
 
-        {/* CTA Enter Button */}
-        <div className="pt-2 sm:pt-4">
-          <button
-            onClick={handleEnterClick}
-            className="group relative inline-flex min-h-[48px] items-center gap-2.5 sm:gap-3 rounded-full border border-amber-400/40 bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-serif font-semibold text-white shadow-[0_10px_35px_rgba(244,63,94,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_15px_45px_rgba(244,63,94,0.6)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-          >
-            <span>{SITE_CONFIG.welcomeSection.enterButtonText}</span>
-            <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-300 group-hover:translate-y-1" />
-          </button>
+            <div className="absolute bottom-4 left-4 right-4 text-center">
+              <p className="text-[9px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]/90">
+                PROLOGUE · THE CELEBRATION
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Bottom Editorial Quote Line */}
+      <div className="relative z-10 mx-auto max-w-7xl w-full flex items-center justify-between border-t border-[#C6A56A]/20 pt-4 text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60">
+        <span>XIX · XII · MMXXVI</span>
+        <span className="italic font-light">Crafted With Love By Tanvir</span>
+        <span>SCROLL TO DISCOVER ↓</span>
       </div>
     </section>
   );

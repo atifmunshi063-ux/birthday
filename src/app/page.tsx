@@ -14,7 +14,7 @@ import MusicPlayer from "@/components/music/MusicPlayer";
 import CustomCursor from "@/components/ui/CustomCursor";
 import RosePetalsCanvas from "@/components/ambient/RosePetalsCanvas";
 import StarFieldCanvas from "@/components/ambient/StarFieldCanvas";
-import { Lock, Heart, ArrowUp, Menu, X, Play } from "lucide-react";
+import { Lock, ArrowUp, Menu, X, Play } from "lucide-react";
 
 export default function Home() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -22,6 +22,7 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [activeSection, setActiveSection] = useState("welcome");
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Check existing session and intro status on mount
   useEffect(() => {
@@ -54,14 +55,19 @@ export default function Home() {
     setMobileMenuOpen(false);
   };
 
-  // Scroll listener for back-to-top button and active section spy
+  // Scroll listener for progress bar, back-to-top button, and active section spy
   useEffect(() => {
     const sections = ["welcome", "celebration", "gallery", "story", "letter", "secrets", "gift"];
 
     const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const currentScroll = window.scrollY;
+      const progress = totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0;
+      setScrollProgress(progress);
 
-      const scrollPosition = window.scrollY + 200;
+      setShowScrollTop(currentScroll > 400);
+
+      const scrollPosition = currentScroll + 250;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPosition) {
@@ -96,6 +102,16 @@ export default function Home() {
     }
   };
 
+  const navChapters = [
+    { id: "welcome", label: "PROLOGUE" },
+    { id: "celebration", label: "I · SALON" },
+    { id: "gallery", label: "II · EXHIBITION" },
+    { id: "story", label: "III · MEMOIR" },
+    { id: "letter", label: "IV · MANUSCRIPT" },
+    { id: "secrets", label: "V · RELIQUARY" },
+    { id: "gift", label: "VI · EPILOGUE" },
+  ];
+
   return (
     <>
       {/* Desktop Custom Romantic Cursor */}
@@ -106,133 +122,131 @@ export default function Home() {
 
       {/* Checking Authentication State */}
       {isAuthenticated === null ? (
-        <div className="flex min-h-screen w-full items-center justify-center bg-[#140209] text-rose-200">
+        <div className="flex min-h-screen w-full items-center justify-center bg-[#10090C] text-[#F4EDE1]">
           <div className="flex flex-col items-center gap-4">
-            <div className="relative flex h-16 w-16 items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-2 border-rose-500/20 border-t-amber-400 animate-spin" />
-              <Heart className="h-6 w-6 text-rose-500 fill-rose-500 animate-pulse" />
+            <div className="relative flex h-16 w-16 items-center justify-center border border-[#C6A56A]/40 bg-[#15060E]">
+              <div className="absolute inset-0 border border-[#C6A56A] animate-ping opacity-30" />
+              <span className="font-serif text-sm text-[#C6A56A] font-semibold">T &amp; S</span>
             </div>
-            <p className="font-serif text-sm tracking-widest text-amber-200 uppercase">
-              Entering Subhana&apos;s World...
+            <p className="font-sans text-[10px] tracking-[0.3em] text-[#C6A56A] uppercase">
+              ENTERING SUBHANA&apos;S ATELIER...
             </p>
           </div>
         </div>
       ) : !isAuthenticated ? (
         /* Unauthenticated: Secret Password Screen */
         <>
-          <StarFieldCanvas particleCount={30} />
-          <RosePetalsCanvas count={18} density="low" />
+          <StarFieldCanvas particleCount={25} />
+          <RosePetalsCanvas count={14} density="low" />
           <PasswordScreen onUnlockSuccess={handleUnlockSuccess} />
         </>
       ) : (
         /* Authenticated: Full Luxury Experience */
-        <main className="relative min-h-screen w-full overflow-x-hidden bg-[#140209] selection:bg-rose-500 selection:text-white">
+        <main className="relative min-h-screen w-full overflow-x-hidden bg-[#10090C] text-[#F4EDE1] selection:bg-[#461426] selection:text-[#F4EDE1]">
+          {/* Scroll Progress Hairline at the Very Top */}
+          <div className="fixed top-0 left-0 right-0 z-50 h-[1.5px] bg-transparent">
+            <div
+              className="h-full bg-gradient-to-r from-[#C6A56A] via-[#E2C974] to-[#C6A56A] shadow-[0_0_8px_rgba(198,165,106,0.8)] transition-all duration-150"
+              style={{ width: `${scrollProgress}%` }}
+            />
+          </div>
+
           {/* Ambient background particles & petals */}
-          <StarFieldCanvas particleCount={50} />
-          <RosePetalsCanvas count={24} density="medium" />
+          <StarFieldCanvas particleCount={40} />
+          <RosePetalsCanvas count={20} density="medium" />
 
           {/* Persistent Romantic Audio Player with Vinyl Disc */}
           <MusicPlayer />
 
-          {/* Luxury Sticky Navigation Header */}
-          <header className="fixed top-0 left-0 right-0 z-40 border-b border-rose-900/40 bg-[#19030e]/85 backdrop-blur-xl">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-              {/* Logo / Title */}
+          {/* Luxury Floating Atelier Navigation Bar */}
+          <header className="fixed top-0 left-0 right-0 z-40 border-b border-[#C6A56A]/20 bg-[#10090C]/85 backdrop-blur-2xl transition-all duration-300">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
+              {/* Logo / Atelier Monogram */}
               <button
                 onClick={() => scrollToSection("welcome")}
-                className="flex items-center gap-2 text-left focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg p-1"
-                aria-label="Scroll to top"
+                className="flex items-center gap-3 text-left focus-visible:ring-1 focus-visible:ring-[#C6A56A] p-1 group"
+                aria-label="Scroll to top of atelier"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-600/30 border border-amber-400/40 text-rose-400">
-                  <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
+                <div className="flex h-8 w-8 items-center justify-center border border-[#C6A56A]/60 bg-[#15060E] text-[#C6A56A] shadow-sm transition-colors group-hover:border-[#C6A56A] group-hover:bg-[#210912]">
+                  <span className="font-serif text-[11px] font-semibold">T &amp; S</span>
                 </div>
                 <div>
-                  <span className="font-serif text-sm font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 to-amber-200 sm:text-base">
+                  <span className="font-serif text-sm tracking-wide text-[#F4EDE1] group-hover:text-[#C6A56A] transition-colors sm:text-base">
                     Subhana&apos;s World
                   </span>
-                  <span className="hidden sm:inline-block ml-2 text-[10px] text-rose-300/60 font-serif uppercase tracking-widest">
-                    • Tanvir
+                  <span className="hidden sm:inline-block ml-2 text-[9px] text-[#C6A56A]/70 font-sans uppercase tracking-[0.25em]">
+                    · ATELIER
                   </span>
                 </div>
               </button>
 
-              {/* Desktop Nav Links */}
-              <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-                {[
-                  { id: "welcome", label: "Welcome" },
-                  { id: "celebration", label: "Celebration" },
-                  { id: "gallery", label: "Memories" },
-                  { id: "story", label: "Our Story" },
-                  { id: "letter", label: "Letter" },
-                  { id: "secrets", label: "Whispers" },
-                  { id: "gift", label: "The Gift 🎁" },
-                ].map((link) => (
+              {/* Desktop Chapter Navigation */}
+              <nav className="hidden lg:flex items-center gap-7" aria-label="Atelier Chapters">
+                {navChapters.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollToSection(link.id)}
-                    className={`text-xs font-serif tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-300 rounded px-1.5 py-0.5 ${
+                    className={`relative text-[10px] font-sans tracking-[0.25em] transition-colors py-1 ${
                       activeSection === link.id
-                        ? "text-amber-200 font-semibold border-b border-amber-400"
-                        : "text-rose-200/80 hover:text-amber-200"
+                        ? "text-[#C6A56A] font-semibold"
+                        : "text-[#F4EDE1]/60 hover:text-[#F4EDE1]"
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {activeSection === link.id && (
+                      <span className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#C6A56A] shadow-[0_0_6px_rgba(198,165,106,0.6)]" />
+                    )}
                   </button>
                 ))}
               </nav>
 
-              {/* Replay Intro, Lock Surprise & Mobile Hamburger */}
-              <div className="flex items-center gap-2">
+              {/* Right Controls: Replay Intro, Lock & Mobile Trigger */}
+              <div className="flex items-center gap-3">
                 <button
                   onClick={handleReplayIntro}
-                  className="hidden sm:flex min-h-[34px] items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-950/40 px-3 py-1 text-xs font-serif text-amber-200 hover:text-white hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                  aria-label="Replay intro animation"
-                  title="Replay intro animation"
+                  className="hidden sm:flex min-h-[32px] items-center gap-1.5 border border-[#C6A56A]/30 bg-[#15060E] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#C6A56A] hover:border-[#C6A56A] hover:bg-[#210912] transition-colors"
+                  aria-label="Replay prologue animation"
+                  title="Replay prologue"
                 >
                   <Play className="h-3 w-3" />
-                  <span>Intro</span>
+                  <span>Prologue</span>
                 </button>
 
                 <button
                   onClick={handleLockSurprise}
-                  className="flex min-h-[34px] items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/60 px-3 py-1 text-xs font-serif text-rose-300 hover:text-amber-200 hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                  aria-label="Lock website"
+                  className="flex min-h-[32px] items-center gap-1.5 border border-[#C6A56A]/30 bg-[#15060E] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#D5A1A9] hover:border-[#C6A56A] hover:text-[#F4EDE1] transition-colors"
+                  aria-label="Lock atelier website"
                   title="Lock website"
                 >
-                  <Lock className="h-3 w-3" />
+                  <Lock className="h-3 w-3 text-[#C6A56A]" />
                   <span className="hidden sm:inline">Lock</span>
                 </button>
 
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="flex md:hidden h-9 w-9 items-center justify-center rounded-full text-rose-200 hover:text-white focus-visible:ring-2 focus-visible:ring-amber-300"
-                  aria-label="Toggle navigation menu"
+                  className="flex lg:hidden h-8 w-8 items-center justify-center border border-[#C6A56A]/30 bg-[#15060E] text-[#F4EDE1] hover:border-[#C6A56A] transition-colors"
+                  aria-label="Toggle atelier chapters menu"
                   aria-expanded={mobileMenuOpen}
                 >
-                  {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                  {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            {/* Mobile Dropdown Menu */}
+            {/* Mobile Dropdown Chapter Directory */}
             {mobileMenuOpen && (
-              <div className="md:hidden border-t border-rose-900/40 bg-[#1a030d] px-4 py-4 space-y-1 animate-fade-in shadow-2xl">
-                {[
-                  { id: "welcome", label: "Welcome" },
-                  { id: "celebration", label: "Birthday Celebration" },
-                  { id: "gallery", label: "Photo Memories" },
-                  { id: "story", label: "Our Little Story" },
-                  { id: "letter", label: "A Letter From Tanvir" },
-                  { id: "secrets", label: "Hidden Love Whispers" },
-                  { id: "gift", label: "Final Surprise Gift 🎁" },
-                ].map((link) => (
+              <div className="lg:hidden border-t border-[#C6A56A]/20 bg-[#10090C]/98 px-6 py-6 space-y-3 animate-fade-in shadow-2xl backdrop-blur-3xl">
+                <div className="text-[9px] tracking-[0.3em] uppercase text-[#C6A56A] font-sans border-b border-[#C6A56A]/20 pb-2">
+                  ATELIER CHAPTER DIRECTORY
+                </div>
+                {navChapters.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollToSection(link.id)}
-                    className={`block w-full text-left py-2.5 px-3 rounded-xl text-sm font-serif transition-colors ${
+                    className={`block w-full text-left py-2 px-3 text-xs font-serif transition-colors ${
                       activeSection === link.id
-                        ? "bg-rose-900/40 text-amber-200 font-semibold"
-                        : "text-rose-200 hover:text-amber-200 hover:bg-rose-950/40"
+                        ? "border-l-2 border-[#C6A56A] bg-[#210912] text-[#C6A56A]"
+                        : "text-[#F4EDE1]/80 hover:text-[#C6A56A] hover:bg-[#15060E]"
                     }`}
                   >
                     {link.label}
@@ -241,41 +255,41 @@ export default function Home() {
 
                 <button
                   onClick={handleReplayIntro}
-                  className="block w-full text-left py-2.5 px-3 rounded-xl text-sm font-serif text-amber-300 hover:bg-rose-950/40 transition-colors border-t border-rose-900/40 mt-2"
+                  className="block w-full text-left py-2 px-3 text-xs font-serif text-[#C6A56A] border-t border-[#C6A56A]/20 mt-3 pt-3"
                 >
-                  ▶ Replay Intro
+                  ▶ Replay Prologue Introduction
                 </button>
               </div>
             )}
           </header>
 
-          {/* SECTION 02: Welcome Experience */}
+          {/* SECTION 02: Welcome Experience (Prologue) */}
           <WelcomeSection onEnter={() => scrollToSection("celebration")} />
 
-          {/* SECTION 03: Birthday Celebration */}
+          {/* SECTION 03: Birthday Celebration (Salon) */}
           <CelebrationSection />
 
-          {/* SECTION 04: Beautiful Photo Gallery */}
+          {/* SECTION 04: Beautiful Photo Gallery (Exhibition) */}
           <GallerySection />
 
-          {/* SECTION 05: Our Little Story Timeline */}
+          {/* SECTION 05: Our Little Story Timeline (Memoir) */}
           <StoryTimeline />
 
-          {/* SECTION 06: A Letter From Tanvir */}
+          {/* SECTION 06: A Letter From Tanvir (Manuscript) */}
           <LoveLetterSection />
 
-          {/* SECTION 08: Hidden Love Messages */}
+          {/* SECTION 08: Hidden Love Messages (Reliquary) */}
           <HiddenMessages />
 
-          {/* SECTION 09: Final Surprise Gift */}
+          {/* SECTION 09: Final Surprise Gift (Epilogue) */}
           <GiftSection />
 
           {/* Floating Scroll-to-Top Button */}
           {showScrollTop && (
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/40 bg-[#250514]/90 text-amber-200 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:bg-rose-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-              aria-label="Scroll back to top"
+              className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-40 flex h-10 w-10 items-center justify-center border border-[#C6A56A]/50 bg-[#15060E]/90 text-[#C6A56A] shadow-2xl backdrop-blur-md transition-all hover:scale-105 hover:bg-[#210912] active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
+              aria-label="Return to top of atelier"
             >
               <ArrowUp className="h-4 w-4" />
             </button>

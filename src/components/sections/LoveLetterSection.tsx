@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Mail, Heart, Feather, X, Eye, Sparkles } from "lucide-react";
+import { Feather, X, Eye, Sparkles, FolderArchive } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
@@ -32,9 +32,9 @@ export default function LoveLetterSection() {
       // Stardust confetti
       confetti({
         particleCount: 50,
-        spread: 65,
+        spread: 60,
         origin: { y: 0.6 },
-        colors: ["#fef08a", "#fb7185", "#d4af37"],
+        colors: ["#C6A56A", "#D5A1A9", "#F4EDE1", "#461426"],
       });
     }
   };
@@ -78,7 +78,7 @@ export default function LoveLetterSection() {
       const pause = setTimeout(() => {
         setCurrentParagraphIndex((prev) => prev + 1);
         setCurrentCharIndex(0);
-      }, 180);
+      }, 160);
 
       return () => clearTimeout(pause);
     }
@@ -87,154 +87,172 @@ export default function LoveLetterSection() {
   return (
     <section
       id="letter"
-      className="relative min-h-screen w-full bg-gradient-to-b from-[#16020c] via-[#240513] to-[#18020d] px-4 py-20 sm:py-28 text-white"
+      className="relative min-h-screen w-full bg-[#10090C] px-4 py-24 sm:py-32 text-[#F4EDE1] overflow-hidden"
     >
-      {/* Background glow */}
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[550px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-600/15 blur-[150px]"
-        aria-hidden="true"
-      />
+      {/* Background Ambient Glow */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(70,20,38,0.3)_0%,_transparent_65%)]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-4xl bg-[radial-gradient(ellipse_at_bottom,_rgba(198,165,106,0.06)_0%,_transparent_70%)]" />
 
-      <div className="relative z-10 mx-auto max-w-4xl text-center space-y-8 sm:space-y-10">
-        {/* Section Header */}
-        <div className="space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-950/60 px-4 sm:px-5 py-1.5 sm:py-2 backdrop-blur-md shadow-lg animate-fade-in">
-            <Feather className="h-4 w-4 text-amber-300" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-widest font-serif text-rose-200">
-              Straight From The Heart
-            </span>
-            <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
+      <div className="relative z-10 mx-auto max-w-4xl text-center space-y-12 sm:space-y-16">
+        {/* Curatorial Header */}
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+            <span>CORRESPONDENCE</span>
+            <span className="text-[#C6A56A]/40">·</span>
+            <span>CHAPTER IV</span>
+            <span className="text-[#C6A56A]/40">·</span>
+            <span>PRIVATE MANUSCRIPT</span>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-100 via-pink-200 to-amber-200 px-2">
-            A Letter From Tanvir 💌
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#F4EDE1]">
+            A Letter From Tanvir
           </h2>
 
-          <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-sans text-rose-200/80 px-2">
-            {isOpen ? "A private message penned just for your eyes." : letter.envelopeSubtitle}
+          <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-serif italic text-[#D5A1A9]/80 leading-relaxed px-4">
+            {isOpen
+              ? "&ldquo;Penned in private reverence, sealed in quiet loyalty.&rdquo;"
+              : `&ldquo;${letter.envelopeSubtitle}&rdquo;`}
           </p>
+
+          <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C6A56A]/50 to-transparent" />
         </div>
 
-        {/* ENVELOPE / LETTER CONTAINER */}
-        <div className="relative mx-auto max-w-2xl pt-2 sm:pt-4 perspective-1000">
+        {/* ENVELOPE / COTTON RAG MANUSCRIPT CONTAINER */}
+        <div className="relative mx-auto max-w-2xl pt-2 sm:pt-4">
           {!isOpen ? (
-            /* CLOSED 3D ENVELOPE */
+            /* CLOSED VELVET FOLIO WITH GOLD WAX SEAL */
             <div
               onClick={handleOpenEnvelope}
-              className="group relative mx-auto w-full max-w-lg cursor-pointer transition-all duration-500 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-3xl"
+              className="group relative mx-auto w-full max-w-lg cursor-pointer transition-all duration-500 hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") handleOpenEnvelope();
               }}
-              aria-label="Click to open romantic letter envelope"
+              aria-label="Click to break wax seal and open Tanvir's letter"
             >
-              {/* Envelope Body with 3D drop shadow */}
-              <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-3xl border-2 border-amber-400/60 bg-gradient-to-b from-[#38081f] via-[#4d0c2b] to-[#250514] shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md">
-                {/* Envelope Flap Triangle (Closed state) */}
+              {/* Folio Outer Body */}
+              <div className="relative h-72 sm:h-88 w-full overflow-hidden border border-[#C6A56A]/40 bg-gradient-to-b from-[#210912] via-[#461426] to-[#15060E] shadow-[0_25px_60px_rgba(0,0,0,0.85)]">
+                {/* Triangular Folio Flap */}
                 <div
-                  className="absolute top-0 left-0 right-0 h-36 sm:h-40 bg-gradient-to-b from-[#591032] to-[#3f0822] shadow-lg border-b border-amber-400/30 transition-transform duration-500"
+                  className="absolute top-0 left-0 right-0 h-40 sm:h-48 bg-gradient-to-b from-[#461426] to-[#210912] shadow-2xl border-b border-[#C6A56A]/30 transition-transform duration-500"
                   style={{
                     clipPath: "polygon(0 0, 100% 0, 50% 100%)",
                   }}
                 />
 
-                {/* Wax Seal in center */}
-                <div className="absolute top-28 sm:top-36 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full border-2 border-amber-300 bg-gradient-to-tr from-rose-700 via-rose-600 to-amber-600 shadow-[0_0_25px_rgba(212,175,55,0.7)] transition-transform duration-300 group-hover:scale-110">
-                  <div className="flex flex-col items-center">
-                    <Heart className="h-5 w-5 sm:h-6 sm:w-6 fill-white text-white animate-pulse" />
-                    <span className="text-[9px] sm:text-[10px] font-serif font-bold tracking-widest text-amber-200 mt-0.5">
-                      OPEN
+                {/* Fine Gold Filigree Corner Accents */}
+                <div className="absolute top-3 left-3 h-5 w-5 border-t border-l border-[#C6A56A]/60" />
+                <div className="absolute top-3 right-3 h-5 w-5 border-t border-r border-[#C6A56A]/60" />
+                <div className="absolute bottom-3 left-3 h-5 w-5 border-b border-l border-[#C6A56A]/60" />
+                <div className="absolute bottom-3 right-3 h-5 w-5 border-b border-r border-[#C6A56A]/60" />
+
+                {/* Antique Wax Seal Monogram in Center */}
+                <div className="absolute top-32 sm:top-40 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border-2 border-[#C6A56A] bg-gradient-to-br from-[#72152b] via-[#461426] to-[#210912] shadow-[0_0_35px_rgba(198,165,106,0.35)] transition-transform duration-500 group-hover:scale-110">
+                  <div className="flex flex-col items-center justify-center text-center">
+                    <span className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#F4EDE1]">
+                      T &amp; S
+                    </span>
+                    <span className="text-[8px] sm:text-[9px] font-sans tracking-[0.25em] text-[#C6A56A] uppercase mt-0.5">
+                      BREAK SEAL
                     </span>
                   </div>
                 </div>
 
-                {/* Envelope Front bottom text */}
-                <div className="absolute bottom-5 sm:bottom-6 left-0 right-0 text-center space-y-1 px-4">
-                  <p className="font-serif text-sm sm:text-lg font-semibold text-amber-200 tracking-wide">
+                {/* Folio Bottom Inscription */}
+                <div className="absolute bottom-6 sm:bottom-7 left-0 right-0 text-center space-y-1 px-4">
+                  <p className="font-serif text-base sm:text-xl text-[#F4EDE1] tracking-wide font-normal">
                     To My Beloved Subhana
                   </p>
-                  <p className="text-[11px] sm:text-xs text-rose-300/70 font-sans">
-                    Tap the golden wax seal to read
+                  <p className="text-[10px] sm:text-[11px] text-[#C6A56A]/80 font-sans tracking-widest uppercase">
+                    Touch the seal to unfold the private manuscript
                   </p>
                 </div>
               </div>
             </div>
           ) : (
-            /* OPENED LETTER PARCHMENT WITH TYPEWRITER EFFECT */
-            <div className="relative mx-auto w-full rounded-3xl border-2 border-amber-400/60 bg-[#fffdfa] p-6 sm:p-12 text-left text-neutral-900 shadow-[0_25px_70px_rgba(0,0,0,0.85)] animate-fade-in transition-all duration-700">
+            /* OPENED COTTON RAG MANUSCRIPT */
+            <div
+              className="relative mx-auto w-full border border-[#C6A56A]/50 bg-[#F4EDE1] p-7 sm:p-14 text-left text-[#210912] shadow-[0_30px_90px_rgba(0,0,0,0.9)] animate-fade-in transition-all duration-700"
+              style={{
+                backgroundImage: "radial-gradient(#C6A56A 0.5px, transparent 0.5px)",
+                backgroundSize: "24px 24px",
+              }}
+            >
+              {/* Inner Deckle Edge Inset Hairline */}
+              <div className="pointer-events-none absolute inset-3 sm:inset-4 border border-[#C6A56A]/30" />
+
               {/* Top Controls: Skip Typing & Close Button */}
-              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 flex items-center gap-2">
-                {!isTypingComplete && (
-                  <button
-                    onClick={handleSkipTyping}
-                    className="flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-50 px-3 py-1 text-xs font-serif text-rose-800 hover:bg-rose-100 transition-colors"
-                    title="Skip typing animation"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                    <span>Read Entire Letter</span>
-                  </button>
-                )}
-
-                <button
-                  onClick={handleCloseEnvelope}
-                  className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-rose-100/80 text-rose-900 transition-colors hover:bg-rose-200 focus-visible:ring-2 focus-visible:ring-rose-500"
-                  aria-label="Fold and close letter"
-                >
-                  <X className="h-4 w-4 sm:h-5 sm:w-5" />
-                </button>
-              </div>
-
-              {/* Decorative vintage ribbon accent */}
-              <div className="mb-5 sm:mb-6 flex items-center justify-between border-b border-rose-200/80 pb-3 sm:pb-4 pr-16 sm:pr-0">
-                <div className="flex items-center gap-2 text-rose-700">
-                  <Feather className="h-4 w-4 sm:h-5 sm:w-5" />
-                  <span className="font-serif text-[11px] sm:text-xs uppercase tracking-widest font-semibold text-rose-800">
-                    Handwritten Love Letter
+              <div className="relative z-10 flex items-center justify-between border-b border-[#210912]/15 pb-4 mb-6 sm:mb-8">
+                <div className="flex items-center gap-2 text-[#461426]">
+                  <Feather className="h-4 w-4 text-[#C6A56A]" />
+                  <span className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#461426] font-semibold">
+                    MANUSCRIPT · {letter.date}
                   </span>
                 </div>
-                <span className="font-serif text-[11px] sm:text-xs text-rose-600/80 italic">
-                  {letter.date}
-                </span>
+
+                <div className="flex items-center gap-2">
+                  {!isTypingComplete && (
+                    <button
+                      onClick={handleSkipTyping}
+                      className="flex items-center gap-1 border border-[#210912]/20 bg-[#F4EDE1] px-2.5 py-1 text-[11px] font-serif text-[#210912] hover:bg-[#EDE2D0] transition-colors"
+                      title="Skip typing animation"
+                    >
+                      <Eye className="h-3 w-3 text-[#461426]" />
+                      <span>Read Entire Letter</span>
+                    </button>
+                  )}
+
+                  <button
+                    onClick={handleCloseEnvelope}
+                    className="flex h-7 w-7 items-center justify-center border border-[#210912]/20 text-[#210912] transition-colors hover:bg-[#210912] hover:text-[#F4EDE1]"
+                    aria-label="Fold and close letter"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               {/* Salutation */}
-              <h3 className="font-handwriting text-2xl sm:text-4xl text-rose-900 font-bold mb-4 sm:mb-6">
+              <h3 className="relative z-10 font-serif text-2xl sm:text-4xl text-[#210912] font-normal mb-6 sm:mb-8">
                 {letter.salutation}
               </h3>
 
-              {/* Letter Paragraphs with live typing animation */}
-              <div className="space-y-4 sm:space-y-5 font-handwriting text-lg sm:text-2xl text-neutral-800 leading-relaxed min-h-[220px]">
+              {/* Letter Paragraphs in Deep Wine Ink */}
+              <div className="relative z-10 space-y-5 sm:space-y-6 font-serif text-base sm:text-lg text-[#210912]/90 leading-relaxed min-h-[220px]">
                 {displayedParagraphs.map((paragraphText, idx) => (
                   <p key={idx} className="transition-opacity duration-300">
                     {paragraphText}
                     {idx === currentParagraphIndex && !isTypingComplete && (
-                      <span className="inline-block w-1.5 h-5 ml-1 bg-rose-600 animate-pulse align-middle" />
+                      <span className="inline-block w-1.5 h-4 ml-1 bg-[#461426] animate-pulse align-middle" />
                     )}
                   </p>
                 ))}
               </div>
 
-              {/* Signoff & Signature (visible once typing completes or starts finishing) */}
+              {/* Signoff & Signature */}
               {(isTypingComplete || currentParagraphIndex >= fullParagraphs.length - 1) && (
-                <div className="mt-8 sm:mt-10 border-t border-rose-200/80 pt-4 sm:pt-6 text-right animate-fade-in">
-                  <p className="font-handwriting text-xl sm:text-2xl text-rose-900 italic">
+                <div className="relative z-10 mt-10 sm:mt-12 border-t border-[#210912]/15 pt-6 text-right animate-fade-in">
+                  <p className="font-serif text-sm sm:text-base text-[#461426] italic">
                     {letter.closing}
                   </p>
-                  <p className="font-handwriting text-3xl sm:text-4xl font-bold text-rose-800 mt-1 sm:mt-2">
+                  <p className="font-handwriting text-3xl sm:text-5xl text-[#210912] font-bold mt-2">
                     {letter.signature}
                   </p>
+                  <div className="mt-2 text-[9px] tracking-[0.25em] text-[#C6A56A] uppercase font-sans">
+                    ETERNALLY YOURS · 19 DECEMBER 2026
+                  </div>
                 </div>
               )}
 
-              {/* Re-fold helper button */}
-              <div className="mt-6 sm:mt-8 text-center pt-2">
+              {/* Re-fold Button */}
+              <div className="relative z-10 mt-8 sm:mt-10 text-center pt-2">
                 <button
                   onClick={handleCloseEnvelope}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-rose-300 bg-rose-50 px-4 sm:px-5 py-2 text-xs font-serif font-medium text-rose-800 transition-all hover:bg-rose-100 hover:shadow focus-visible:ring-2 focus-visible:ring-rose-500"
+                  className="inline-flex min-h-[38px] items-center gap-2 border border-[#210912]/30 bg-[#FAF6F0] px-5 py-2 text-xs font-serif text-[#210912] transition-all hover:bg-[#210912] hover:text-[#F4EDE1]"
                 >
-                  <Mail className="h-3.5 w-3.5" />
-                  <span>Fold Letter Back Into Envelope</span>
+                  <FolderArchive className="h-3.5 w-3.5 text-[#C6A56A]" />
+                  <span>Fold Manuscript Back Into Velvet Folio</span>
                 </button>
               </div>
             </div>

@@ -2,25 +2,30 @@
 
 @layer base {
   :root {
-    --font-serif: var(--font-serif);
-    --font-cormorant: var(--font-cormorant);
-    --font-sans: var(--font-sans);
-    --font-handwriting: var(--font-handwriting);
+    --color-deep-wine: #210912;
+    --color-velvet-burgundy: #461426;
+    --color-antique-gold: #c6a56a;
+    --color-warm-ivory: #f4ede1;
+    --color-dusty-rose: #d5a1a9;
+    --color-soft-black: #10090c;
+
+    --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    --font-cormorant: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-handwriting: var(--font-handwriting), "Dancing Script", cursive;
   }
 
   body {
-    background-color: #140209;
-    color: #ffe4e6;
+    background-color: var(--color-soft-black);
+    color: var(--color-warm-ivory);
     overflow-x: hidden;
+    font-family: var(--font-sans);
   }
 }
 
-.font-serif {
-  font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
-}
-
+.font-serif,
 .font-cormorant {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, Garamond, serif;
 }
 
 .font-sans {
@@ -28,7 +33,31 @@
 }
 
 .font-handwriting {
-  font-family: var(--font-handwriting), "Dancing Script", "Caveat", "Brush Script MT", cursive;
+  font-family: var(--font-handwriting), "Dancing Script", "Caveat", cursive;
+}
+
+/* Hairline Luxury Borders */
+.border-gold-hairline {
+  border: 1px solid rgba(198, 165, 106, 0.22);
+}
+
+.border-gold-subtle {
+  border: 1px solid rgba(198, 165, 106, 0.35);
+}
+
+/* Film Grain Texture */
+.bg-film-grain {
+  background-image: radial-gradient(rgba(198, 165, 106, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle Vignette Background */
+.bg-vignette-wine {
+  background: radial-gradient(circle at 50% 40%, #210912 0%, #17060d 50%, #10090c 100%);
+}
+
+.bg-vignette-burgundy {
+  background: radial-gradient(circle at 50% 50%, #461426 0%, #210912 60%, #10090c 100%);
 }
 
 /* 3D Transform Utilities */
@@ -48,54 +77,23 @@
   backface-visibility: hidden;
 }
 
-/* Custom Rose-Gold Scrollbar */
+/* Luxury Editorial Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #140209;
+  background: #10090c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4a0e28;
-  border-radius: 4px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: #461426;
+  border-radius: 3px;
+  border: 1px solid rgba(198, 165, 106, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #751642;
-}
-
-/* Shake Animation for Incorrect Password */
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-6px); }
-  40%, 80% { transform: translateX(6px); }
-}
-
-.animate-shake {
-  animation: shake 0.4s ease-in-out;
-}
-
-/* Gentle Fade In */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Float Animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
+  background: #c6a56a;
 }
 
 /* Slow Vinyl Spin */
@@ -105,32 +103,7 @@
 }
 
 .animate-spin-slow {
-  animation: spinSlow 8s linear infinite;
-}
-
-/* Golden Starlight Shimmer */
-@keyframes shimmerText {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-shimmer-text {
-  background-size: 200% auto;
-  animation: shimmerText 6s linear infinite;
-}
-
-/* Pulse Glow */
-@keyframes pulseGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 15px rgba(244, 63, 94, 0.5));
-  }
-  50% {
-    filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.8));
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 3s ease-in-out infinite;
+  animation: spinSlow 9s linear infinite;
 }
 
 /* Realistic Candle Flame Flicker */
@@ -140,22 +113,43 @@
     opacity: 0.95;
   }
   25% {
-    transform: scale(1.08, 0.95) skewX(1.5deg);
+    transform: scale(1.06, 0.96) skewX(1.2deg);
     opacity: 1;
   }
   50% {
-    transform: scale(0.96, 1.05) skewX(-1.5deg);
-    opacity: 0.9;
+    transform: scale(0.97, 1.04) skewX(-1.2deg);
+    opacity: 0.92;
   }
   75% {
-    transform: scale(1.04, 0.98) skewX(0.8deg);
+    transform: scale(1.03, 0.98) skewX(0.6deg);
     opacity: 1;
   }
 }
 
 .animate-flicker {
-  animation: flicker 1.8s ease-in-out infinite;
+  animation: flicker 2s ease-in-out infinite;
   transform-origin: bottom center;
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Gentle Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Accessible prefers-reduced-motion */

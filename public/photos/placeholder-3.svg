@@ -1,40 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#19040e"/>
-      <stop offset="50%" stop-color="#3b0a21"/>
-      <stop offset="100%" stop-color="#210311"/>
-    </linearGradient>
-    <radialGradient id="heartGlow" cx="50%" cy="40%" r="50%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    <radialGradient id="p3Grad" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#4a1226"/>
+      <stop offset="50%" stop-color="#210912"/>
+      <stop offset="100%" stop-color="#10090C"/>
     </radialGradient>
+    <linearGradient id="goldPlate3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C78A"/>
+      <stop offset="50%" stop-color="#C6A56A"/>
+      <stop offset="100%" stop-color="#917237"/>
+    </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#bg3)"/>
-  <circle cx="300" cy="340" r="260" fill="url(#heartGlow)"/>
 
-  <!-- Ornate Golden Frame -->
-  <rect x="35" y="35" width="530" height="730" rx="20" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.7"/>
-  <rect x="45" y="45" width="510" height="710" rx="14" fill="none" stroke="#fb7185" stroke-width="1" opacity="0.3"/>
+  <rect width="800" height="1000" fill="#140a0e"/>
+  
+  <rect x="50" y="50" width="700" height="900" fill="url(#p3Grad)" stroke="url(#goldPlate3)" stroke-width="0.8"/>
+  <rect x="65" y="65" width="670" height="870" fill="none" stroke="#D5A1A9" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.3"/>
 
-  <!-- Two Entwined Hearts Motif -->
-  <g transform="translate(300, 310) scale(1.6)">
-    <!-- Heart 1 -->
-    <path d="M-20 -15 C-40 -40 -70 0 -20 40 C30 0 0 -40 -20 -15 Z" fill="#e11d48" opacity="0.85"/>
-    <!-- Heart 2 -->
-    <path d="M20 -15 C0 -40 -30 0 20 40 C70 0 40 -40 20 -15 Z" fill="#fb7185" opacity="0.85"/>
-    <!-- Golden Sparkle in Center -->
-    <circle cx="0" cy="10" r="6" fill="#fef08a"/>
+  <!-- Entwined Rings / Wax Seal Emblem Motif -->
+  <g transform="translate(400, 390)">
+    <circle cx="-35" cy="0" r="85" fill="none" stroke="url(#goldPlate3)" stroke-width="2.5" opacity="0.85"/>
+    <circle cx="35" cy="0" r="85" fill="none" stroke="#D5A1A9" stroke-width="2" opacity="0.85"/>
+    <circle cx="0" cy="0" r="14" fill="#E5C78A"/>
+    
+    <!-- Fine botanical laurel leaves -->
+    <path d="M-90 80 C-110 50 -120 0 -90 -40 C-80 0 -80 50 -90 80 Z" fill="#C6A56A" opacity="0.4"/>
+    <path d="M90 80 C110 50 120 0 90 -40 C80 0 80 50 90 80 Z" fill="#C6A56A" opacity="0.4"/>
   </g>
 
-  <!-- Wax Seal Emblem at bottom of design -->
-  <g transform="translate(300, 520)">
-    <circle cx="0" cy="0" r="42" fill="#be123c" stroke="#d4af37" stroke-width="2"/>
-    <text x="0" y="8" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#fef3c7" text-anchor="middle">T &amp; S</text>
+  <!-- Blind Embossed Atelier Stamp -->
+  <g transform="translate(400, 570)">
+    <circle cx="0" cy="0" r="38" fill="#461426" stroke="url(#goldPlate3)" stroke-width="1.2"/>
+    <text x="0" y="7" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="bold" letter-spacing="2" fill="#F4EDE1" text-anchor="middle">T &amp; S</text>
   </g>
 
-  <!-- Typography -->
-  <text x="300" y="620" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#fef3c7" text-anchor="middle" letter-spacing="2">THE DAY OUR STORY BEGAN</text>
-  <text x="300" y="660" font-family="'Times New Roman', serif" font-style="italic" font-size="20" fill="#fbcfe8" text-anchor="middle">19 May 2026</text>
-  <text x="300" y="700" font-family="sans-serif" font-size="12" fill="#f59e0b" text-anchor="middle" letter-spacing="3">ETERNAL LOVE</text>
+  <!-- Plate Typography -->
+  <text x="400" y="700" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" letter-spacing="6" fill="url(#goldPlate3)" text-anchor="middle">PLATE III · OUR ETERNAL MILESTONE</text>
+  <line x1="320" y1="720" x2="480" y2="720" stroke="url(#goldPlate3)" stroke-width="0.6" opacity="0.5"/>
+  <text x="400" y="760" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-weight="bold" letter-spacing="4" fill="#F4EDE1" text-anchor="middle">19 MAY 2026</text>
+  <text x="400" y="800" font-family="'Cormorant Garamond', Georgia, serif" font-size="20" font-style="italic" fill="#D5A1A9" text-anchor="middle">"The day our story became ours forever."</text>
+  <text x="400" y="840" font-family="'Inter', sans-serif" font-size="10" letter-spacing="4" fill="url(#goldPlate3)" text-anchor="middle">SACRED MEMORY · ATELIER EDITION</text>
 </svg>

@@ -1,36 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#12020a"/>
-      <stop offset="50%" stop-color="#2c0617"/>
-      <stop offset="100%" stop-color="#1f0310"/>
+    <radialGradient id="p5Grad" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#2a0a18"/>
+      <stop offset="60%" stop-color="#19070f"/>
+      <stop offset="100%" stop-color="#10090C"/>
+    </radialGradient>
+    <linearGradient id="goldPlate5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C78A"/>
+      <stop offset="50%" stop-color="#C6A56A"/>
+      <stop offset="100%" stop-color="#917237"/>
     </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#bg5)"/>
 
-  <!-- Golden Frame -->
-  <rect x="35" y="35" width="530" height="730" rx="20" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.6"/>
+  <rect width="800" height="1000" fill="#140a0e"/>
+  <rect x="50" y="50" width="700" height="900" fill="url(#p5Grad)" stroke="url(#goldPlate5)" stroke-width="0.8"/>
+  <rect x="65" y="65" width="670" height="870" fill="none" stroke="#D5A1A9" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.3"/>
 
-  <!-- Crescent Moon and Stars -->
-  <g transform="translate(300, 310)">
+  <!-- Celestial Crescent Moon & Star Dust -->
+  <g transform="translate(400, 390)">
     <!-- Crescent Moon -->
-    <path d="M-20 -120 A100 100 0 0 0 80 80 A120 120 0 0 1 -20 -120 Z" fill="#fef08a" opacity="0.9"/>
+    <path d="M-20 -100 A80 80 0 0 0 60 60 A95 95 0 0 1 -20 -100 Z" fill="url(#goldPlate5)" opacity="0.9"/>
     
-    <!-- Big Sparkle Star -->
-    <polygon points="40,-40 45,-25 60,-20 45,-15 40,0 35,-15 20,-20 35,-25" fill="#ffffff" opacity="0.95"/>
-    <polygon points="-80,30 -76,42 -64,46 -76,50 -80,62 -84,50 -96,46 -84,42" fill="#fbbf24" opacity="0.8"/>
-    <polygon points="100,100 103,110 113,113 103,116 100,126 97,116 87,113 97,110" fill="#fbcfe8" opacity="0.8"/>
+    <!-- Fine Antique Diamond Stars -->
+    <polygon points="40,-30 44,-18 56,-14 44,-10 40,2 36,-10 24,-14 36,-18" fill="#FFF9EB"/>
+    <polygon points="-60,20 -57,28 -49,31 -57,34 -60,42 -63,34 -71,31 -63,28" fill="#E5C78A" opacity="0.8"/>
+    <polygon points="80,80 82,86 88,88 82,90 80,96 78,90 72,88 78,86" fill="#D5A1A9" opacity="0.8"/>
+
+    <!-- Subtle constellation wire -->
+    <polyline points="-100,50 -20,20 60,60 120,30" fill="none" stroke="url(#goldPlate5)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
   </g>
 
-  <!-- Constellation Dots & Lines -->
-  <polyline points="150,220 230,190 280,260 380,230 450,290" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
-  <circle cx="150" cy="220" r="3" fill="#ffffff"/>
-  <circle cx="230" cy="190" r="3" fill="#ffffff"/>
-  <circle cx="280" cy="260" r="4" fill="#fef08a"/>
-  <circle cx="380" cy="230" r="3" fill="#ffffff"/>
-  <circle cx="450" cy="290" r="3.5" fill="#fef08a"/>
-
-  <!-- Typography -->
-  <text x="300" y="630" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#fef3c7" text-anchor="middle" letter-spacing="2">STARS IN YOUR EYES</text>
-  <text x="300" y="670" font-family="'Times New Roman', serif" font-style="italic" font-size="16" fill="#fbcfe8" text-anchor="middle">"Looking at you reminds me that miracles really do happen"</text>
+  <!-- Plate Typography -->
+  <text x="400" y="700" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" letter-spacing="6" fill="url(#goldPlate5)" text-anchor="middle">PLATE V · STARS IN YOUR EYES</text>
+  <line x1="320" y1="720" x2="480" y2="720" stroke="url(#goldPlate5)" stroke-width="0.6" opacity="0.5"/>
+  <text x="400" y="760" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-style="italic" fill="#F4EDE1" text-anchor="middle">"Looking at you reminds me that miracles really do happen."</text>
+  <text x="400" y="800" font-family="'Inter', sans-serif" font-size="10" letter-spacing="4" fill="#D5A1A9" text-anchor="middle">THE MIDNIGHT SKY · EDITION V</text>
 </svg>
