@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { Heart, Sparkles, RefreshCcw } from "lucide-react";
+import Image from "next/image";
+import { Heart, Sparkles, RefreshCcw, Gift as GiftIcon, Smile } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
+import CinematicVideo from "@/components/ui/CinematicVideo";
 
 export default function GiftSection() {
   const [isOpened, setIsOpened] = useState(false);
+  const [showHugAnimation, setShowHugAnimation] = useState(false);
   const gift = SITE_CONFIG.finalGift;
 
   const handleOpenGift = () => {
@@ -46,6 +49,23 @@ export default function GiftSection() {
     setIsOpened(false);
   };
 
+  const triggerVirtualHug = () => {
+    setShowHugAnimation(true);
+    if (romanticAudio) {
+      romanticAudio.playWhisperChime();
+    }
+    confetti({
+      particleCount: 70,
+      spread: 75,
+      origin: { y: 0.7 },
+      colors: ["#fb7185", "#C6A56A", "#fff"],
+    });
+
+    setTimeout(() => {
+      setShowHugAnimation(false);
+    }, 4500);
+  };
+
   return (
     <section
       id="gift"
@@ -55,7 +75,7 @@ export default function GiftSection() {
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[700px] w-full max-w-4xl bg-[radial-gradient(ellipse_at_top,_rgba(198,165,106,0.14)_0%,_transparent_75%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(70,20,38,0.35)_0%,_transparent_65%)]" />
 
-      <div className="relative z-10 mx-auto max-w-4xl space-y-12 sm:space-y-16 text-center">
+      <div className="relative z-10 mx-auto max-w-5xl space-y-12 sm:space-y-16 text-center">
         {/* Curatorial Header */}
         <div className="space-y-4">
           <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
@@ -80,62 +100,77 @@ export default function GiftSection() {
         </div>
 
         {/* 3D VELVET PEDESTAL & GIFT CONTAINER */}
-        <div className="relative mx-auto max-w-lg py-4">
+        <div className="relative mx-auto max-w-4xl py-4 space-y-10">
           {!isOpened ? (
-            /* CLOSED VELVET GIFT BOX WITH GOLD SATIN RIBBON */
-            <div className="space-y-8">
-              <div
-                onClick={handleOpenGift}
-                className="group relative mx-auto flex h-64 w-64 sm:h-72 sm:w-72 cursor-pointer flex-col items-center justify-center transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") handleOpenGift();
-                }}
-                aria-label="Unwrap your birthday surprise"
-              >
-                {/* Velvet Pedestal Underneath */}
-                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 h-8 w-56 sm:w-64 rounded-full bg-black/80 blur-md" />
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3 w-48 sm:w-56 border border-[#C6A56A]/30 bg-[#15060E]" />
-
-                {/* Shimmering Aura */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#C6A56A]/10 to-[#461426]/20 blur-xl group-hover:scale-110 transition-transform duration-500" />
-
-                {/* Gift Box Lid with Satin Bow */}
-                <div className="relative z-20 flex flex-col items-center transition-transform duration-500 group-hover:-translate-y-2">
-                  {/* Antique Bow */}
-                  <div className="flex items-center -mb-2 z-30">
-                    <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-full border border-[#C6A56A] bg-gradient-to-br from-[#E2C974] to-[#C6A56A] shadow-md -rotate-12" />
-                    <div className="h-4 w-4 rounded-full bg-[#C6A56A] border border-[#F4EDE1] z-10 -mx-1" />
-                    <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-full border border-[#C6A56A] bg-gradient-to-bl from-[#E2C974] to-[#C6A56A] shadow-md rotate-12" />
-                  </div>
-
-                  {/* Lid Rect with Fine Gold Hairline */}
-                  <div className="relative h-12 w-48 sm:h-14 sm:w-56 border border-[#C6A56A]/60 bg-gradient-to-r from-[#210912] via-[#461426] to-[#210912] shadow-xl flex items-center justify-center overflow-hidden">
-                    {/* Vertical golden ribbon strip */}
-                    <div className="h-full w-7 sm:w-8 bg-gradient-to-r from-[#C6A56A] via-[#E2C974] to-[#C6A56A] border-x border-[#C6A56A]/50 shadow-inner" />
-                  </div>
-                </div>
-
-                {/* Gift Box Body */}
-                <div className="relative z-10 -mt-0.5 h-36 w-44 sm:h-40 sm:w-52 border border-t-0 border-[#C6A56A]/60 bg-gradient-to-b from-[#461426] via-[#210912] to-[#10090C] shadow-2xl flex items-center justify-center overflow-hidden">
-                  {/* Vertical ribbon */}
-                  <div className="h-full w-7 sm:w-8 bg-gradient-to-r from-[#C6A56A] via-[#E2C974] to-[#C6A56A] border-x border-[#C6A56A]/50 shadow-inner" />
-                  {/* Horizontal ribbon */}
-                  <div className="absolute top-1/2 left-0 right-0 h-7 -translate-y-1/2 bg-gradient-to-b from-[#C6A56A] via-[#E2C974] to-[#C6A56A] border-y border-[#C6A56A]/50 shadow-inner" />
-
-                  {/* Embossed Center Monogram */}
-                  <div className="relative z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#F4EDE1]/80 bg-[#210912] shadow-md">
-                    <span className="font-serif text-[11px] font-semibold text-[#F4EDE1]">T &amp; S</span>
+            /* CLOSED GIFT: Video 05 (Penguins Opening Box Wide) + Velvet Pedestal */
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              {/* Left: 05-gift-opening-couple-wide.mp4 */}
+              <div className="md:col-span-6 flex flex-col items-center">
+                <div className="w-full max-w-md border border-[#C6A56A]/30 p-2 bg-[#15060E] rounded-xl shadow-2xl">
+                  <CinematicVideo
+                    src="/videos/05-gift-opening-couple-wide.mp4"
+                    poster="/videos/05-gift-opening-couple-wide.jpg"
+                    aspectRatio="16/9"
+                    caption="Penguins Opening Gift Box · Wide Shot"
+                    borderTreatment="none"
+                    rounded="lg"
+                    loop={true}
+                    autoPlay={true}
+                    muted={true}
+                  />
+                  <div className="pt-2 flex items-center justify-between text-[9px] font-serif uppercase tracking-[0.2em] text-[#C6A56A]/75 px-1">
+                    <span>FIGURE 05 · STOP-MOTION FILM</span>
+                    <span>COUPLE WIDE SHOT</span>
                   </div>
                 </div>
               </div>
 
-              {/* Unwrap Button */}
-              <div>
+              {/* Right: 3D Velvet Pedestal Box & Unwrap Button */}
+              <div className="md:col-span-6 flex flex-col items-center space-y-6">
+                <div
+                  onClick={handleOpenGift}
+                  className="group relative flex h-56 w-56 sm:h-64 sm:w-64 cursor-pointer flex-col items-center justify-center transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") handleOpenGift();
+                  }}
+                  aria-label="Unwrap your birthday surprise"
+                >
+                  {/* Velvet Pedestal Underneath */}
+                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 h-8 w-56 rounded-full bg-black/80 blur-md" />
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3 w-48 border border-[#C6A56A]/30 bg-[#15060E]" />
+
+                  {/* Shimmering Aura */}
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#C6A56A]/10 to-[#461426]/20 blur-xl group-hover:scale-110 transition-transform duration-500" />
+
+                  {/* Gift Box Lid with Satin Bow */}
+                  <div className="relative z-20 flex flex-col items-center transition-transform duration-500 group-hover:-translate-y-2">
+                    <div className="flex items-center -mb-2 z-30">
+                      <div className="h-6 w-6 rounded-full border border-[#C6A56A] bg-gradient-to-br from-[#E2C974] to-[#C6A56A] shadow-md -rotate-12" />
+                      <div className="h-4 w-4 rounded-full bg-[#C6A56A] border border-[#F4EDE1] z-10 -mx-1" />
+                      <div className="h-6 w-6 rounded-full border border-[#C6A56A] bg-gradient-to-bl from-[#E2C974] to-[#C6A56A] shadow-md rotate-12" />
+                    </div>
+
+                    <div className="relative h-12 w-48 border border-[#C6A56A]/60 bg-gradient-to-r from-[#210912] via-[#461426] to-[#210912] shadow-xl flex items-center justify-center overflow-hidden">
+                      <div className="h-full w-7 bg-gradient-to-r from-[#C6A56A] via-[#E2C974] to-[#C6A56A] border-x border-[#C6A56A]/50 shadow-inner" />
+                    </div>
+                  </div>
+
+                  {/* Gift Box Body */}
+                  <div className="relative z-10 -mt-0.5 h-32 w-44 border border-t-0 border-[#C6A56A]/60 bg-gradient-to-b from-[#461426] via-[#210912] to-[#10090C] shadow-2xl flex items-center justify-center overflow-hidden">
+                    <div className="h-full w-7 bg-gradient-to-r from-[#C6A56A] via-[#E2C974] to-[#C6A56A] border-x border-[#C6A56A]/50 shadow-inner" />
+                    <div className="absolute top-1/2 left-0 right-0 h-6 -translate-y-1/2 bg-gradient-to-b from-[#C6A56A] via-[#E2C974] to-[#C6A56A] border-y border-[#C6A56A]/50 shadow-inner" />
+                    <div className="relative z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#F4EDE1]/80 bg-[#210912] shadow-md">
+                      <span className="font-serif text-[10px] font-semibold text-[#F4EDE1]">T &amp; S</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Unwrap Button */}
                 <button
                   onClick={handleOpenGift}
-                  className="group relative inline-flex min-h-[48px] items-center gap-3 border border-[#C6A56A] bg-[#210912] px-8 sm:px-10 py-3 text-xs sm:text-sm font-sans tracking-[0.25em] text-[#F4EDE1] uppercase shadow-[0_10px_35px_rgba(0,0,0,0.6)] transition-all duration-300 hover:bg-[#461426] hover:border-[#F4EDE1] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
+                  className="group relative inline-flex min-h-[48px] items-center gap-3 border border-[#C6A56A] bg-[#210912] px-8 py-3 text-xs sm:text-sm font-sans tracking-[0.25em] text-[#F4EDE1] uppercase shadow-[0_10px_35px_rgba(0,0,0,0.6)] transition-all duration-300 hover:bg-[#461426] hover:border-[#F4EDE1] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
                 >
                   <Sparkles className="h-4 w-4 text-[#C6A56A] transition-transform group-hover:rotate-45" />
                   <span>UNWRAP YOUR SURPRISE</span>
@@ -144,11 +179,26 @@ export default function GiftSection() {
               </div>
             </div>
           ) : (
-            /* OPENED SURPRISE REVEAL WITH ASCENDING EMBER HEART */
+            /* OPENED SURPRISE: Video 08 (Heart Emerging Close-Up) + Dedicated Letter */
             <div className="space-y-8 animate-fade-in">
-              {/* Ascending Ruby Heart Medallion */}
-              <div className="mx-auto flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border border-[#C6A56A] bg-gradient-to-tr from-[#72152b] via-[#461426] to-[#210912] shadow-[0_0_50px_rgba(198,165,106,0.35)] animate-bounce">
-                <Heart className="h-10 w-10 sm:h-12 sm:w-12 fill-[#F4EDE1] text-[#F4EDE1]" />
+              {/* Grand Stop-Motion Finale: 08-gift-opening-heart-closeup.mp4 */}
+              <div className="mx-auto max-w-xl border border-[#C6A56A]/40 p-2 sm:p-3 bg-[#15060E] rounded-xl shadow-[0_30px_90px_rgba(0,0,0,0.95)]">
+                <CinematicVideo
+                  src="/videos/08-gift-opening-heart-closeup.mp4"
+                  poster="/videos/08-gift-opening-heart-closeup.jpg"
+                  aspectRatio="16/9"
+                  caption="Glowing Heart Emerges From The Box · Grand Finale"
+                  borderTreatment="none"
+                  rounded="lg"
+                  loop={true}
+                  autoPlay={true}
+                  muted={true}
+                  priority={true}
+                />
+                <div className="pt-2 flex items-center justify-between text-[9px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]/80 px-2">
+                  <span>FIGURE 08 · GRAND FINALE SURPRISE</span>
+                  <span>GLOWING HEART CLOSE-UP</span>
+                </div>
               </div>
 
               {/* Curatorial Inscribed Plaque */}
@@ -192,6 +242,43 @@ export default function GiftSection() {
               </div>
             </div>
           )}
+
+          {/* STEP 8: CSS-BASED PENGUIN VIRTUAL HUG CARD */}
+          <div className="mx-auto max-w-lg border border-[#C6A56A]/25 bg-[#15060E]/90 p-6 rounded-xl shadow-xl text-center space-y-4">
+            <div className="flex items-center justify-between border-b border-[#C6A56A]/15 pb-2 text-[10px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
+              <span>PENGUIN LOVE ATELIER</span>
+              <span>VIRTUAL HUG</span>
+            </div>
+
+            <p className="font-serif italic text-sm text-[#F4EDE1]/90">
+              Whenever you need warmth or a reminder of how fiercely you are adored:
+            </p>
+
+            <button
+              onClick={triggerVirtualHug}
+              className="inline-flex items-center gap-2 rounded-full border border-[#C6A56A] bg-gradient-to-r from-[#461426] via-[#2b0818] to-[#210912] px-6 py-2.5 text-xs font-serif uppercase tracking-[0.2em] text-[#F4EDE1] shadow-lg transition-transform hover:scale-105 active:scale-95"
+            >
+              <Heart className="h-4 w-4 fill-[#C6A56A] text-[#C6A56A] animate-pulse" />
+              <span>Receive A Warm Penguin Hug From Tanvir</span>
+            </button>
+
+            {/* Hug Animation Modal / Float */}
+            {showHugAnimation && (
+              <div className="mt-4 p-4 border border-[#C6A56A]/40 bg-[#210912] rounded-lg animate-fade-in space-y-2">
+                <div className="flex items-center justify-center gap-3">
+                  <span className="text-3xl animate-bounce">🐧</span>
+                  <span className="text-2xl text-[#C6A56A] animate-pulse">❤️</span>
+                  <span className="text-3xl animate-bounce" style={{ animationDelay: "0.2s" }}>🐧</span>
+                </div>
+                <p className="font-handwriting text-xl text-[#F4EDE1] font-bold">
+                  Wrapped tightly in Tanvir&apos;s warmest hug!
+                </p>
+                <p className="text-[11px] font-serif italic text-[#D5A1A9]">
+                  &ldquo;No distance or cold winter can ever diminish the warmth my heart holds for you.&rdquo;
+                </p>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* CLOSING COLOPHON & ATELIER EMBLEM */}

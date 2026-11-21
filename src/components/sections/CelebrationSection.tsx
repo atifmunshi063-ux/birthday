@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
-import { Flame, RefreshCw, ChevronDown } from "lucide-react";
+import { Flame, RefreshCw, ChevronDown, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
+import CinematicVideo from "@/components/ui/CinematicVideo";
 
 export default function CelebrationSection() {
   const [timeLeft, setTimeLeft] = useState<{
@@ -61,8 +62,8 @@ export default function CelebrationSection() {
 
       // Grand celebratory confetti
       confetti({
-        particleCount: 140,
-        spread: 85,
+        particleCount: 160,
+        spread: 90,
         origin: { y: 0.65 },
         colors: ["#C6A56A", "#D5A1A9", "#F4EDE1", "#461426", "#ffffff"],
       });
@@ -108,12 +109,11 @@ export default function CelebrationSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl w-full text-center space-y-12 my-auto">
-        
+      <div className="relative z-10 mx-auto max-w-6xl w-full text-center space-y-12 my-auto">
         {/* Section Header */}
         <div className="space-y-4">
           <p className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.35em] text-[#C6A56A]">
-            CHAPTER II · THE CANDLELIT SALON
+            CHAPTER I · THE CANDLELIT SALON
           </p>
 
           <h2 className="font-cormorant text-4xl sm:text-6xl md:text-7xl font-normal tracking-[0.05em] text-[#F4EDE1]">
@@ -123,6 +123,27 @@ export default function CelebrationSection() {
           <p className="mx-auto max-w-xl text-xs sm:text-sm font-sans font-light text-[#D5A1A9]/80 tracking-wide">
             December 19th — The day the stars aligned to bring the sweetest soul into existence.
           </p>
+        </div>
+
+        {/* MAIN CELEBRATION VISUAL: Birthday Cake Presentation Video (07-birthday-cake-presentation.mp4) */}
+        <div className="mx-auto max-w-3xl">
+          <div className="relative border border-[#C6A56A]/30 p-2 sm:p-3 bg-[#15060E] rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)]">
+            <CinematicVideo
+              src="/videos/07-birthday-cake-presentation.mp4"
+              poster="/videos/07-birthday-cake-presentation.jpg"
+              aspectRatio="16/9"
+              caption="Tanvir Presents The Birthday Cake · Stop-Motion Film"
+              borderTreatment="none"
+              rounded="lg"
+              loop={true}
+              autoPlay={true}
+              muted={true}
+            />
+            <div className="pt-2 flex items-center justify-between text-[9px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]/80 px-2">
+              <span>CINEMATIC PRESENTATION · 07</span>
+              <span>GOOGLE FLOW 3D STOP-MOTION</span>
+            </div>
+          </div>
         </div>
 
         {/* TIMEPIECE COUNTDOWN / CELEBRATION EXHIBIT */}
@@ -194,81 +215,110 @@ export default function CelebrationSection() {
           </div>
         </div>
 
-        {/* SCULPTURAL BIRTHDAY CAKE */}
-        <div className="mx-auto max-w-md space-y-6 pt-4">
-          <p className="font-cormorant text-xl sm:text-2xl italic font-light text-[#F4EDE1]/90">
-            {candlesBlown
-              ? SITE_CONFIG.celebrationSection.blownWishText
-              : SITE_CONFIG.celebrationSection.cakeSubtitle}
-          </p>
-
-          <div
-            onClick={handleBlowCandles}
-            className="group relative mx-auto flex h-64 w-64 cursor-pointer flex-col items-center justify-center border border-[#C6A56A]/30 bg-[#180710]/70 p-4 transition-all duration-500 hover:border-[#C6A56A] rounded-sm shadow-[0_15px_40px_rgba(0,0,0,0.7)]"
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") handleBlowCandles();
-            }}
-            aria-label="Interactive birthday cake: click to blow out or light candles"
-          >
-            {/* Candle Flames */}
-            <div className="flex gap-6 mb-1">
-              {[0, 1, 2].map((idx) => (
-                <div key={idx} className="flex flex-col items-center">
-                  {!candlesBlown ? (
-                    <div className="relative flex flex-col items-center animate-flicker">
-                      <div className="h-6 w-3 rounded-full bg-gradient-to-t from-[#C6A56A] via-[#E5C78A] to-[#FFF9EB] shadow-[0_0_15px_rgba(198,165,106,0.9)]" />
-                      <Flame className="h-3 w-3 text-[#E5C78A] -mt-1.5" />
-                    </div>
-                  ) : (
-                    <div className="h-6 w-2 flex flex-col items-center justify-center">
-                      <span className="text-[10px] text-[#D5A1A9] italic animate-float">~</span>
-                    </div>
-                  )}
-                  {/* Candle Stick */}
-                  <div className="h-7 w-2 bg-gradient-to-b from-[#F4EDE1] via-[#D5A1A9] to-[#C6A56A] border border-white/20" />
-                </div>
-              ))}
+        {/* MAKE A WISH & GOLDEN CANDLE CLOSE-UP INTERACTION (03-birthday-candle-closeup.mp4) */}
+        <div className="mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-4">
+          {/* Left: Golden Candle Close-Up Video */}
+          <div className="md:col-span-6 flex flex-col items-center">
+            <div className="w-full max-w-md border border-[#C6A56A]/30 p-2 bg-[#15060E] rounded-xl shadow-xl">
+              <CinematicVideo
+                src="/videos/03-birthday-candle-closeup.mp4"
+                poster="/videos/03-birthday-candle-closeup.jpg"
+                aspectRatio="16/9"
+                caption="Golden Birthday Candles Close-up · Stop-Motion"
+                borderTreatment="none"
+                rounded="lg"
+                loop={true}
+                autoPlay={true}
+                muted={true}
+              />
+              <div className="pt-2 flex items-center justify-between text-[9px] font-serif uppercase tracking-[0.2em] text-[#C6A56A]/70 px-1">
+                <span>SCENE 03 · CANDLE CLOSE-UP</span>
+                <span>FLICKERING CANDLELIGHT</span>
+              </div>
             </div>
-
-            {/* Cake Tier Top */}
-            <div className="relative h-12 w-36 bg-[#F4EDE1] border-t-2 border-[#C6A56A] shadow-md flex items-center justify-around px-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#461426]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C6A56A]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#461426]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C6A56A]" />
-            </div>
-
-            {/* Cake Middle Tier */}
-            <div className="relative h-12 w-48 bg-[#461426] border-t border-[#C6A56A]/50 shadow-lg flex items-center justify-center">
-              <span className="font-serif text-[11px] font-bold tracking-[0.25em] text-[#C6A56A] uppercase">
-                SUBHANA
-              </span>
-            </div>
-
-            {/* Cake Base Tier */}
-            <div className="relative h-14 w-56 bg-[#210912] border-b-2 border-[#C6A56A] shadow-2xl flex items-center justify-around px-4">
-              <span className="text-[11px] font-serif tracking-[0.2em] text-[#E5C78A]">
-                19 · 12 · 2026
-              </span>
-            </div>
-
-            {/* Antique Pedestal Plate */}
-            <div className="h-3 w-64 bg-gradient-to-r from-[#917237] via-[#C6A56A] to-[#917237] shadow-xl -mt-1" />
           </div>
 
-          <button
-            onClick={handleBlowCandles}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6A56A] bg-gradient-to-r from-[#461426] to-[#210912] px-7 py-2.5 text-xs font-serif uppercase tracking-[0.2em] text-[#F4EDE1] shadow-lg transition-transform hover:scale-105 active:scale-95 focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
-          >
-            <Flame className="h-3.5 w-3.5 text-[#C6A56A]" />
-            <span>
-              {candlesBlown
-                ? "Click To Re-Light Candles"
-                : "Make A Wish & Blow Out Candles"}
-            </span>
-          </button>
+          {/* Right: Interactive Cake & Make A Wish Button */}
+          <div className="md:col-span-6 space-y-6 text-center md:text-left">
+            <div>
+              <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
+                INTERACTIVE CEREMONY
+              </span>
+              <h3 className="font-cormorant text-2xl sm:text-3xl text-[#F4EDE1] font-normal pt-1">
+                Make A Sacred Birthday Wish
+              </h3>
+              <p className="font-serif italic text-sm text-[#D5A1A9] pt-1">
+                {candlesBlown
+                  ? SITE_CONFIG.celebrationSection.blownWishText
+                  : SITE_CONFIG.celebrationSection.cakeSubtitle}
+              </p>
+            </div>
+
+            {/* Clickable Cake Widget */}
+            <div
+              onClick={handleBlowCandles}
+              className="group relative cursor-pointer border border-[#C6A56A]/30 bg-[#180710]/80 p-4 transition-all duration-500 hover:border-[#C6A56A] rounded-xl shadow-lg flex flex-col items-center"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") handleBlowCandles();
+              }}
+              aria-label="Click to blow out or light candles"
+            >
+              {/* Candle Flames */}
+              <div className="flex gap-6 mb-1">
+                {[0, 1, 2].map((idx) => (
+                  <div key={idx} className="flex flex-col items-center">
+                    {!candlesBlown ? (
+                      <div className="relative flex flex-col items-center animate-flicker">
+                        <div className="h-5 w-2.5 rounded-full bg-gradient-to-t from-[#C6A56A] via-[#E5C78A] to-[#FFF9EB] shadow-[0_0_12px_rgba(198,165,106,0.9)]" />
+                        <Flame className="h-3 w-3 text-[#E5C78A] -mt-1" />
+                      </div>
+                    ) : (
+                      <div className="h-5 w-2 flex flex-col items-center justify-center">
+                        <span className="text-[10px] text-[#D5A1A9] italic animate-float">~</span>
+                      </div>
+                    )}
+                    <div className="h-6 w-2 bg-gradient-to-b from-[#F4EDE1] via-[#D5A1A9] to-[#C6A56A]" />
+                  </div>
+                ))}
+              </div>
+
+              {/* Cake Top Tier */}
+              <div className="h-10 w-32 bg-[#F4EDE1] border-t-2 border-[#C6A56A] flex items-center justify-around px-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#461426]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C6A56A]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#461426]" />
+              </div>
+              {/* Cake Middle Tier */}
+              <div className="h-10 w-44 bg-[#461426] border-t border-[#C6A56A]/50 flex items-center justify-center">
+                <span className="font-serif text-[10px] font-bold tracking-[0.25em] text-[#C6A56A] uppercase">
+                  SUBHANA
+                </span>
+              </div>
+              {/* Cake Base */}
+              <div className="h-12 w-52 bg-[#210912] border-b-2 border-[#C6A56A] flex items-center justify-center">
+                <span className="text-[10px] font-serif tracking-[0.2em] text-[#E5C78A]">
+                  19 · 12 · 2026
+                </span>
+              </div>
+              <div className="h-2.5 w-60 bg-gradient-to-r from-[#917237] via-[#C6A56A] to-[#917237] -mt-0.5" />
+            </div>
+
+            <div>
+              <button
+                onClick={handleBlowCandles}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C6A56A] bg-gradient-to-r from-[#461426] to-[#210912] px-6 py-2.5 text-xs font-serif uppercase tracking-[0.2em] text-[#F4EDE1] shadow-lg transition-transform hover:scale-105 active:scale-95 focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
+              >
+                <Flame className="h-3.5 w-3.5 text-[#C6A56A]" />
+                <span>
+                  {candlesBlown
+                    ? "Click To Re-Light Candles"
+                    : "Make A Wish & Blow Out Candles"}
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -278,7 +328,7 @@ export default function CelebrationSection() {
           onClick={scrollToNext}
           className="inline-flex flex-col items-center gap-1 text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60 hover:text-[#C6A56A] transition-colors focus-visible:outline-none"
         >
-          <span>Chapter III · Visual Memories</span>
+          <span>Chapter II · Visual Memories</span>
           <ChevronDown className="h-4 w-4 animate-bounce" />
         </button>
       </div>

@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Feather, X, Eye, Sparkles, FolderArchive } from "lucide-react";
+import { Feather, X, Eye, Sparkles, FolderArchive, ArrowRight } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
+import CinematicVideo from "@/components/ui/CinematicVideo";
 
 export default function LoveLetterSection() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isDelivering, setIsDelivering] = useState(false);
   const [displayedParagraphs, setDisplayedParagraphs] = useState<string[]>([]);
   const [currentParagraphIndex, setCurrentParagraphIndex] = useState(0);
   const [currentCharIndex, setCurrentCharIndex] = useState(0);
@@ -17,12 +19,8 @@ export default function LoveLetterSection() {
   const fullParagraphs = letter.paragraphs;
 
   const handleOpenEnvelope = () => {
-    if (!isOpen) {
-      setIsOpen(true);
-      setDisplayedParagraphs([]);
-      setCurrentParagraphIndex(0);
-      setCurrentCharIndex(0);
-      setIsTypingComplete(false);
+    if (!isOpen && !isDelivering) {
+      setIsDelivering(true);
 
       // Play soft wax seal break sound effect
       if (romanticAudio) {
@@ -36,11 +34,26 @@ export default function LoveLetterSection() {
         origin: { y: 0.6 },
         colors: ["#C6A56A", "#D5A1A9", "#F4EDE1", "#461426"],
       });
+
+      // Automatically transition to the actual letter after delivery clip
+      setTimeout(() => {
+        handleProceedToLetter();
+      }, 5000);
     }
+  };
+
+  const handleProceedToLetter = () => {
+    setIsDelivering(false);
+    setIsOpen(true);
+    setDisplayedParagraphs([]);
+    setCurrentParagraphIndex(0);
+    setCurrentCharIndex(0);
+    setIsTypingComplete(false);
   };
 
   const handleCloseEnvelope = () => {
     setIsOpen(false);
+    setIsDelivering(false);
     setIsTypingComplete(false);
     setDisplayedParagraphs([]);
   };
@@ -70,7 +83,7 @@ export default function LoveLetterSection() {
           return next;
         });
         setCurrentCharIndex((prev) => prev + 1);
-      }, 16); // Fast, fluid typing speed
+      }, 16);
 
       return () => clearTimeout(timeout);
     } else {
@@ -111,16 +124,18 @@ export default function LoveLetterSection() {
           <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-serif italic text-[#D5A1A9]/80 leading-relaxed px-4">
             {isOpen
               ? "&ldquo;Penned in private reverence, sealed in quiet loyalty.&rdquo;"
+              : isDelivering
+              ? "&ldquo;Delivering a hand-carried surprise directly into your hands...&rdquo;"
               : `&ldquo;${letter.envelopeSubtitle}&rdquo;`}
           </p>
 
           <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C6A56A]/50 to-transparent" />
         </div>
 
-        {/* ENVELOPE / COTTON RAG MANUSCRIPT CONTAINER */}
+        {/* INTERACTIVE ENVELOPE / DELIVERY VIDEO / COTTON RAG MANUSCRIPT */}
         <div className="relative mx-auto max-w-2xl pt-2 sm:pt-4">
-          {!isOpen ? (
-            /* CLOSED VELVET FOLIO WITH GOLD WAX SEAL */
+          {/* STATE 1: CLOSED VELVET FOLIO */}
+          {!isOpen && !isDelivering && (
             <div
               onClick={handleOpenEnvelope}
               className="group relative mx-auto w-full max-w-lg cursor-pointer transition-all duration-500 hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
@@ -165,13 +180,53 @@ export default function LoveLetterSection() {
                     To My Beloved Subhana
                   </p>
                   <p className="text-[10px] sm:text-[11px] text-[#C6A56A]/80 font-sans tracking-widest uppercase">
-                    Touch the seal to unfold the private manuscript
+                    Touch the seal to deliver the private letter
                   </p>
                 </div>
               </div>
             </div>
-          ) : (
-            /* OPENED COTTON RAG MANUSCRIPT */
+          )}
+
+          {/* STATE 2: LETTER DELIVERY VIDEO (06-love-letter-delivery.mp4) */}
+          {isDelivering && (
+            <div className="relative mx-auto w-full max-w-lg space-y-4 animate-fade-in border border-[#C6A56A]/40 bg-[#15060E] p-4 sm:p-6 shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-2 text-[10px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
+                <span>DELIVERY IN PROGRESS · 06</span>
+                <span>HAND-CARRIED TO SUBHANA</span>
+              </div>
+
+              <div className="relative overflow-hidden rounded-lg">
+                <CinematicVideo
+                  src="/videos/06-love-letter-delivery.mp4"
+                  poster="/videos/06-love-letter-delivery.jpg"
+                  aspectRatio="16/9"
+                  caption="Person Hands Envelope To Another · 3D Stop-Motion"
+                  borderTreatment="none"
+                  rounded="lg"
+                  loop={false}
+                  autoPlay={true}
+                  muted={true}
+                  onEnded={handleProceedToLetter}
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-2">
+                <p className="text-xs font-serif italic text-[#D5A1A9]">
+                  Delivering Tanvir&apos;s handwritten letter...
+                </p>
+                <button
+                  onClick={handleProceedToLetter}
+                  className="inline-flex items-center gap-1.5 border border-[#C6A56A] bg-[#210912] px-4 py-1.5 text-xs font-serif uppercase tracking-wider text-[#F4EDE1] hover:bg-[#461426] transition-colors"
+                >
+                  <span>Open Letter Now</span>
+                  <ArrowRight className="h-3 w-3 text-[#C6A56A]" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* STATE 3: OPENED COTTON RAG MANUSCRIPT */}
+          {isOpen && (
             <div
               className="relative mx-auto w-full border border-[#C6A56A]/50 bg-[#F4EDE1] p-7 sm:p-14 text-left text-[#210912] shadow-[0_30px_90px_rgba(0,0,0,0.9)] animate-fade-in transition-all duration-700"
               style={{

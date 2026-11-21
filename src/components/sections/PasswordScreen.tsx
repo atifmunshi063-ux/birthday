@@ -6,6 +6,7 @@ import { AlertCircle, HelpCircle, ArrowRight } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
+import CinematicVideo from "@/components/ui/CinematicVideo";
 
 interface PasswordScreenProps {
   onUnlockSuccess: () => void;
@@ -81,6 +82,24 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
     <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#10090C] text-[#F4EDE1] px-6 py-12 lg:py-0">
       {/* Background Film Grain */}
       <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-0" />
+
+      {/* Ambient Rose Petals Background Video (02-rose-petals-background.mp4) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-35">
+        <CinematicVideo
+          src="/videos/02-rose-petals-background.mp4"
+          poster="/videos/02-rose-petals-background.jpg"
+          aspectRatio="auto"
+          className="h-full w-full object-cover"
+          videoClassName="h-full w-full object-cover scale-105"
+          loop={true}
+          autoPlay={true}
+          muted={true}
+          borderTreatment="none"
+          rounded="none"
+          vignette={true}
+          overlayGradient={true}
+        />
+      </div>
 
       {/* Dramatic Atmosphere Vignette */}
       <div

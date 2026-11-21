@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { SITE_CONFIG } from "@/config/content";
 import { romanticAudio } from "@/lib/audio";
+import CinematicVideo from "@/components/ui/CinematicVideo";
 
 interface WelcomeSectionProps {
   onEnter: () => void;
@@ -25,6 +25,24 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
     >
       {/* Film Grain Texture */}
       <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-0" />
+
+      {/* Decorative Atmospheric Floating Balloons Background Video (04-floating-balloons.mp4) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-25">
+        <CinematicVideo
+          src="/videos/04-floating-balloons.mp4"
+          poster="/videos/04-floating-balloons.jpg"
+          aspectRatio="auto"
+          className="h-full w-full object-cover"
+          videoClassName="h-full w-full object-cover scale-105"
+          loop={true}
+          autoPlay={true}
+          muted={true}
+          borderTreatment="none"
+          rounded="none"
+          vignette={true}
+          overlayGradient={true}
+        />
+      </div>
 
       {/* Dramatic Overhead Spotlight and Warm Radiance */}
       <div
@@ -51,10 +69,8 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
 
       {/* Main Campaign Hero Content — Asymmetrical Editorial Composition */}
       <div className="relative z-10 mx-auto max-w-7xl w-full my-auto py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        
-        {/* Left Typography Block (8 cols on desktop) */}
-        <div className="lg:col-span-8 space-y-6 text-left">
-          
+        {/* Left Typography Block (7 cols on desktop) */}
+        <div className="lg:col-span-7 space-y-6 text-left">
           <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.35em] text-[#C6A56A] flex items-center gap-3">
             <span className="h-[1px] w-8 bg-[#C6A56A]" />
             <span>To The Most Beautiful Part Of My World</span>
@@ -83,25 +99,24 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
           </div>
         </div>
 
-        {/* Right Editorial Still Life Artwork (4 cols on desktop) */}
-        <div className="lg:col-span-4 flex justify-center lg:justify-end">
-          <div className="relative h-80 w-64 sm:h-96 sm:w-72 overflow-hidden rounded-sm border border-[#C6A56A]/40 shadow-[0_25px_70px_rgba(0,0,0,0.85)] group">
-            <Image
-              src="/editorial/cinematic-rose.svg"
-              alt="Atelier Still Life"
-              fill
-              className="object-cover transition-transform duration-1000 group-hover:scale-105"
-              priority
+        {/* Right Column: Stop-Motion Penguin Character Reference Scene (01-penguin-character-reference.mp4) */}
+        <div className="lg:col-span-5 flex flex-col items-center lg:items-end space-y-3">
+          <div className="w-full max-w-sm sm:max-w-md">
+            <CinematicVideo
+              src="/videos/01-penguin-character-reference.mp4"
+              poster="/videos/01-penguin-character-reference.jpg"
+              aspectRatio="16/9"
+              caption="Tanvir &amp; Subhana · Google Flow 3D Stop-Motion"
+              borderTreatment="editorial-plate"
+              rounded="xl"
+              loop={true}
+              autoPlay={true}
+              muted={true}
+              priority={true}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#10090C] via-transparent to-transparent opacity-60" />
-
-            {/* Inset Hairline Passe-Partout border */}
-            <div className="absolute inset-3 border border-[#C6A56A]/30 pointer-events-none" />
-
-            <div className="absolute bottom-4 left-4 right-4 text-center">
-              <p className="text-[9px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]/90">
-                PROLOGUE · THE CELEBRATION
-              </p>
+            <div className="pt-2 flex items-center justify-between text-[9px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]/80 px-1">
+              <span>FIGURE 01 · CHARACTER REFERENCE</span>
+              <span>PENGUIN ATELIER</span>
             </div>
           </div>
         </div>
@@ -110,7 +125,7 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
       {/* Bottom Editorial Quote Line */}
       <div className="relative z-10 mx-auto max-w-7xl w-full flex items-center justify-between border-t border-[#C6A56A]/20 pt-4 text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60">
         <span>XIX · XII · MMXXVI</span>
-        <span className="italic font-light">Crafted With Love By Tanvir</span>
+        <span className="italic font-light">Crafted With Devotion By Tanvir</span>
         <span>SCROLL TO DISCOVER ↓</span>
       </div>
     </section>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import CinematicVideo from "@/components/ui/CinematicVideo";
 
 interface CinematicIntroProps {
   onComplete: () => void;
@@ -42,6 +43,24 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
     >
       {/* Background Film Grain */}
       <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-10" />
+
+      {/* Ambient Rose Petals Video Background */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30 mix-blend-screen filter saturate-125">
+        <CinematicVideo
+          src="/videos/02-rose-petals-background.mp4"
+          poster="/videos/02-rose-petals-background.jpg"
+          aspectRatio="auto"
+          className="h-full w-full object-cover"
+          videoClassName="h-full w-full object-cover scale-105"
+          loop={true}
+          autoPlay={true}
+          muted={true}
+          borderTreatment="none"
+          rounded="none"
+          vignette={true}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#10090C] via-[#10090C]/60 to-[#10090C]" />
+      </div>
 
       {/* Dramatic Moving Overhead Spotlight */}
       <div
