@@ -22,6 +22,8 @@ export interface CoupleChallenge {
   isGolden?: boolean;
   type?: "truth" | "dare" | "reward" | "action";
   suggestedDurationSeconds?: number;
+  timerSeconds?: number;
+  romanticGoal?: string;
 }
 
 export interface AchievementBadge {

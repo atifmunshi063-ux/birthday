@@ -1,15 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [trailingPos, setTrailingPos] = useState({ x: -100, y: -100 });
+  const dotRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
+  const mousePos = useRef({ x: -100, y: -100 });
+  const trailPos = useRef({ x: -100, y: -100 });
+  const isVisibleRef = useRef(false);
+
   const [isPointer, setIsPointer] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only enable on desktop with fine pointer
     if (typeof window === "undefined") return;
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,36 +22,50 @@ export default function CustomCursor() {
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
+      mousePos.current = { x: e.clientX, y: e.clientY };
+
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        trailPos.current = { x: e.clientX, y: e.clientY };
+        setIsVisible(true);
+      }
+
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      }
 
       const target = e.target as HTMLElement | null;
       if (target) {
-        const isClickable =
+        const isClickable = Boolean(
           target.tagName === "BUTTON" ||
-          target.tagName === "A" ||
-          target.closest("button") ||
-          target.closest("a") ||
-          target.getAttribute("role") === "button" ||
-          target.getAttribute("tabindex") === "0";
-        setIsPointer(Boolean(isClickable));
+            target.tagName === "A" ||
+            target.tagName === "INPUT" ||
+            target.closest("button") ||
+            target.closest("a") ||
+            target.getAttribute("role") === "button" ||
+            target.getAttribute("tabindex") === "0"
+        );
+        setIsPointer((prev) => (prev !== isClickable ? isClickable : prev));
       }
     };
 
     const handleMouseLeave = () => {
+      isVisibleRef.current = false;
       setIsVisible(false);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
 
-    // Trailing smooth follow loop
     let animId: number;
     const animateTrail = () => {
-      setTrailingPos((prev) => ({
-        x: prev.x + (position.x - prev.x) * 0.25,
-        y: prev.y + (position.y - prev.y) * 0.25,
-      }));
+      trailPos.current.x += (mousePos.current.x - trailPos.current.x) * 0.22;
+      trailPos.current.y += (mousePos.current.y - trailPos.current.y) * 0.22;
+
+      if (haloRef.current) {
+        haloRef.current.style.transform = `translate3d(${trailPos.current.x}px, ${trailPos.current.y}px, 0) translate(-50%, -50%)`;
+      }
+
       animId = requestAnimationFrame(animateTrail);
     };
     animId = requestAnimationFrame(animateTrail);
@@ -58,7 +75,7 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animId);
     };
-  }, [position.x, position.y]);
+  }, []);
 
   if (!isVisible) return null;
 
@@ -66,12 +83,12 @@ export default function CustomCursor() {
     <>
       {/* Precision Core Dot */}
       <div
-        className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-75"
+        ref={dotRef}
+        className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full transition-[width,height,background-color,box-shadow] duration-100"
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          width: isPointer ? "12px" : "6px",
-          height: isPointer ? "12px" : "6px",
+          transform: `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0) translate(-50%, -50%)`,
+          width: isPointer ? "10px" : "6px",
+          height: isPointer ? "10px" : "6px",
           backgroundColor: isPointer ? "#fb7185" : "#f59e0b",
           boxShadow: isPointer
             ? "0 0 12px rgba(244, 63, 94, 0.9)"
@@ -81,16 +98,16 @@ export default function CustomCursor() {
 
       {/* Trailing Soft Halo */}
       <div
-        className="pointer-events-none fixed z-[9998] -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber-400/40 transition-all duration-150"
+        ref={haloRef}
+        className="pointer-events-none fixed top-0 left-0 z-[9998] rounded-full border border-amber-400/40 transition-[width,height,background-color,border-color] duration-150"
         style={{
-          left: `${trailingPos.x}px`,
-          top: `${trailingPos.y}px`,
-          width: isPointer ? "36px" : "24px",
-          height: isPointer ? "36px" : "24px",
+          transform: `translate3d(${trailPos.current.x}px, ${trailPos.current.y}px, 0) translate(-50%, -50%)`,
+          width: isPointer ? "34px" : "24px",
+          height: isPointer ? "34px" : "24px",
           backgroundColor: isPointer
             ? "rgba(244, 63, 94, 0.15)"
             : "rgba(212, 175, 55, 0.08)",
-          boxShadow: "0 0 20px rgba(244, 63, 94, 0.3)",
+          boxShadow: "0 0 18px rgba(244, 63, 94, 0.25)",
         }}
       />
     </>

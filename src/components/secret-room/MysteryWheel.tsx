@@ -91,9 +91,9 @@ export default function MysteryWheel({
     : null;
 
   return (
-    <div className="flex flex-col items-center w-full max-w-sm mx-auto select-none">
+    <div className="flex flex-col items-center justify-between w-full max-w-md mx-auto h-full select-none">
       {/* Title Header */}
-      <div className="text-center space-y-1 mb-3">
+      <div className="text-center space-y-1 mb-2">
         <span className="text-[10px] font-serif uppercase tracking-[0.25em] text-[#C6A56A] block">
           CENTRAL ORACLE OF DESTINY
         </span>
@@ -105,18 +105,18 @@ export default function MysteryWheel({
         </p>
       </div>
 
-      {/* WHEEL CHASSIS & BEZEL */}
-      <div className="relative flex items-center justify-center my-2">
-        {/* TOP POINTER (Fixed at 12 o&apos;clock) */}
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+      {/* WHEEL CHASSIS & BEZEL WITH SAFE POINTER CLEARANCE */}
+      <div className="relative flex items-center justify-center pt-7 pb-2 w-full my-auto">
+        {/* TOP POINTER (Fixed at 12 o&apos;clock, safe within container bounds) */}
+        <div className="absolute top-1 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
           {/* Top Brass Pin */}
           <div className="h-3.5 w-3.5 rounded-full border border-[#FFF9EB] bg-gradient-to-br from-[#FFF9EB] via-[#E5C78A] to-[#8E692D] shadow-md" />
           {/* Golden Arrowhead */}
           <div className="w-0 h-0 border-l-[11px] border-l-transparent border-r-[11px] border-r-transparent border-t-[20px] border-t-[#FFF9EB] -mt-1 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" />
         </div>
 
-        {/* Outer Circular Frame with Rivets & Golden Bezel */}
-        <div className="relative h-64 w-64 sm:h-72 sm:w-72 md:h-80 md:w-80 rounded-full border-[5px] border-[#C6A56A] p-2 bg-gradient-to-tr from-[#15060E] via-[#2A0C1A] to-[#12050B] shadow-[0_0_60px_rgba(198,165,106,0.25),inset_0_0_25px_rgba(0,0,0,0.85)]">
+        {/* Outer Circular Frame with Rivets & Golden Bezel (Responsive aspect-square) */}
+        <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 max-w-full aspect-square rounded-full border-[5px] border-[#C6A56A] p-2 bg-gradient-to-tr from-[#15060E] via-[#2A0C1A] to-[#12050B] shadow-[0_0_50px_rgba(198,165,106,0.3),inset_0_0_25px_rgba(0,0,0,0.85)]">
           {/* Metallic Rim Rivets (24 gold studs) */}
           <div className="pointer-events-none absolute inset-0 rounded-full">
             {Array.from({ length: 24 }).map((_, i) => {
@@ -273,7 +273,7 @@ export default function MysteryWheel({
         <button
           onClick={handleSpin}
           disabled={isSpinning}
-          className="w-full inline-flex min-h-[38px] items-center justify-center gap-2 rounded-full border border-[#C6A56A]/60 bg-gradient-to-r from-[#461426] via-[#2A0C1A] to-[#1E0812] px-4 py-2 text-xs font-serif uppercase tracking-[0.18em] text-[#F4EDE1] shadow-md transition-all hover:border-[#C6A56A] hover:brightness-110 active:scale-98 disabled:opacity-50"
+          className="w-full inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#C6A56A]/60 bg-gradient-to-r from-[#461426] via-[#2A0C1A] to-[#1E0812] px-4 py-2.5 text-xs font-serif uppercase tracking-[0.18em] text-[#F4EDE1] shadow-md transition-all hover:border-[#C6A56A] hover:brightness-110 active:scale-98 disabled:opacity-50 cursor-pointer"
         >
           <RotateCcw className={`h-3.5 w-3.5 text-[#C6A56A] ${isSpinning ? "animate-spin" : ""}`} />
           <span>{isSpinning ? "Fate in Motion..." : "Spin Again ↺"}</span>

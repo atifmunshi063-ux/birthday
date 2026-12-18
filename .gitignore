@@ -1,6 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
+node_modules/
 /node_modules
 /.pnp
 .pnp.*
@@ -29,12 +30,24 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+firestore-debug.log*
+firebase-debug.log*
+ui-debug.log*
+users.json
 
 # env files (can opt-in for committing if needed)
 .env*
 
 # vercel
 .vercel
+
+# secret room data & uploads
+.secret-room-db
+data/secret-room
+service-account*.json
+*-service-account*.json
+/public/uploads/*
+!/public/uploads/.gitkeep
 
 # typescript
 *.tsbuildinfo

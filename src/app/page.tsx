@@ -11,6 +11,7 @@ import StoryTimeline from "@/components/sections/StoryTimeline";
 import LoveLetterSection from "@/components/sections/LoveLetterSection";
 import GiftSection from "@/components/sections/GiftSection";
 import SecretRoomModal from "@/components/secret-room/SecretRoomModal";
+import UserStatusPill from "@/components/auth/UserStatusPill";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import CustomCursor from "@/components/ui/CustomCursor";
 import RosePetalsCanvas from "@/components/ambient/RosePetalsCanvas";
@@ -93,6 +94,11 @@ export default function Home() {
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {
       // ignore
+    }
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("subhana_room_participant");
+      localStorage.removeItem("subhana_room_auth_uid");
+      localStorage.removeItem("subhana_username");
     }
     setIsAuthenticated(false);
   };
@@ -186,40 +192,40 @@ export default function Home() {
               </button>
 
               {/* Desktop Chapter Navigation */}
-              <nav className="hidden lg:flex items-center gap-7" aria-label="Atelier Chapters">
+              <nav className="hidden lg:flex items-center gap-2 xl:gap-3" aria-label="Atelier Chapters">
                 {navChapters.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollToSection(link.id)}
-                    className={`relative text-[10px] font-sans tracking-[0.25em] transition-colors py-1 ${
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-serif tracking-[0.16em] uppercase transition-all ${
                       activeSection === link.id
-                        ? "text-[#C6A56A] font-semibold"
-                        : "text-[#F4EDE1]/60 hover:text-[#F4EDE1]"
+                        ? "bg-[#C6A56A]/15 text-[#E8C77D] font-semibold border border-[#C6A56A]/40 shadow-[0_0_12px_rgba(198,165,106,0.25)]"
+                        : "text-[#F4EDE1]/70 hover:text-[#F4EDE1] hover:bg-white/5 border border-transparent"
                     }`}
                   >
                     <span>{link.label}</span>
-                    {activeSection === link.id && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#C6A56A] shadow-[0_0_6px_rgba(198,165,106,0.6)]" />
-                    )}
                   </button>
                 ))}
               </nav>
 
               {/* Right Controls: Secret Room, Replay Intro, Lock & Mobile Trigger */}
-              <div className="flex items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                {/* Firebase User Auth Status Pill */}
+                <UserStatusPill />
+
                 <button
                   onClick={() => setSecretRoomOpen(true)}
-                  className="flex min-h-[32px] items-center gap-1.5 border border-[#E5C78A]/60 bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#F4EDE1] hover:border-[#E5C78A] hover:brightness-110 transition-all shadow-sm"
+                  className="flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-[#E5C78A]/70 bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-3.5 text-xs font-serif tracking-wider uppercase text-[#F4EDE1] hover:border-[#E5C78A] hover:brightness-125 transition-all shadow-md active:scale-95"
                   aria-label="Secret Room 🔒"
                   title="Open Secret Couple Challenge Room"
                 >
-                  <Lock className="h-3 w-3 text-[#E5C78A]" />
+                  <Lock className="h-3.5 w-3.5 text-[#E5C78A]" />
                   <span>Secret Room 🔒</span>
                 </button>
 
                 <button
                   onClick={handleReplayIntro}
-                  className="hidden sm:flex min-h-[32px] items-center gap-1.5 border border-[#C6A56A]/30 bg-[#15060E] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#C6A56A] hover:border-[#C6A56A] hover:bg-[#210912] transition-colors"
+                  className="hidden sm:flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-[#C6A56A]/40 bg-[#15060E] px-3 text-xs font-serif tracking-wider uppercase text-[#C6A56A] hover:border-[#C6A56A] hover:bg-[#210912] transition-colors"
                   aria-label="Replay prologue animation"
                   title="Replay prologue"
                 >
@@ -229,7 +235,7 @@ export default function Home() {
 
                 <button
                   onClick={handleLockSurprise}
-                  className="flex min-h-[32px] items-center gap-1.5 border border-[#C6A56A]/30 bg-[#15060E] px-3 py-1 text-[10px] font-sans tracking-widest uppercase text-[#D5A1A9] hover:border-[#C6A56A] hover:text-[#F4EDE1] transition-colors"
+                  className="flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-[#C6A56A]/40 bg-[#15060E] px-3 text-xs font-serif tracking-wider uppercase text-[#D5A1A9] hover:border-[#C6A56A] hover:text-[#F4EDE1] transition-colors"
                   aria-label="Lock atelier website"
                   title="Lock website"
                 >
@@ -239,7 +245,7 @@ export default function Home() {
 
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="flex lg:hidden h-8 w-8 items-center justify-center border border-[#C6A56A]/30 bg-[#15060E] text-[#F4EDE1] hover:border-[#C6A56A] transition-colors"
+                  className="flex lg:hidden h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-full border border-[#C6A56A]/40 bg-[#15060E] text-[#F4EDE1] hover:border-[#C6A56A] transition-colors"
                   aria-label="Toggle atelier chapters menu"
                   aria-expanded={mobileMenuOpen}
                 >
@@ -250,17 +256,20 @@ export default function Home() {
 
             {/* Mobile Dropdown Chapter Directory */}
             {mobileMenuOpen && (
-              <div className="lg:hidden border-t border-[#C6A56A]/20 bg-[#10090C]/98 px-6 py-6 space-y-3 animate-fade-in shadow-2xl backdrop-blur-3xl">
-                <div className="text-[9px] tracking-[0.3em] uppercase text-[#C6A56A] font-sans border-b border-[#C6A56A]/20 pb-2">
+              <div className="lg:hidden border-t border-[#C6A56A]/20 bg-[#10090C]/98 px-5 py-5 space-y-2 animate-fade-in shadow-2xl backdrop-blur-3xl rounded-b-2xl">
+                <div className="text-[10px] tracking-[0.25em] uppercase text-[#C6A56A] font-serif border-b border-[#C6A56A]/20 pb-2 font-semibold">
                   ATELIER CHAPTER DIRECTORY
                 </div>
                 {navChapters.map((link) => (
                   <button
                     key={link.id}
-                    onClick={() => scrollToSection(link.id)}
-                    className={`block w-full text-left py-2 px-3 text-xs font-serif transition-colors ${
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      scrollToSection(link.id);
+                    }}
+                    className={`flex items-center w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-serif uppercase tracking-wider transition-colors ${
                       activeSection === link.id
-                        ? "border-l-2 border-[#C6A56A] bg-[#210912] text-[#C6A56A]"
+                        ? "border border-[#C6A56A]/50 bg-[#210912] text-[#E8C77D] font-bold"
                         : "text-[#F4EDE1]/80 hover:text-[#C6A56A] hover:bg-[#15060E]"
                     }`}
                   >
@@ -273,14 +282,17 @@ export default function Home() {
                     setMobileMenuOpen(false);
                     setSecretRoomOpen(true);
                   }}
-                  className="block w-full text-left py-2 px-3 text-xs font-serif text-[#E5C78A] border-t border-[#C6A56A]/20 mt-3 pt-3 font-semibold"
+                  className="flex items-center w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-serif text-[#E5C78A] bg-[#461426]/60 border border-[#E5C78A]/40 mt-3 font-semibold"
                 >
                   🔒 Open Secret Couple Room 🎮
                 </button>
 
                 <button
-                  onClick={handleReplayIntro}
-                  className="block w-full text-left py-2 px-3 text-xs font-serif text-[#C6A56A] mt-1"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    handleReplayIntro();
+                  }}
+                  className="flex items-center w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-serif text-[#C6A56A] hover:bg-[#15060E] mt-1"
                 >
                   ▶ Replay Prologue Introduction
                 </button>

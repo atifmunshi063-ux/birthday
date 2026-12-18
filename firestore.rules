@@ -1,0 +1,477 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: /users/{userId}
+    // Document ID: Firebase Auth UID
+    // Fields:
+    //   - uid: string (required, immutable, must match request.auth.uid)
+    //   - email: string | null (optional, max 256 chars)
+    //   - displayName: string | null (optional, max 100 chars)
+    //   - photoURL: string | null (optional, max 1000 chars)
+    //   - role: string | null (optional, 'Tanvir' | 'Subhana' | 'Guest', privileged/immutable)
+    //   - username: string | null (optional, max 100 chars)
+    //   - isAuthorized: bool (optional, privileged/immutable)
+    //   - accountStatus: string (optional, max 50 chars, privileged/immutable)
+    //   - createdAt: timestamp | number (optional)
+    //   - lastLogin: timestamp | number (optional)
+    //   - passwordChangedAt: timestamp | number (optional)
+    //   (Note: Plaintext or hashed password storage in user docs is strictly forbidden)
+    //
+    // Collection: /rooms/{roomCode}
+    // Document ID: Room identifier (e.g., 'SUBHANA-FOREVER' or 'room-1718000000000-ABCDEF')
+    // Fields:
+    //   - roomCode: string (required, 1..64 chars, matches {roomCode})
+    //   - roomId: string (optional, max 128 chars, matches roomCode/identifier)
+    //   - hostUid: string (optional, max 128 chars, immutable once set)
+    //   - guestUid: string | null (optional, max 128 chars)
+    //   - memberUids: list (optional, max 2 members, UIDs of room participants)
+    //   - status: string (optional, 'PENDING' | 'ACTIVE' | 'CLOSED')
+    //   - maxMembers: number (optional, <= 2)
+    //   - createdTimestamp: number | timestamp (optional)
+    //   - createdAt: number | timestamp (optional)
+    //   - activatedAt: number | timestamp | null (optional)
+    //   - invitationId: string (optional, max 128 chars)
+    //   - participants: map (optional, participant presence states)
+    //   - chat: list (optional, chat messages array, max 500 items)
+    //   - rps: map (optional, Rock-Paper-Scissors state)
+    //   - truthDare: map (optional, challenge state and history)
+    //   - points: map (optional, participant totals & ledger)
+    //   - wheelCategory: string | null (optional, max 100 chars)
+    //   - activeChallengeId: string | null (optional, max 100 chars)
+    //   - driveSync: map (optional, drive sync statuses)
+    //   - version: number (optional, state version sequence)
+    //   - updatedAt: timestamp | number (optional)
+    //
+    // Subcollection: /rooms/{roomCode}/messages/{messageId}
+    // Document ID: Message ID
+    // Fields:
+    //   - id: string (optional, max 100 chars)
+    //   - clientMessageId: string (optional, max 100 chars)
+    //   - senderId: string (optional, max 128 chars)
+    //   - sender: string (optional, 'Tanvir' | 'Subhana' | 'System')
+    //   - receiver: string (optional, 'Tanvir' | 'Subhana' | 'All')
+    //   - content: string (required, max 5000 chars)
+    //   - timestamp: number | timestamp (required)
+    //   - type: string (required, 'text' | 'image' | 'video' | 'voice' | 'system')
+    //   - attachment: map (optional)
+    //   - replyTo: map (optional)
+    //   - readBy: list (optional, max 10 items)
+    //   - isDeleted: bool (optional)
+    //   - isEncrypted: bool (optional)
+    //   - serverTimestamp: timestamp | number (optional)
+    //
+    // Subcollection: /rooms/{roomCode}/truthDare/{itemId}
+    // Document ID: Challenge item ID
+    // Fields:
+    //   - id: string (optional, max 100 chars)
+    //   - senderId: string (optional, max 128 chars)
+    //   - type: string (required, 'truth' | 'dare')
+    //   - sender: string (required, 'Tanvir' | 'Subhana')
+    //   - receiver: string (required, 'Tanvir' | 'Subhana')
+    //   - questionOrChallenge: string (required, 1..2000 chars)
+    //   - response: string | null (optional, max 2000 chars)
+    //   - responseMedia: map (optional)
+    //   - status: string (required, 'pending' | 'accepted' | 'answered' | 'skipped' | 'completed')
+    //   - pointsAwarded: number (required, 0..500)
+    //   - timestamp: number | timestamp (required)
+    //   - serverTimestamp: timestamp | number (optional)
+    //
+    // Subcollection: /rooms/{roomCode}/pointsLedger/{entryId}
+    // Document ID: Ledger entry ID
+    // Fields:
+    //   - id: string (optional, max 100 chars)
+    //   - participant: string (required, 'Tanvir' | 'Subhana')
+    //   - participantId: string (optional, max 128 chars)
+    //   - pointsAdded: number (required, 1..1000)
+    //   - reason: string (required, 1..500 chars)
+    //   - relatedEventId: string (required, 1..100 chars)
+    //   - timestamp: number | timestamp (required)
+    //   - serverTimestamp: timestamp | number (optional)
+    //
+    // Collection: /invitations/{invitationId}
+    // Document ID: Unique invitation ID (e.g., 'inv-1718000000000-ABCDEF')
+    // Fields:
+    //   - invitationId: string (required, 1..128 chars)
+    //   - roomId: string (required, 1..128 chars)
+    //   - roomCode: string (required, 1..128 chars)
+    //   - hostUid: string (required, 1..128 chars)
+    //   - hostRole: string (required, 'Tanvir')
+    //   - expectedGuestRole: string (required, 'Subhana')
+    //   - guestUid: string | null (optional, max 128 chars)
+    //   - codeHash: string (required, max 128 chars)
+    //   - codePrefix: string (optional, max 10 chars)
+    //   - createdAt: number | timestamp (required)
+    //   - expiresAt: number | timestamp (required)
+    //   - consumedAt: number | timestamp | null (optional)
+    //   - status: string (required, 'PENDING' | 'ACCEPTED' | 'EXPIRED' | 'REVOKED' | 'CANCELLED')
+    //   - failedAttempts: number (required, 0..100)
+    //   - revokedAt: number | timestamp | null (optional)
+    //
+    // ===============================================================
+
+    // Global Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Authorized legacy couple members for SUBHANA-FOREVER room
+    function isLegacyRoomAuthorized() {
+      return request.auth.uid in [
+        'tgrgg6pBMVFqiNX4e8Y0nlleVSfO', // Tanvir
+        'xbT4rIKCeBlQ6ux9VcyI7jouS2Mp'  // Subhana
+      ];
+    }
+
+    // Check if authenticated caller is a member of the room document
+    // Fails closed if document is missing, or membership info is missing (unless SUBHANA-FOREVER for Tanvir/Subhana)
+    function isDocRoomMember(roomCode) {
+      return isAuthenticated() &&
+        resource != null &&
+        (
+          ('memberUids' in resource.data && resource.data.memberUids is list && request.auth.uid in resource.data.memberUids) ||
+          (!('memberUids' in resource.data) && roomCode == 'SUBHANA-FOREVER' && isLegacyRoomAuthorized())
+        );
+    }
+
+    // Check if authenticated caller is a member of the parent room by roomCode
+    // Fails closed if room document is missing (!exists), or membership info is missing (unless SUBHANA-FOREVER for Tanvir/Subhana)
+    function isRoomMember(roomCode) {
+      let roomDocPath = /databases/$(database)/documents/rooms/$(roomCode);
+      return isAuthenticated() &&
+        exists(roomDocPath) &&
+        (
+          ('memberUids' in get(roomDocPath).data && get(roomDocPath).data.memberUids is list && request.auth.uid in get(roomDocPath).data.memberUids) ||
+          (!('memberUids' in get(roomDocPath).data) && roomCode == 'SUBHANA-FOREVER' && isLegacyRoomAuthorized())
+        );
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields([
+          'uid', 'email', 'displayName', 'photoURL', 'role',
+          'username',
+          'isAuthorized', 'accountStatus', 'createdAt', 'lastLogin', 'passwordChangedAt'
+        ]) &&
+        hasRequiredFields(['uid']) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.uid.size() >= 1 &&
+        data.uid.size() <= 128 &&
+        (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 256)) &&
+        (!('displayName' in data) || data.displayName == null || (data.displayName is string && data.displayName.size() <= 100)) &&
+        (!('photoURL' in data) || data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 1000)) &&
+        (!('role' in data) || data.role == null || data.role in ['Tanvir', 'Subhana', 'Guest']) &&
+        (!('username' in data) || data.username == null || (data.username is string && data.username.size() <= 100)) &&
+        (!('isAuthorized' in data) || data.isAuthorized is bool) &&
+        (!('accountStatus' in data) || (data.accountStatus is string && data.accountStatus.size() <= 50)) &&
+        (!('createdAt' in data) || data.createdAt is timestamp || data.createdAt is number) &&
+        (!('lastLogin' in data) || data.lastLogin is timestamp || data.lastLogin is number) &&
+        (!('passwordChangedAt' in data) || data.passwordChangedAt is timestamp || data.passwordChangedAt is number);
+    }
+
+    function isValidRoom(data, roomCode) {
+      return hasOnlyAllowedFields([
+          'roomCode', 'roomId', 'hostUid', 'guestUid', 'memberUids', 'status',
+          'maxMembers', 'createdTimestamp', 'createdAt', 'activatedAt',
+          'invitationId', 'participants', 'chat', 'rps', 'truthDare',
+          'points', 'wheelCategory', 'activeChallengeId', 'driveSync',
+          'version', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['roomCode']) &&
+        data.roomCode is string &&
+        data.roomCode == roomCode &&
+        data.roomCode.size() >= 1 &&
+        data.roomCode.size() <= 64 &&
+        (!('roomId' in data) || (data.roomId is string && data.roomId.size() <= 128)) &&
+        (!('hostUid' in data) || (data.hostUid is string && data.hostUid.size() <= 128)) &&
+        (!('guestUid' in data) || data.guestUid == null || (data.guestUid is string && data.guestUid.size() <= 128)) &&
+        (!('memberUids' in data) || (data.memberUids is list && data.memberUids.size() <= 2)) &&
+        (!('status' in data) || data.status in ['PENDING', 'ACTIVE', 'CLOSED']) &&
+        (!('maxMembers' in data) || (data.maxMembers is number && data.maxMembers <= 2)) &&
+        (!('createdTimestamp' in data) || data.createdTimestamp is number || data.createdTimestamp is timestamp) &&
+        (!('createdAt' in data) || data.createdAt is number || data.createdAt is timestamp) &&
+        (!('activatedAt' in data) || data.activatedAt == null || data.activatedAt is number || data.activatedAt is timestamp) &&
+        (!('invitationId' in data) || (data.invitationId is string && data.invitationId.size() <= 128)) &&
+        (!('participants' in data) || data.participants is map) &&
+        (!('chat' in data) || (data.chat is list && data.chat.size() <= 500)) &&
+        (!('rps' in data) || data.rps is map) &&
+        (!('truthDare' in data) || data.truthDare is map) &&
+        (!('points' in data) || data.points is map) &&
+        (!('wheelCategory' in data) || data.wheelCategory == null || (data.wheelCategory is string && data.wheelCategory.size() <= 100)) &&
+        (!('activeChallengeId' in data) || data.activeChallengeId == null || (data.activeChallengeId is string && data.activeChallengeId.size() <= 100)) &&
+        (!('driveSync' in data) || data.driveSync is map) &&
+        (!('version' in data) || data.version is number) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp || data.updatedAt is number);
+    }
+
+    function isValidMessage(data) {
+      return hasOnlyAllowedFields([
+          'id', 'clientMessageId', 'senderId', 'sender', 'receiver', 'content',
+          'timestamp', 'type', 'attachment', 'replyTo', 'readBy', 'isDeleted',
+          'isEncrypted', 'serverTimestamp'
+        ]) &&
+        hasRequiredFields(['content', 'timestamp', 'type']) &&
+        data.content is string &&
+        data.content.size() <= 5000 &&
+        data.type is string &&
+        data.type in ['text', 'image', 'video', 'voice', 'system'] &&
+        (data.timestamp is number || data.timestamp is timestamp) &&
+        (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
+        (!('clientMessageId' in data) || (data.clientMessageId is string && data.clientMessageId.size() <= 100)) &&
+        (!('senderId' in data) || (data.senderId is string && data.senderId.size() <= 128)) &&
+        (!('sender' in data) || (data.sender is string && data.sender.size() <= 100)) &&
+        (!('receiver' in data) || (data.receiver is string && data.receiver.size() <= 100)) &&
+        (!('attachment' in data) || data.attachment is map) &&
+        (!('replyTo' in data) || data.replyTo is map) &&
+        (!('readBy' in data) || (data.readBy is list && data.readBy.size() <= 10)) &&
+        (!('isDeleted' in data) || data.isDeleted is bool) &&
+        (!('isEncrypted' in data) || data.isEncrypted is bool) &&
+        (!('serverTimestamp' in data) || data.serverTimestamp is timestamp || data.serverTimestamp is number);
+    }
+
+    function isValidTruthDare(data) {
+      return hasOnlyAllowedFields([
+          'id', 'senderId', 'type', 'sender', 'receiver', 'questionOrChallenge',
+          'response', 'responseMedia', 'status', 'timestamp', 'pointsAwarded',
+          'serverTimestamp'
+        ]) &&
+        hasRequiredFields(['type', 'sender', 'receiver', 'questionOrChallenge', 'status', 'pointsAwarded', 'timestamp']) &&
+        data.type in ['truth', 'dare'] &&
+        data.sender in ['Tanvir', 'Subhana'] &&
+        data.receiver in ['Tanvir', 'Subhana'] &&
+        data.questionOrChallenge is string &&
+        data.questionOrChallenge.size() >= 1 &&
+        data.questionOrChallenge.size() <= 2000 &&
+        data.status in ['pending', 'accepted', 'answered', 'skipped', 'completed'] &&
+        data.pointsAwarded is number &&
+        data.pointsAwarded >= 0 &&
+        data.pointsAwarded <= 500 &&
+        (data.timestamp is number || data.timestamp is timestamp) &&
+        (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
+        (!('senderId' in data) || (data.senderId is string && data.senderId.size() <= 128)) &&
+        (!('response' in data) || data.response == null || (data.response is string && data.response.size() <= 2000)) &&
+        (!('responseMedia' in data) || data.responseMedia is map) &&
+        (!('serverTimestamp' in data) || data.serverTimestamp is timestamp || data.serverTimestamp is number);
+    }
+
+    function isValidPointsEntry(data) {
+      return hasOnlyAllowedFields([
+          'id', 'participant', 'participantId', 'pointsAdded', 'reason',
+          'relatedEventId', 'timestamp', 'serverTimestamp'
+        ]) &&
+        hasRequiredFields(['participant', 'pointsAdded', 'reason', 'relatedEventId', 'timestamp']) &&
+        data.participant in ['Tanvir', 'Subhana'] &&
+        data.pointsAdded is number &&
+        data.pointsAdded > 0 &&
+        data.pointsAdded <= 1000 &&
+        data.reason is string &&
+        data.reason.size() >= 1 &&
+        data.reason.size() <= 500 &&
+        data.relatedEventId is string &&
+        data.relatedEventId.size() >= 1 &&
+        data.relatedEventId.size() <= 100 &&
+        (data.timestamp is number || data.timestamp is timestamp) &&
+        (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
+        (!('participantId' in data) || (data.participantId is string && data.participantId.size() <= 128)) &&
+        (!('serverTimestamp' in data) || data.serverTimestamp is timestamp || data.serverTimestamp is number);
+    }
+
+    function isValidInvitation(data) {
+      return hasOnlyAllowedFields([
+          'invitationId', 'roomId', 'roomCode', 'hostUid', 'hostRole',
+          'expectedGuestRole', 'guestUid', 'codeHash', 'codePrefix',
+          'createdAt', 'expiresAt', 'consumedAt', 'status',
+          'failedAttempts', 'revokedAt'
+        ]) &&
+        hasRequiredFields([
+          'invitationId', 'roomId', 'roomCode', 'hostUid', 'hostRole',
+          'expectedGuestRole', 'codeHash', 'createdAt', 'expiresAt', 'status', 'failedAttempts'
+        ]) &&
+        data.invitationId is string && data.invitationId.size() <= 128 &&
+        data.roomId is string && data.roomId.size() <= 128 &&
+        data.roomCode is string && data.roomCode.size() <= 128 &&
+        data.hostUid is string && data.hostUid.size() <= 128 &&
+        data.hostRole == 'Tanvir' &&
+        data.expectedGuestRole == 'Subhana' &&
+        data.codeHash is string && data.codeHash.size() <= 128 &&
+        (data.createdAt is number || data.createdAt is timestamp) &&
+        (data.expiresAt is number || data.expiresAt is timestamp) &&
+        data.status in ['PENDING', 'ACCEPTED', 'EXPIRED', 'REVOKED', 'CANCELLED'] &&
+        data.failedAttempts is number && data.failedAttempts >= 0 && data.failedAttempts <= 100 &&
+        (!('guestUid' in data) || data.guestUid == null || (data.guestUid is string && data.guestUid.size() <= 128)) &&
+        (!('codePrefix' in data) || (data.codePrefix is string && data.codePrefix.size() <= 10)) &&
+        (!('consumedAt' in data) || data.consumedAt == null || data.consumedAt is number || data.consumedAt is timestamp) &&
+        (!('revokedAt' in data) || data.revokedAt == null || data.revokedAt is number || data.revokedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // User Account Metadata & Profiles
+    match /users/{userId} {
+      // Profile Privacy (P0-5): Restrict read access strictly to account owner; cross-user reading strictly DENIED
+      allow read: if isOwner(userId);
+
+      // Authenticated user can create their own profile document
+      allow create: if isOwner(userId) &&
+        isValidUser(request.resource.data, userId);
+
+      // Authenticated user can update their own profile document
+      // Privileged fields (uid, role, isAuthorized, accountStatus) are strictly immutable to prevent privilege escalation
+      allow update: if isOwner(userId) &&
+        isValidUser(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['uid', 'role', 'isAuthorized', 'accountStatus']);
+
+      // User profile deletion restricted to account owner
+      allow delete: if isOwner(userId);
+    }
+
+    // Rooms (Couple Secret Room & Private Sanctuary Rooms)
+    match /rooms/{roomCode} {
+      // Secure Room Access (P0-6): Authenticated room members can read room state
+      // Fails closed on missing document or missing memberUids (except legacy SUBHANA-FOREVER for Tanvir/Subhana)
+      allow read: if isDocRoomMember(roomCode);
+
+      // Authenticated users can create the room state
+      // Legacy room SUBHANA-FOREVER restricted strictly to Tanvir/Subhana
+      // Custom rooms require caller to be host and single initial member
+      allow create: if isAuthenticated() &&
+        isValidRoom(request.resource.data, roomCode) &&
+        (!('hostUid' in request.resource.data) || request.resource.data.hostUid == request.auth.uid) &&
+        (
+          (roomCode == 'SUBHANA-FOREVER' && isLegacyRoomAuthorized()) ||
+          (
+            'memberUids' in request.resource.data &&
+            request.resource.data.memberUids == [request.auth.uid] &&
+            ('hostUid' in request.resource.data && request.resource.data.hostUid == request.auth.uid)
+          )
+        );
+
+      // Authenticated room members can update room state
+      // Third participants are strictly DENIED (max 2 members enforced)
+      // hostUid and roomCode are strictly immutable once established
+      allow update: if isDocRoomMember(roomCode) &&
+        isValidRoom(request.resource.data, roomCode) &&
+        areImmutableFieldsUnchanged(['roomCode']) &&
+        (!('hostUid' in resource.data) || ('hostUid' in request.resource.data && request.resource.data.hostUid == resource.data.hostUid)) &&
+        (!('roomId' in resource.data) || ('roomId' in request.resource.data && request.resource.data.roomId == resource.data.roomId)) &&
+        (
+          !('memberUids' in resource.data) ||
+          (
+            'memberUids' in request.resource.data &&
+            request.resource.data.memberUids is list &&
+            request.resource.data.memberUids.size() <= 2 &&
+            request.resource.data.memberUids.hasAll(resource.data.memberUids)
+          )
+        );
+
+      // Room document deletion is disabled to prevent accidental room state loss
+      allow delete: if false;
+
+      // -------------------------------------------------------------
+      // Subcollection: Messages
+      // -------------------------------------------------------------
+      match /messages/{messageId} {
+        // Authenticated room members can read messages
+        allow read: if isRoomMember(roomCode);
+
+        // Authenticated room members can post messages
+        allow create: if isRoomMember(roomCode) &&
+          isValidMessage(request.resource.data);
+
+        // Authenticated room members can update messages (edits, read receipts, soft deletes)
+        allow update: if isRoomMember(roomCode) &&
+          isValidMessage(request.resource.data);
+
+        // Authenticated room members can delete messages
+        allow delete: if isRoomMember(roomCode);
+      }
+
+      // -------------------------------------------------------------
+      // Subcollection: Truth or Dare Challenges
+      // -------------------------------------------------------------
+      match /truthDare/{itemId} {
+        // Authenticated room members can read truth/dare items
+        allow read: if isRoomMember(roomCode);
+
+        // Authenticated room members can submit truth/dare challenges
+        allow create: if isRoomMember(roomCode) &&
+          isValidTruthDare(request.resource.data);
+
+        // Authenticated room members can participate and update challenge state
+        allow update: if isRoomMember(roomCode) &&
+          isValidTruthDare(request.resource.data);
+
+        // Authenticated room members can delete challenges
+        allow delete: if isRoomMember(roomCode);
+      }
+
+      // -------------------------------------------------------------
+      // Subcollection: Points Ledger
+      // -------------------------------------------------------------
+      match /pointsLedger/{entryId} {
+        // Authenticated room members can read points entries
+        allow read: if isRoomMember(roomCode);
+
+        // Authenticated room members can create points ledger entries
+        allow create: if isRoomMember(roomCode) &&
+          isValidPointsEntry(request.resource.data);
+
+        // Authenticated room members can update points ledger entries
+        allow update: if isRoomMember(roomCode) &&
+          isValidPointsEntry(request.resource.data);
+
+        // Deletion disabled to maintain ledger audit trail
+        allow delete: if false;
+      }
+    }
+
+    // ===============================================================
+    // Collection: Invitations (Secret Room 2.0 Invitation Security)
+    // ===============================================================
+    match /invitations/{invitationId} {
+      // Direct client creation, update, and deletion are disabled; managed exclusively by trusted backend
+      allow create, update, delete: if false;
+
+      // Only authenticated host or assigned guest can read the invitation; third parties denied
+      allow read: if isAuthenticated() && resource != null && (
+        ('hostUid' in resource.data && request.auth.uid == resource.data.hostUid) ||
+        ('guestUid' in resource.data && resource.data.guestUid != null && request.auth.uid == resource.data.guestUid)
+      );
+    }
+  }
+}
