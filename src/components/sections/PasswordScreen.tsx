@@ -171,10 +171,11 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
           {/* Framed Botanical Fine Art Vignette */}
           <div className="relative h-48 sm:h-64 w-full sm:w-[480px] overflow-hidden rounded-3xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
             <Image
-              src="/editorial/cinematic-rose.svg"
-              alt="Atelier Floral Still Life"
+              src="/photos/tanvir-subhana-1.jpg"
+              alt="Tanvir and Subhana"
               fill
-              className="object-cover transition-transform duration-700 hover:scale-105"
+              className="object-cover object-[center_25%] transition-transform duration-700 hover:scale-105"
+              priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0310] via-transparent to-transparent opacity-80" />
 
