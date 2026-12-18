@@ -455,7 +455,7 @@ export default function SecretRoomLoginModal({
         {view === "enter_password" && activeConfig && (
           <div className="space-y-4 animate-fade-in">
             {/* Header: Switch Account */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div className="flex items-center justify-between border-b border-white/10 pb-2.5 pr-10">
               <button
                 type="button"
                 onClick={handleBackToSelect}

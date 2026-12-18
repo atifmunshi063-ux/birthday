@@ -48,8 +48,8 @@ export const AUTHORIZED_MEMBERS: Record<AuthorizedRole, AuthorizedMemberConfig> 
   },
 };
 
-export const TANVIR_UID = process.env.NEXT_PUBLIC_TANVIR_UID || "tgrgg6pBMVFqiNX4e8Y0nlleVSfO";
-export const SUBHANA_UID = process.env.NEXT_PUBLIC_SUBHANA_UID || "xbT4rIKCeBlQ6ux9VcyI7jouS2Mp";
+export const TANVIR_UID = process.env.NEXT_PUBLIC_TANVIR_UID || "65lFR9RObmgWuNWvgbhEr77ZiZY2";
+export const SUBHANA_UID = process.env.NEXT_PUBLIC_SUBHANA_UID || "bTNpWrwb56OZDvcsXqWfniUmBIf1";
 
 export const INITIAL_DEFAULT_PASSWORDS: Record<AuthorizedRole, string> = {
   Tanvir: process.env.NEXT_PUBLIC_TANVIR_INITIAL_PASSWORD || "iloveyou1912",

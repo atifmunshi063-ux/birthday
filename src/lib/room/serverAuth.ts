@@ -6,18 +6,20 @@ import { Participant } from "@/types/secretRoom";
 export const SECRET_ROOM_COOKIE_NAME = "subhana_secret_room_auth";
 
 // Exact server-side allowlist of authorized Firebase UIDs
-export const TANVIR_UID = process.env.TANVIR_UID || "tgrgg6pBMVFqiNX4e8Y0nlleVSfO";
-export const SUBHANA_UID = process.env.SUBHANA_UID || "xbT4rIKCeBlQ6ux9VcyI7jouS2Mp";
+export const TANVIR_UID = process.env.TANVIR_UID || "65lFR9RObmgWuNWvgbhEr77ZiZY2";
+export const SUBHANA_UID = process.env.SUBHANA_UID || "bTNpWrwb56OZDvcsXqWfniUmBIf1";
 
 const TANVIR_EMAILS = [
   "tanvir@subhana-sanctuary.love",
   "tanvir2009@birthday-sanctuary.love",
+  "tanvir2009@gmail.com",
   process.env.NEXT_PUBLIC_TANVIR_AUTH_EMAIL?.toLowerCase(),
 ].filter(Boolean) as string[];
 
 const SUBHANA_EMAILS = [
   "subhana@subhana-sanctuary.love",
   "subhana2009@birthday-sanctuary.love",
+  "subhana2009@gmail.com",
   process.env.NEXT_PUBLIC_SUBHANA_AUTH_EMAIL?.toLowerCase(),
 ].filter(Boolean) as string[];
 
