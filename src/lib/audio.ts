@@ -10,6 +10,26 @@ class RomanticAudioEngine {
   private volume: number = 0.6;
   private audioElement: HTMLAudioElement | null = null;
   private useSyntheticMelody: boolean = false;
+  private onEndedListeners: Set<() => void> = new Set();
+
+  public onEnded(listener: () => void): () => void {
+    this.onEndedListeners.add(listener);
+    return () => {
+      this.onEndedListeners.delete(listener);
+    };
+  }
+
+  private notifyEnded() {
+    this.isPlaying = false;
+    if (this.timerId !== null) {
+      window.clearTimeout(this.timerId);
+      this.timerId = null;
+    }
+    if (this.audioElement) {
+      this.audioElement.currentTime = 0;
+    }
+    this.onEndedListeners.forEach((cb) => cb());
+  }
 
   // Romantic chord progression arpeggio pattern in D major / F# minor
   private chordProgression = [
@@ -56,8 +76,11 @@ class RomanticAudioEngine {
       try {
         if (!this.audioElement) {
           this.audioElement = new Audio(audioSrc);
-          this.audioElement.loop = true;
+          this.audioElement.loop = false;
           this.audioElement.volume = this.volume;
+          this.audioElement.addEventListener("ended", () => {
+            this.notifyEnded();
+          });
 
           if (this.ctx && this.masterGain) {
             try {
@@ -76,14 +99,14 @@ class RomanticAudioEngine {
       } catch {
         // Fallback to synthetic romantic piano
         this.useSyntheticMelody = true;
-        this.startSyntheticMelody();
         this.isPlaying = true;
+        this.startSyntheticMelody();
         return true;
       }
     } else {
       this.useSyntheticMelody = true;
-      this.startSyntheticMelody();
       this.isPlaying = true;
+      this.startSyntheticMelody();
       return true;
     }
   }
@@ -94,11 +117,17 @@ class RomanticAudioEngine {
 
     this.currentStep = 0;
     const tempo = 480; // ms per note
+    const totalSteps = this.chordProgression.length * 4;
 
     const playNextNote = () => {
       if (!this.isPlaying || !this.ctx || !this.masterGain) return;
 
-      const chordIndex = Math.floor(this.currentStep / 4) % this.chordProgression.length;
+      if (this.currentStep >= totalSteps) {
+        this.notifyEnded();
+        return;
+      }
+
+      const chordIndex = Math.floor(this.currentStep / 4);
       const noteIndex = this.currentStep % 4;
       const freq = this.chordProgression[chordIndex][noteIndex];
 

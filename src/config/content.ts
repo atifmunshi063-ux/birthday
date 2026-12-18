@@ -151,10 +151,10 @@ export const SITE_CONFIG = {
         title: "Golden Hour Glow",
         caption: "The sunlight itself seems to pause whenever you laugh.",
         date: "Sweet Memory",
-        url: "/photos/placeholder-2.svg",
+        url: "/photos/subhana-2.jpg",
         tag: "Warmth",
         aspect: "landscape",
-        isPlaceholder: true,
+        isPlaceholder: false,
       },
       {
         id: "moment-3",

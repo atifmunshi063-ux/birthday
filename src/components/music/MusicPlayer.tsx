@@ -14,6 +14,13 @@ export default function MusicPlayer() {
   const animationRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!romanticAudio) return;
+    return romanticAudio.onEnded(() => {
+      setIsPlaying(false);
+    });
+  }, []);
+
+  useEffect(() => {
     if (!isPlaying) {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
       setVisualizerBars([20, 20, 20, 20, 20, 20, 20, 20]);
