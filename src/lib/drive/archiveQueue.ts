@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { Readable } from "stream";
 import { DriveQueueItem, DriveSyncStatus } from "@/types/secretRoom";
-import { decryptMediaBuffer } from "@/lib/crypto/e2ee";
+import { decryptMediaBuffer, decryptText } from "@/lib/crypto/e2ee";
 import {
   getDriveClient,
   isDriveConfigured,
@@ -48,6 +48,82 @@ export function startBackgroundRetryWorker(): void {
 // Initialize worker on load
 if (typeof window === "undefined") {
   startBackgroundRetryWorker();
+}
+
+function detectMimeTypeFromBuffer(buf: Buffer): string | null {
+  if (buf.length < 12) return null;
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  // PNG: 89 50 4E 47
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return "image/png";
+  // GIF: GIF8
+  if (buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x38) return "image/gif";
+  // WebP: RIFF....WEBP
+  if (
+    buf.toString("ascii", 0, 4) === "RIFF" &&
+    buf.toString("ascii", 8, 12) === "WEBP"
+  ) {
+    return "image/webp";
+  }
+  // WebM / MKV: 1A 45 DF A3
+  if (buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3) return "video/webm";
+  // MP4: ftyp at byte 4
+  if (buf.toString("ascii", 4, 8) === "ftyp") return "video/mp4";
+  return null;
+}
+
+async function buildReadableChatTranscript(localJsonlPath: string): Promise<string> {
+  const lines = fs
+    .readFileSync(localJsonlPath, "utf-8")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const formatted: string[] = [
+    "=== SECRET COUPLE ROOM — READABLE CHAT LOG ===",
+    `Generated: ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}`,
+    "",
+  ];
+
+  for (const line of lines) {
+    try {
+      const entry = JSON.parse(line) as Record<string, unknown>;
+      const sender = String(entry.sender || entry.author || entry.role || "Unknown");
+      const ts = typeof entry.timestamp === "number"
+        ? new Date(entry.timestamp).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+        : "";
+
+      let body = String(entry.text || entry.message || entry.content || "");
+      if (
+        entry.isEncrypted &&
+        typeof entry.encryptionIv === "string" &&
+        typeof entry.ciphertext === "string"
+      ) {
+        body = await decryptText(entry.ciphertext, entry.encryptionIv);
+      } else if (
+        entry.isEncrypted &&
+        typeof entry.encryptionIv === "string" &&
+        body
+      ) {
+        const maybeDecrypted = await decryptText(body, entry.encryptionIv);
+        if (!maybeDecrypted.startsWith("[Decryption failed")) {
+          body = maybeDecrypted;
+        }
+      }
+
+      if (!body && entry.mediaType) {
+        body = `[${String(entry.mediaType)} attachment${entry.filename ? `: ${entry.filename}` : ""}]`;
+      } else if (!body && entry.type) {
+        body = `[${String(entry.type)}]`;
+      }
+
+      formatted.push(`[${ts || "—"}] ${sender}: ${body}`);
+    } catch {
+      formatted.push(line);
+    }
+  }
+
+  return formatted.join("\n") + "\n";
 }
 
 function loadQueue(): DriveQueueItem[] {
@@ -197,36 +273,52 @@ export async function processArchiveQueue(): Promise<{
       let fileId = "";
 
       if (item.filePath && fs.existsSync(item.filePath)) {
+        const rawBuffer = fs.readFileSync(item.filePath);
+        const rawDetectedMime = detectMimeTypeFromBuffer(rawBuffer);
+        const cleanFilename = item.filename.replace(/-enc-/, "-").replace(/^enc-/, "");
+
         if (item.payload?.isEncrypted && typeof item.payload?.encryptionIv === "string") {
           try {
-            const encryptedBuffer = fs.readFileSync(item.filePath);
             const decryptedBuffer = await decryptMediaBuffer(
-              encryptedBuffer,
+              rawBuffer,
               item.payload.encryptionIv
             );
-            const cleanFilename = item.filename.replace(/-enc-/, "-").replace(/^enc-/, "");
-            const stream = Readable.from(Buffer.from(decryptedBuffer));
+            const decNodeBuf = Buffer.from(decryptedBuffer);
+            const decDetectedMime = detectMimeTypeFromBuffer(decNodeBuf);
+            const stream = Readable.from(decNodeBuf);
             fileId = await uploadStreamToDrive(
               targetFolderId,
               cleanFilename,
-              item.mimeType || "application/octet-stream",
+              decDetectedMime || item.mimeType || "application/octet-stream",
               stream,
               item.driveFileId
             );
           } catch (decErr) {
-            console.warn(`[Drive Archive] Could not decrypt ${item.filename}, uploading original bytes:`, decErr);
-            fileId = await uploadLocalFileToDrive(
-              targetFolderId,
-              item.filename,
-              item.mimeType,
-              item.filePath
-            );
+            if (rawDetectedMime) {
+              // File on disk is already valid unencrypted media
+              fileId = await uploadLocalFileToDrive(
+                targetFolderId,
+                cleanFilename,
+                rawDetectedMime,
+                item.filePath
+              );
+            } else {
+              throw new Error(
+                `Refusing to upload unreadable encrypted media "${item.filename}" to Drive: ${
+                  (decErr as Error)?.message || "decryption failed"
+                }`
+              );
+            }
           }
+        } else if (item.payload?.isEncrypted && !rawDetectedMime) {
+          throw new Error(
+            `Refusing to upload encrypted media "${item.filename}" without encryptionIv (would be unreadable in Drive)`
+          );
         } else {
           fileId = await uploadLocalFileToDrive(
             targetFolderId,
-            item.filename,
-            item.mimeType,
+            cleanFilename,
+            rawDetectedMime || item.mimeType,
             item.filePath
           );
         }
@@ -245,6 +337,26 @@ export async function processArchiveQueue(): Promise<{
           item.mimeType,
           stream
         );
+
+        // Also upload a human-readable .txt transcript alongside Chat .jsonl logs
+        if (
+          item.category === "Chat" &&
+          item.filename.endsWith(".jsonl") &&
+          fs.existsSync(localArchiveFile)
+        ) {
+          try {
+            const readableText = await buildReadableChatTranscript(localArchiveFile);
+            const txtFilename = item.filename.replace(/\.jsonl$/, ".txt");
+            await uploadStreamToDrive(
+              targetFolderId,
+              txtFilename,
+              "text/plain",
+              Readable.from(readableText)
+            );
+          } catch (txtErr) {
+            console.warn(`[Drive Archive] Could not upload readable chat transcript for ${item.filename}:`, txtErr);
+          }
+        }
       }
 
       item.status = "Saved";

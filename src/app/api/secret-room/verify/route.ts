@@ -135,6 +135,7 @@ export async function POST(req: NextRequest) {
       (process.env.SECRET_ROOM_PASSWORD || "forever1912").toLowerCase(),
       "forever1912",
       "subhana1912",
+      "iloveyou1912",
       "secretroom",
     ];
 
