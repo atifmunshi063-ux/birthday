@@ -94,10 +94,10 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
           }`}
         >
           <Image
-            src="/editorial/cinematic-rose.svg"
-            alt="Cinematic Botanical Rose"
+            src="/photos/subhana-intro.jpg"
+            alt="Subhana"
             fill
-            className="object-cover transition-transform duration-[8000ms] ease-out scale-105"
+            className="object-cover object-top transition-transform duration-[8000ms] ease-out scale-105"
             priority
           />
           {/* Subtle light vignette sheen */}
