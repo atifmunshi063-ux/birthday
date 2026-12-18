@@ -337,26 +337,26 @@ export default function SecretRoomMultiplayer({
       role="dialog"
       aria-modal="true"
       aria-label="Secret Couple Sanctuary"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-1 sm:p-3 md:p-4 backdrop-blur-3xl animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-0 sm:p-3 md:p-4 backdrop-blur-3xl animate-fade-in"
     >
       {/* 3D LUXURY CHASSIS */}
-      <div className="relative w-full max-w-7xl h-[98vh] sm:h-[95vh] rounded-3xl border border-white/[0.08] bg-gradient-to-b from-[#160B24] via-[#10071A] to-[#08020D] shadow-[0_30px_100px_rgba(0,0,0,0.98),0_0_50px_rgba(135,91,255,0.15)] overflow-hidden flex flex-col justify-between">
+      <div className="relative w-full max-w-7xl h-[100dvh] sm:h-[95dvh] rounded-none sm:rounded-3xl border-0 sm:border sm:border-white/[0.08] bg-gradient-to-b from-[#160B24] via-[#10071A] to-[#08020D] shadow-[0_30px_100px_rgba(0,0,0,0.98),0_0_50px_rgba(135,91,255,0.15)] overflow-hidden flex flex-col justify-between">
         {/* Soft Ambient Top Glow */}
         <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[450px] w-full max-w-3xl bg-radial from-[#875BFF]/20 via-[#FF65A6]/10 to-transparent blur-3xl" />
 
         {/* =========================================================================
             TOP COMPACT NAVIGATION BAR
             ========================================================================= */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between border-b border-white/[0.08] bg-[#160B24]/90 px-3 py-2.5 sm:px-6 sm:py-3 backdrop-blur-xl shrink-0 gap-2">
+        <div className="relative z-20 flex flex-wrap items-center justify-between border-b border-white/[0.08] bg-[#160B24]/90 px-2.5 py-2 sm:px-6 sm:py-3 backdrop-blur-xl shrink-0 gap-1.5 sm:gap-2">
           {/* Brand & Participant Presence */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#E8C77D]/50 bg-gradient-to-br from-[#875BFF] via-[#FF65A6] to-[#35132D] text-[#E8C77D] shadow-[0_0_15px_rgba(232,199,125,0.3)]">
-              <Sparkles className="h-4 w-4" />
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border border-[#E8C77D]/50 bg-gradient-to-br from-[#875BFF] via-[#FF65A6] to-[#35132D] text-[#E8C77D] shadow-[0_0_15px_rgba(232,199,125,0.3)]">
+              <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-serif text-sm sm:text-base tracking-wide text-[#F4EDE1] font-bold">
+                <span className="font-serif text-xs sm:text-base tracking-wide text-[#F4EDE1] font-bold truncate">
                   Secret Sanctuary
                 </span>
                 <span className="hidden sm:inline-block text-[9px] font-mono uppercase bg-[#875BFF]/20 text-[#39DDE0] px-2 py-0.5 rounded-full border border-[#875BFF]/40">
@@ -391,18 +391,18 @@ export default function SecretRoomMultiplayer({
 
           {/* Center Navigation Tabs (Only visible when unlocked & consented) */}
           {isUnlocked && selectedParticipant && hasConsented && (
-            <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-1.5 p-1 bg-[#0B0410]/80 rounded-2xl border border-white/10 shadow-inner">
+            <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-start sm:justify-center gap-1 p-1 bg-[#0B0410]/80 rounded-2xl border border-white/10 shadow-inner overflow-x-auto flex-nowrap">
               {/* PRIMARY TAB: LIVE CHAT */}
               <button
                 type="button"
                 onClick={() => setActiveTab("chat")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-sans font-medium transition-all cursor-pointer relative ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-sans font-medium transition-all cursor-pointer relative ${
                   activeTab === "chat"
                     ? "bg-gradient-to-r from-[#FF65A6] to-[#875BFF] text-white font-bold shadow-[0_0_15px_rgba(255,101,166,0.35)]"
                     : "text-[#D5A1A9] hover:text-white hover:bg-white/5"
                 }`}
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                 <span>Chat</span>
                 {roomState &&
                   opponent &&
@@ -411,7 +411,7 @@ export default function SecretRoomMultiplayer({
                       m.sender === opponent &&
                       (!m.readBy || !m.readBy.includes(selectedParticipant))
                   ).length > 0 && (
-                    <span className="h-2 w-2 rounded-full bg-[#39DDE0] animate-ping" />
+                    <span className="h-2 w-2 rounded-full bg-[#39DDE0] animate-ping shrink-0" />
                   )}
               </button>
 
@@ -419,13 +419,13 @@ export default function SecretRoomMultiplayer({
               <button
                 type="button"
                 onClick={() => setActiveTab("rps")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-sans font-medium transition-all cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-sans font-medium transition-all cursor-pointer ${
                   activeTab === "rps"
                     ? "bg-[#39DDE0] text-[#130B20] font-bold shadow-[0_0_15px_rgba(57,221,224,0.35)]"
                     : "text-[#D5A1A9] hover:text-white hover:bg-white/5"
                 }`}
               >
-                <Gamepad2 className="h-3.5 w-3.5" />
+                <Gamepad2 className="h-3.5 w-3.5 shrink-0" />
                 <span>RPS</span>
               </button>
 
@@ -433,17 +433,17 @@ export default function SecretRoomMultiplayer({
               <button
                 type="button"
                 onClick={() => setActiveTab("truth-dare")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-sans font-medium transition-all cursor-pointer relative ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-sans font-medium transition-all cursor-pointer relative ${
                   activeTab === "truth-dare"
                     ? "bg-[#875BFF] text-white font-bold shadow-[0_0_15px_rgba(135,91,255,0.35)]"
                     : "text-[#D5A1A9] hover:text-white hover:bg-white/5"
                 }`}
               >
-                <Flame className="h-3.5 w-3.5" />
+                <Flame className="h-3.5 w-3.5 shrink-0" />
                 <span>Truth &amp; Dare</span>
                 {roomState?.truthDare.current &&
                   roomState.truthDare.current.status === "pending" && (
-                    <span className="h-2 w-2 rounded-full bg-[#FF65A6] animate-pulse" />
+                    <span className="h-2 w-2 rounded-full bg-[#FF65A6] animate-pulse shrink-0" />
                   )}
               </button>
 
@@ -451,13 +451,13 @@ export default function SecretRoomMultiplayer({
               <button
                 type="button"
                 onClick={() => setActiveTab("challenges")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-sans font-medium transition-all cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-sans font-medium transition-all cursor-pointer ${
                   activeTab === "challenges"
                     ? "bg-gradient-to-r from-[#E8C77D] to-[#FF65A6] text-[#130B20] font-bold shadow-[0_0_15px_rgba(232,199,125,0.35)]"
                     : "text-[#D5A1A9] hover:text-white hover:bg-white/5"
                 }`}
               >
-                <Sparkle className="h-3.5 w-3.5" />
+                <Sparkle className="h-3.5 w-3.5 shrink-0" />
                 <span>Challenges</span>
               </button>
 
@@ -465,20 +465,20 @@ export default function SecretRoomMultiplayer({
               <button
                 type="button"
                 onClick={() => setActiveTab("achievements")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-sans font-medium transition-all cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-sans font-medium transition-all cursor-pointer ${
                   activeTab === "achievements"
                     ? "bg-[#E8C77D] text-[#130B20] font-bold shadow-[0_0_15px_rgba(232,199,125,0.35)]"
                     : "text-[#D5A1A9] hover:text-white hover:bg-white/5"
                 }`}
               >
-                <Award className="h-3.5 w-3.5" />
+                <Award className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden md:inline">3D Vault</span>
               </button>
             </div>
           )}
 
           {/* Right Action Controls: Identity Pill, Room Code, Sound & Exit */}
-          <div className="order-2 sm:order-3 flex items-center gap-2 sm:gap-2.5">
+          <div className="order-2 sm:order-3 flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <UserStatusPill />
             {isUnlocked && selectedParticipant && (
               <>
@@ -525,7 +525,7 @@ export default function SecretRoomMultiplayer({
                 <button
                   type="button"
                   onClick={() => setIsInviteModalOpen(true)}
-                  className="flex items-center gap-1 border border-[#39DDE0]/30 bg-[#39DDE0]/10 px-2.5 py-1 rounded-full text-xs font-mono text-[#39DDE0] hover:bg-[#39DDE0]/20 transition-colors cursor-pointer"
+                  className="hidden sm:flex items-center gap-1 border border-[#39DDE0]/30 bg-[#39DDE0]/10 px-2.5 py-1 rounded-full text-xs font-mono text-[#39DDE0] hover:bg-[#39DDE0]/20 transition-colors cursor-pointer"
                   title="Click to view Room & Invitation details"
                 >
                   <span className="max-w-[110px] truncate">{roomCode}</span>
@@ -671,6 +671,18 @@ export default function SecretRoomMultiplayer({
             /* STATE 4: THE CHAT-FIRST SANCTUARY ARENA */
             <div className="flex-1 min-h-0 w-full flex flex-col overflow-hidden">
               {/* PRIMARY TAB: LIVE CHAT (FULL HERO SPOTLIGHT) */}
+              {activeTab === "chat" && !roomState && (
+                <div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 text-center text-[#D5A1A9]">
+                  <Sparkles className="h-7 w-7 text-[#E8C77D] animate-pulse" />
+                  <p className="font-serif text-base text-[#F4EDE1]">
+                    Connecting to Secret Sanctuary...
+                  </p>
+                  <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-white/40">
+                    Establishing secure realtime link
+                  </p>
+                </div>
+              )}
+
               {activeTab === "chat" && roomState && opponent && (
                 <div className="flex-1 min-h-0 w-full p-2 sm:p-4 flex flex-col overflow-hidden animate-fade-in">
                   <LiveChat
