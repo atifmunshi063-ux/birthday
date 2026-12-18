@@ -118,7 +118,7 @@ export default function LoveLetterSection() {
       <div className="relative z-10 mx-auto max-w-4xl text-center space-y-12 sm:space-y-16">
         {/* Curatorial Header */}
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>CORRESPONDENCE</span>
             <span className="text-[#C6A56A]/40">·</span>
             <span>CHAPTER 06</span>
@@ -132,10 +132,10 @@ export default function LoveLetterSection() {
 
           <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-serif italic text-[#D5A1A9]/80 leading-relaxed px-4">
             {isOpen
-              ? "&ldquo;Penned in private reverence, sealed in quiet loyalty.&rdquo;"
+              ? "“Penned in private reverence, sealed in quiet loyalty.”"
               : isDelivering
-              ? "&ldquo;Delivering a hand-carried surprise directly into your hands...&rdquo;"
-              : `&ldquo;${letter.envelopeSubtitle}&rdquo;`}
+              ? "“Delivering a hand-carried surprise directly into your hands...”"
+              : `“${letter.envelopeSubtitle}”`}
           </p>
 
           <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C6A56A]/50 to-transparent" />
@@ -219,7 +219,7 @@ export default function LoveLetterSection() {
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                 <p className="text-xs font-serif italic text-[#D5A1A9]">
                   Delivering Tanvir&apos;s handwritten letter...
                 </p>
@@ -237,7 +237,7 @@ export default function LoveLetterSection() {
           {/* STATE 3: OPENED COTTON RAG MANUSCRIPT */}
           {isOpen && (
             <div
-              className="relative mx-auto w-full border border-[#C6A56A]/50 bg-[#F4EDE1] p-7 sm:p-14 text-left text-[#210912] shadow-[0_30px_90px_rgba(0,0,0,0.9)] animate-fade-in transition-all duration-700"
+              className="relative mx-auto w-full border border-[#C6A56A]/50 bg-[#F4EDE1] p-5 sm:p-14 text-left text-[#210912] shadow-[0_30px_90px_rgba(0,0,0,0.9)] animate-fade-in transition-all duration-700"
               style={{
                 backgroundImage: "radial-gradient(#C6A56A 0.5px, transparent 0.5px)",
                 backgroundSize: "24px 24px",
@@ -247,7 +247,7 @@ export default function LoveLetterSection() {
               <div className="pointer-events-none absolute inset-3 sm:inset-4 border border-[#C6A56A]/30" />
 
               {/* Top Controls: Skip Typing & Close Button */}
-              <div className="relative z-10 flex items-center justify-between border-b border-[#210912]/15 pb-4 mb-6 sm:mb-8">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#210912]/15 pb-4 mb-6 sm:mb-8">
                 <div className="flex items-center gap-2 text-[#461426]">
                   <Feather className="h-4 w-4 text-[#C6A56A]" />
                   <span className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#461426] font-semibold">
@@ -269,7 +269,7 @@ export default function LoveLetterSection() {
 
                   <button
                     onClick={handleCloseEnvelope}
-                    className="flex h-7 w-7 items-center justify-center border border-[#210912]/20 text-[#210912] transition-colors hover:bg-[#210912] hover:text-[#F4EDE1]"
+                    className="flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#210912]/20 text-[#210912] transition-colors hover:bg-[#210912] hover:text-[#F4EDE1]"
                     aria-label="Fold and close letter"
                   >
                     <X className="h-4 w-4" />

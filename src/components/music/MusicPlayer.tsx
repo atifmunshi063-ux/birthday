@@ -69,13 +69,13 @@ export default function MusicPlayer() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-end justify-end">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 sm:flex-row sm:items-end justify-end">
       {/* Expanded Controls Panel */}
       {isExpanded && (
         <div
           role="region"
           aria-label="Romantic Soundtrack Controls"
-          className="mr-2 sm:mr-3 flex flex-col gap-3 border border-[#C6A56A]/30 bg-[#15060E]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all duration-300 w-64 sm:w-72 max-w-[calc(100vw-5rem)]"
+          className="sm:mr-1 flex flex-col gap-3 border border-[#C6A56A]/30 bg-[#15060E]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all duration-300 w-72 max-w-[calc(100vw-2rem)]"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-2">

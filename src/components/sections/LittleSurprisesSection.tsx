@@ -99,7 +99,7 @@ export default function LittleSurprisesSection() {
       <div className="relative z-10 mx-auto max-w-6xl space-y-12 sm:space-y-16">
         {/* Curatorial Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>CHAPTER 04</span>
             <span className="text-[#C6A56A]/40">·</span>
             <span>LITTLE SURPRISES</span>
@@ -143,7 +143,7 @@ export default function LittleSurprisesSection() {
                 }`}
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#C6A56A]/20 pb-3">
                     <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-[#C6A56A] uppercase font-sans">
                       <Icon className="h-3.5 w-3.5 text-[#C6A56A]" />
                       BOX {opt.number} · {opt.tag}
@@ -186,7 +186,7 @@ export default function LittleSurprisesSection() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-2 sm:p-6 backdrop-blur-2xl animate-fade-in"
         >
-          <div className="relative w-full max-w-5xl h-[92vh] max-h-[900px] border border-[#C6A56A]/50 bg-[#10090C] shadow-2xl flex flex-col overflow-hidden">
+          <div className="relative w-full max-w-5xl h-[92dvh] max-h-[900px] border border-[#C6A56A]/50 bg-[#10090C] shadow-2xl flex flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-[#C6A56A]/30 bg-[#15060E] px-4 py-3 sm:px-6">
               <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
                 PAVILION I · CUPID&apos;S ARROW &amp; THE HEART TREE
@@ -213,7 +213,7 @@ export default function LittleSurprisesSection() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 sm:p-6 backdrop-blur-2xl animate-fade-in"
         >
-          <div className="relative w-full max-w-3xl border border-[#C6A56A]/60 bg-[#15060E] p-6 sm:p-10 shadow-2xl space-y-6">
+          <div className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto border border-[#C6A56A]/60 bg-[#15060E] p-4 sm:p-10 shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-3">
               <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
                 SURPRISE II · PENGUIN STOP-MOTION KEEPSAKE
@@ -262,7 +262,7 @@ export default function LittleSurprisesSection() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-2 sm:p-6 backdrop-blur-2xl animate-fade-in"
         >
-          <div className="relative w-full max-w-5xl h-[92vh] max-h-[900px] border border-[#C6A56A]/50 bg-[#10090C] shadow-2xl flex flex-col overflow-hidden">
+          <div className="relative w-full max-w-5xl h-[92dvh] max-h-[900px] border border-[#C6A56A]/50 bg-[#10090C] shadow-2xl flex flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-[#C6A56A]/30 bg-[#15060E] px-4 py-3 sm:px-6">
               <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
                 PAVILION II · FESTIVE BIRTHDAY CELEBRATION MAILBOX
@@ -289,7 +289,7 @@ export default function LittleSurprisesSection() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 sm:p-6 backdrop-blur-2xl animate-fade-in"
         >
-          <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#C6A56A]/60 bg-[#15060E] p-6 sm:p-10 shadow-2xl space-y-6">
+          <div className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto border border-[#C6A56A]/60 bg-[#15060E] p-4 sm:p-10 shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-[#C6A56A]/20 pb-3">
               <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
                 SURPRISE IV · THE RELIQUARY OF HEIRLOOM TOKENS

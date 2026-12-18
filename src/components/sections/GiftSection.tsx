@@ -81,7 +81,7 @@ export default function GiftSection() {
       <div className="relative z-10 mx-auto max-w-5xl space-y-12 sm:space-y-16 text-center">
         {/* Curatorial Header */}
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>EPILOGUE</span>
             <span className="text-[#C6A56A]/40">·</span>
             <span>CHAPTER 07</span>
@@ -95,8 +95,8 @@ export default function GiftSection() {
 
           <p className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-serif italic text-[#D5A1A9]/80 leading-relaxed px-4">
             {!isOpened
-              ? `&ldquo;${gift.sectionSubtitle}&rdquo;`
-              : "&ldquo;A lifelong promise kept in the sanctuary of my heart.&rdquo;"}
+              ? `“${gift.sectionSubtitle}”`
+              : "“A lifelong promise kept in the sanctuary of my heart.”"}
           </p>
 
           <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-[#C6A56A]/50 to-transparent" />
@@ -205,7 +205,7 @@ export default function GiftSection() {
               </div>
 
               {/* Curatorial Inscribed Plaque */}
-              <div className="mx-auto max-w-2xl border border-[#C6A56A]/40 bg-[#15060E] p-8 sm:p-14 text-center shadow-[0_30px_90px_rgba(0,0,0,0.95)] space-y-6">
+              <div className="mx-auto max-w-2xl border border-[#C6A56A]/40 bg-[#15060E] p-5 sm:p-14 text-center shadow-[0_30px_90px_rgba(0,0,0,0.95)] space-y-6">
                 <div className="inline-block border-b border-[#C6A56A]/20 pb-2 text-[10px] sm:text-[11px] tracking-[0.3em] text-[#C6A56A] uppercase font-sans">
                   ETERNAL DEDICATION
                 </div>
@@ -247,7 +247,7 @@ export default function GiftSection() {
           )}
 
           {/* STEP 8: CSS-BASED PENGUIN VIRTUAL HUG CARD */}
-          <div className="mx-auto max-w-lg border border-[#C6A56A]/25 bg-[#15060E]/90 p-6 rounded-xl shadow-xl text-center space-y-4">
+          <div className="mx-auto max-w-lg border border-[#C6A56A]/25 bg-[#15060E]/90 p-4 sm:p-6 rounded-xl shadow-xl text-center space-y-4">
             <div className="flex items-center justify-between border-b border-[#C6A56A]/15 pb-2 text-[10px] font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
               <span>PENGUIN LOVE ATELIER</span>
               <span>VIRTUAL HUG</span>

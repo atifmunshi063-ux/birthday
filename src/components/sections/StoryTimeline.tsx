@@ -20,7 +20,7 @@ export default function StoryTimeline() {
       <div className="relative z-10 mx-auto max-w-4xl space-y-16 sm:space-y-20">
         {/* Curatorial Chapter Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>MEMOIR</span>
             <span className="text-[#C6A56A]/40">·</span>
             <span>CHAPTER 05 (PART II)</span>
@@ -83,7 +83,7 @@ export default function StoryTimeline() {
                           <div className="absolute bottom-0 left-0 border-b-2 border-l-2 border-[#C6A56A] h-5 w-5" />
                           
                           {/* Stamped Golden Chapter Header */}
-                          <div className="mb-3 flex items-center justify-between border-b border-[#C6A56A]/30 pb-2">
+                          <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 border-b border-[#C6A56A]/30 pb-2">
                             <span className="flex items-center gap-1.5 text-[9px] sm:text-[10px] tracking-[0.25em] text-[#C6A56A] uppercase font-sans font-semibold">
                               <Sparkles className="h-3 w-3 text-[#C6A56A]" />
                               OUR ETERNAL MILESTONE
@@ -97,7 +97,7 @@ export default function StoryTimeline() {
 
                       {/* Ordinary Chapter Meta */}
                       {!isMilestone && (
-                        <div className="mb-3 flex items-center justify-between border-b border-[#C6A56A]/15 pb-2 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase font-sans">
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 border-b border-[#C6A56A]/15 pb-2 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase font-sans">
                           <span className="text-[#C6A56A]">
                             CHAPTER {chapterNum} · {item.year}
                           </span>
@@ -155,7 +155,7 @@ export default function StoryTimeline() {
           <p className="pt-3 font-serif text-base sm:text-xl md:text-2xl text-[#F4EDE1] font-normal leading-relaxed">
             &ldquo;{SITE_CONFIG.dates.relationshipMilestoneText}&rdquo;
           </p>
-          <div className="mt-3 flex items-center justify-center gap-3 text-xs sm:text-sm text-[#D5A1A9]/80 font-serif">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#D5A1A9]/80 font-serif">
             <span>Navodaya to AVA</span>
             <span className="text-[#C6A56A]">·</span>
             <span>19 May 2026</span>

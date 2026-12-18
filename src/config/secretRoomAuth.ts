@@ -24,7 +24,7 @@ export const AUTHORIZED_MEMBERS: Record<AuthorizedRole, AuthorizedMemberConfig> 
     role: "Tanvir",
     username: "tanvir2009",
     displayName: "Tanvir",
-    defaultEmail: process.env.NEXT_PUBLIC_TANVIR_AUTH_EMAIL || "tanvir2009@birthday-sanctuary.love",
+    defaultEmail: process.env.NEXT_PUBLIC_TANVIR_AUTH_EMAIL || "tanvir2009@gmail.com",
     avatarEmoji: "🤴",
     themeColor: "#39DDE0",
     secondaryColor: "#875BFF",
@@ -37,7 +37,7 @@ export const AUTHORIZED_MEMBERS: Record<AuthorizedRole, AuthorizedMemberConfig> 
     role: "Subhana",
     username: "subhana2009",
     displayName: "Subhana",
-    defaultEmail: process.env.NEXT_PUBLIC_SUBHANA_AUTH_EMAIL || "subhana2009@birthday-sanctuary.love",
+    defaultEmail: process.env.NEXT_PUBLIC_SUBHANA_AUTH_EMAIL || "subhana2009@gmail.com",
     avatarEmoji: "👸",
     themeColor: "#FF65A6",
     secondaryColor: "#E8C77D",
@@ -52,8 +52,8 @@ export const TANVIR_UID = process.env.NEXT_PUBLIC_TANVIR_UID || "tgrgg6pBMVFqiNX
 export const SUBHANA_UID = process.env.NEXT_PUBLIC_SUBHANA_UID || "xbT4rIKCeBlQ6ux9VcyI7jouS2Mp";
 
 export const INITIAL_DEFAULT_PASSWORDS: Record<AuthorizedRole, string> = {
-  Tanvir: process.env.NEXT_PUBLIC_TANVIR_INITIAL_PASSWORD || "forever1912",
-  Subhana: process.env.NEXT_PUBLIC_SUBHANA_INITIAL_PASSWORD || "subhana1912",
+  Tanvir: process.env.NEXT_PUBLIC_TANVIR_INITIAL_PASSWORD || "iloveyou1912",
+  Subhana: process.env.NEXT_PUBLIC_SUBHANA_INITIAL_PASSWORD || "iloveyou1912",
 };
 
 /**

@@ -44,7 +44,7 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
   return (
     <section
       id="welcome"
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#10090C] text-[#F4EDE1] px-6 py-20 lg:py-24"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#10090C] text-[#F4EDE1] px-4 sm:px-6 py-20 lg:py-24"
     >
       {/* Film Grain Texture */}
       <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-0" />
@@ -64,6 +64,7 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
           rounded="none"
           vignette={true}
           overlayGradient={true}
+          showControls={false}
         />
       </div>
 
@@ -78,20 +79,20 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
       />
 
       {/* Top Editorial Bar */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full flex items-center justify-between border-b border-[#C6A56A]/20 pb-4">
-        <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
+      <div className="relative z-10 mx-auto max-w-7xl w-full flex flex-wrap items-center justify-between gap-2 border-b border-[#C6A56A]/20 pb-4">
+        <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.18em] sm:tracking-[0.3em] text-[#C6A56A]">
           CHAPTER 02 · THE WORLD OF SUBHANA
         </span>
         <span className="text-[10px] font-sans tracking-[0.2em] uppercase text-[#D5A1A9]/70 hidden sm:inline">
           ORIGINAL 3D STOP-MOTION STORY
         </span>
-        <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-[#C6A56A]">
+        <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.18em] sm:tracking-[0.3em] text-[#C6A56A]">
           19 DECEMBER 2026
         </span>
       </div>
 
       {/* Main Campaign Hero Content — Asymmetrical Editorial Composition */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full my-auto py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl w-full my-auto py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Typography Block (6.5 cols on desktop) */}
         <div className="lg:col-span-7 space-y-6 text-left">
           <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.35em] text-[#C6A56A] flex items-center gap-3">
@@ -164,12 +165,12 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-left">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 text-left">
                 {/* Tanvir Penguin Card */}
                 <div
                   onMouseEnter={() => setActivePenguinNote("tanvir")}
                   onMouseLeave={() => setActivePenguinNote(null)}
-                  className="group/tanvir relative border border-[#C6A56A]/25 bg-[#210912]/80 p-3 rounded-lg transition-all duration-300 hover:border-[#C6A56A] hover:bg-[#2e0c19] cursor-pointer"
+                  className="group/tanvir relative border border-[#C6A56A]/25 bg-[#210912]/80 p-2.5 sm:p-3 rounded-lg transition-all duration-300 hover:border-[#C6A56A] hover:bg-[#2e0c19] cursor-pointer"
                 >
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-xl animate-penguin-float inline-block">🐧</span>
@@ -236,7 +237,7 @@ export default function WelcomeSection({ onEnter }: WelcomeSectionProps) {
       </div>
 
       {/* Bottom Editorial Quote Line */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full flex items-center justify-between border-t border-[#C6A56A]/20 pt-4 text-[10px] font-serif uppercase tracking-[0.25em] text-[#D5A1A9]/60">
+      <div className="relative z-10 mx-auto max-w-7xl w-full flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-center sm:text-left border-t border-[#C6A56A]/20 pt-4 text-[10px] font-serif uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#D5A1A9]/60">
         <span>XIX · XII · MMXXVI</span>
         <span className="italic font-light">Crafted With Devotion By Tanvir</span>
         <span>SCROLL TO CELEBRATE ↓</span>

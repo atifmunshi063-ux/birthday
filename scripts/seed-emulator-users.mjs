@@ -18,9 +18,14 @@ const auth = getAuth(app);
 
 async function seedUser(uid, email, password, displayName) {
   try {
-    const existing = await auth.getUser(uid);
-    console.log(`✓ User ${displayName} (${uid}) already exists in Auth emulator.`);
-    return existing;
+    await auth.getUser(uid);
+    const updated = await auth.updateUser(uid, {
+      email,
+      password,
+      displayName,
+    });
+    console.log(`✓ Updated ${displayName} (${uid}) -> ${email} in Auth emulator.`);
+    return updated;
   } catch (err) {
     if (err.code === "auth/user-not-found") {
       const created = await auth.createUser({
@@ -29,7 +34,7 @@ async function seedUser(uid, email, password, displayName) {
         password,
         displayName,
       });
-      console.log(`✓ Successfully seeded ${displayName} (${uid}) into Auth emulator.`);
+      console.log(`✓ Successfully seeded ${displayName} (${uid}) -> ${email} into Auth emulator.`);
       return created;
     }
     throw err;
@@ -38,8 +43,8 @@ async function seedUser(uid, email, password, displayName) {
 
 async function main() {
   console.log("Seeding canonical users into Firebase Auth Emulator (127.0.0.1:9099)...");
-  await seedUser(TANVIR_UID, "tanvir@subhana-sanctuary.love", "forever1912", "Tanvir");
-  await seedUser(SUBHANA_UID, "subhana@subhana-sanctuary.love", "subhana1912", "Subhana");
+  await seedUser(TANVIR_UID, "tanvir2009@gmail.com", "iloveyou1912", "Tanvir");
+  await seedUser(SUBHANA_UID, "subhana2009@gmail.com", "iloveyou1912", "Subhana");
   console.log("Seeding complete!");
 }
 

@@ -113,7 +113,7 @@ export default function CelebrationSection() {
   return (
     <section
       id="celebration"
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#10090C] via-[#1d0710] to-[#14060c] text-[#F4EDE1] px-6 py-24"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#10090C] via-[#1d0710] to-[#14060c] text-[#F4EDE1] px-4 sm:px-6 py-20 sm:py-24"
     >
       {/* Radiant Golden Light Burst Overlay on Wish */}
       {showLightBurst && (
@@ -166,7 +166,7 @@ export default function CelebrationSection() {
         </div>
 
         {/* TIMEPIECE COUNTDOWN / CELEBRATION EXHIBIT */}
-        <div className="mx-auto max-w-3xl border border-[#C6A56A]/30 bg-[#17060e]/90 p-8 sm:p-10 rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-md">
+        <div className="mx-auto max-w-3xl border border-[#C6A56A]/30 bg-[#17060e]/90 p-5 sm:p-10 rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-md">
           {!showCelebrationMessage ? (
             <div className="space-y-6">
               <div className="flex items-center justify-center gap-3 text-[10px] sm:text-xs font-serif uppercase tracking-[0.25em] text-[#C6A56A]">
@@ -185,7 +185,7 @@ export default function CelebrationSection() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center justify-center border-r last:border-r-0 border-[#C6A56A]/20 py-2 sm:py-4"
+                    className="flex flex-col items-center justify-center border-r even:border-r-0 sm:even:border-r sm:last:border-r-0 border-[#C6A56A]/20 py-2 sm:py-4"
                   >
                     <span className="font-cormorant text-4xl sm:text-6xl font-light text-[#E5C78A] tracking-wider">
                       {String(item.value).padStart(2, "0")}

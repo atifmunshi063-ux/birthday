@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import CinematicVideo from "@/components/ui/CinematicVideo";
 
@@ -9,35 +9,39 @@ interface CinematicIntroProps {
 }
 
 export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
-  const [stage, setStage] = useState<number>(0);
+  const [stage, setStage] = useState<number>(1);
   const [isFadingOut, setIsFadingOut] = useState(false);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     // Choreographed cinematic timeline
-    const t1 = setTimeout(() => setStage(1), 500); // 1: Fade from black & reveal botanical artwork
-    const t2 = setTimeout(() => setStage(2), 2000); // 2: Title reveal "A Little World Made Just For You"
-    const t3 = setTimeout(() => setStage(3), 3600); // 3: Climax reveal "SUBHANA"
+    const t2 = setTimeout(() => setStage(2), 1200); // 2: Title reveal "A Little World Made Just For You"
+    const t3 = setTimeout(() => setStage(3), 2600); // 3: Climax reveal "SUBHANA"
     const t4 = setTimeout(() => {
       setIsFadingOut(true);
-      setTimeout(onComplete, 1200);
-    }, 6400);
+      const t5 = setTimeout(onComplete, 900);
+      timersRef.current.push(t5);
+    }, 5600);
+
+    timersRef.current = [t2, t3, t4];
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
     };
   }, [onComplete]);
 
   const handleSkip = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
     setIsFadingOut(true);
-    setTimeout(onComplete, 600);
+    const t = setTimeout(onComplete, 300);
+    timersRef.current.push(t);
   };
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#10090C] px-6 text-center transition-opacity duration-1000 ${
+      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#10090C] px-6 text-center transition-opacity duration-1000 ${
         isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
@@ -58,6 +62,7 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
           borderTreatment="none"
           rounded="none"
           vignette={true}
+          showControls={false}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#10090C] via-[#10090C]/60 to-[#10090C]" />
       </div>
@@ -70,18 +75,19 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
 
       {/* Skip Button */}
       <button
+        type="button"
         onClick={handleSkip}
-        className="absolute top-8 right-8 z-50 flex items-center gap-2 rounded-full border border-[#C6A56A]/30 bg-black/40 px-5 py-2 text-xs font-serif tracking-[0.2em] uppercase text-[#F4EDE1]/80 backdrop-blur-md transition-all hover:border-[#C6A56A] hover:text-white hover:bg-black/70 focus-visible:ring-1 focus-visible:ring-[#C6A56A]"
+        className="absolute top-5 right-5 sm:top-8 sm:right-8 z-50 flex min-h-[40px] items-center gap-2 rounded-full border border-[#C6A56A]/30 bg-black/50 px-4 sm:px-5 py-2 text-xs font-serif tracking-[0.2em] uppercase text-[#F4EDE1]/90 backdrop-blur-md transition-all hover:border-[#C6A56A] hover:text-white hover:bg-black/70 focus-visible:ring-1 focus-visible:ring-[#C6A56A] cursor-pointer"
       >
         <span>Skip Intro</span>
         <span className="text-[10px] text-[#C6A56A]">✦</span>
       </button>
 
       {/* Central Composition */}
-      <div className="relative z-20 mx-auto max-w-3xl space-y-8 flex flex-col items-center">
+      <div className="relative z-20 mx-auto max-w-3xl space-y-5 sm:space-y-8 flex flex-col items-center">
         {/* Cinematic Botanical Art Plate */}
         <div
-          className={`relative h-56 w-44 sm:h-72 sm:w-56 overflow-hidden rounded-sm border border-[#C6A56A]/40 shadow-[0_20px_60px_rgba(0,0,0,0.9)] transition-all duration-1000 ${
+          className={`relative h-48 w-36 sm:h-72 sm:w-56 overflow-hidden rounded-sm border border-[#C6A56A]/40 shadow-[0_20px_60px_rgba(0,0,0,0.9)] transition-all duration-1000 ${
             stage >= 1
               ? "opacity-100 scale-100 translate-y-0"
               : "opacity-0 scale-95 translate-y-6"

@@ -195,7 +195,7 @@ export default function GallerySection() {
       <div className="relative z-10 mx-auto max-w-6xl space-y-12 sm:space-y-16">
         {/* Curatorial Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-3 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
+          <div className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 border-b border-[#C6A56A]/30 pb-2 text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] text-[#C6A56A] uppercase font-sans">
             <span>EXHIBITION</span>
             <span className="text-[#C6A56A]/40">·</span>
             <span>CHAPTER 05</span>
@@ -381,7 +381,7 @@ export default function GallerySection() {
               e.stopPropagation();
               handlePrev();
             }}
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center border border-[#C6A56A]/30 bg-[#15060E]/80 text-[#F4EDE1] shadow-2xl backdrop-blur-md transition-all hover:border-[#C6A56A] hover:bg-[#210912]"
+            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center border border-[#C6A56A]/30 bg-[#15060E]/85 text-[#F4EDE1] shadow-2xl backdrop-blur-md transition-all hover:border-[#C6A56A] hover:bg-[#210912]"
             aria-label="Previous plate"
           >
             <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6 text-[#C6A56A]" />
@@ -393,7 +393,7 @@ export default function GallerySection() {
               e.stopPropagation();
               handleNext();
             }}
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center border border-[#C6A56A]/30 bg-[#15060E]/80 text-[#F4EDE1] shadow-2xl backdrop-blur-md transition-all hover:border-[#C6A56A] hover:bg-[#210912]"
+            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-50 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center border border-[#C6A56A]/30 bg-[#15060E]/85 text-[#F4EDE1] shadow-2xl backdrop-blur-md transition-all hover:border-[#C6A56A] hover:bg-[#210912]"
             aria-label="Next plate"
           >
             <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#C6A56A]" />
@@ -401,7 +401,7 @@ export default function GallerySection() {
 
           {/* Exhibition Plate Frame */}
           <div
-            className="relative max-h-[92vh] max-w-4xl w-full overflow-hidden border border-[#C6A56A]/40 bg-[#10090C] shadow-[0_30px_90px_rgba(0,0,0,0.95)]"
+            className="relative max-h-[92dvh] max-w-4xl w-full overflow-y-auto border border-[#C6A56A]/40 bg-[#10090C] shadow-[0_30px_90px_rgba(0,0,0,0.95)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header info bar */}
@@ -430,8 +430,8 @@ export default function GallerySection() {
 
             {/* Curatorial Plaque */}
             <div className="p-5 sm:p-7 bg-[#15060E] border-t border-[#C6A56A]/20 space-y-2">
-              <div className="flex items-baseline justify-between gap-4">
-                <div className="flex items-baseline gap-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-4">
+                <div className="flex flex-wrap items-baseline gap-2 sm:gap-3">
                   <h3 className="font-serif text-xl sm:text-2xl text-[#F4EDE1] font-normal">
                     {activePhoto.title}
                   </h3>

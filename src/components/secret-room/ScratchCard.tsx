@@ -34,9 +34,16 @@ export default function ScratchCard({
 
   const hasPaintedFoilRef = useRef(false);
   const strokeCountRef = useRef(0);
+  const lastPosRef = useRef<{ x: number; y: number } | null>(null);
+  const lastSizeRef = useRef<{ width: number; height: number }>({ width: 0, height: 0 });
+  const isRevealedRef = useRef(false);
 
   const categoryInfo = CATEGORY_DEFINITIONS[challenge.category] || CATEGORY_DEFINITIONS.romantic;
   const isGolden = Boolean(challenge.isGolden);
+
+  useEffect(() => {
+    isRevealedRef.current = isRevealed;
+  }, [isRevealed]);
 
   // Initialize Canvas with Metallic Burgundy / Champagne Gold Foil
   const initCanvas = useCallback(() => {
@@ -58,11 +65,12 @@ export default function ScratchCard({
     canvas.height = height * dpr;
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
+    lastSizeRef.current = { width, height };
 
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "source-over";
 
     // Fill Foil Surface with luxury metallic gradient
@@ -99,8 +107,7 @@ export default function ScratchCard({
     ctx.font = "30px serif";
     ctx.fillText(isGolden ? "✨" : "❤️", width / 2, height / 2 - 20);
 
-    ctx.font = "bold 13px sans-serif";
-    ctx.letterSpacing = "2px";
+    ctx.font = "bold 12px sans-serif";
     ctx.fillText(
       isGolden ? "SCRATCH TO REVEAL GOLDEN CARD" : "SCRATCH WITH LOVE TO REVEAL",
       width / 2,
@@ -118,12 +125,15 @@ export default function ScratchCard({
   // Re-init canvas when challenge changes
   useEffect(() => {
     setIsRevealed(false);
+    isRevealedRef.current = false;
     setIsFoilReady(false);
     setScratchPercent(0);
     setIsAccepted(false);
     setHasPlayedChime(false);
     hasPaintedFoilRef.current = false;
     strokeCountRef.current = 0;
+    lastPosRef.current = null;
+    lastSizeRef.current = { width: 0, height: 0 };
 
     const timer = setTimeout(() => {
       initCanvas();
@@ -132,22 +142,28 @@ export default function ScratchCard({
     return () => clearTimeout(timer);
   }, [challenge.id, initCanvas]);
 
-  // Window resize observer to keep canvas perfectly fitted
+  // Window resize observer: only re-paint if dimensions meaningfully changed and user hasn't started scratching
   useEffect(() => {
     if (!arenaRef.current) return;
-    const observer = new ResizeObserver(() => {
-      if (!isRevealed && hasPaintedFoilRef.current) {
+    const observer = new ResizeObserver((entries) => {
+      if (isRevealedRef.current || !hasPaintedFoilRef.current || strokeCountRef.current > 0) return;
+      const entry = entries[0];
+      if (!entry) return;
+      const nextW = Math.round(entry.contentRect.width);
+      const nextH = Math.round(entry.contentRect.height);
+      const prev = lastSizeRef.current;
+      if (Math.abs(nextW - prev.width) > 4 || Math.abs(nextH - prev.height) > 4) {
         initCanvas();
       }
     });
     observer.observe(arenaRef.current);
     return () => observer.disconnect();
-  }, [isRevealed, initCanvas]);
+  }, [initCanvas]);
 
   // Check scratch percentage
   const checkScratchPercentage = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || isRevealed) return;
+    if (!canvas || isRevealedRef.current) return;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
@@ -167,7 +183,8 @@ export default function ScratchCard({
       const percent = Math.min(100, Math.round((transparentPixels / totalPixels) * 100));
       setScratchPercent(percent);
 
-      if (percent >= 55 && !isRevealed) {
+      if (percent >= 50 && !isRevealedRef.current) {
+        isRevealedRef.current = true;
         setIsRevealed(true);
         if (romanticAudio && !hasPlayedChime) {
           setHasPlayedChime(true);
@@ -185,12 +202,12 @@ export default function ScratchCard({
     } catch {
       // ignore
     }
-  }, [isRevealed, hasPlayedChime, isGolden]);
+  }, [hasPlayedChime, isGolden]);
 
-  // Handle Scratch Stroke with proper DPR scaling
+  // Handle Scratch Stroke using CSS pixel coords (canvas ctx already scaled by DPR)
   const scratchAt = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
-    if (!canvas || isRevealed || !hasPaintedFoilRef.current) return;
+    if (!canvas || isRevealedRef.current || !hasPaintedFoilRef.current) return;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
@@ -198,34 +215,52 @@ export default function ScratchCard({
     if (rect.width === 0 || rect.height === 0) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const x = (clientX - rect.left) * dpr;
-    const y = (clientY - rect.top) * dpr;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
 
+    // Ensure transform matches DPR exactly once (fixes 4x Retina offset bug)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(x, y, 28 * dpr, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 48;
+
+    const prev = lastPosRef.current;
+    if (prev) {
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    lastPosRef.current = { x, y };
 
     strokeCountRef.current += 1;
 
-    if (strokeCountRef.current >= 4) {
+    if (strokeCountRef.current % 3 === 0) {
       checkScratchPercentage();
     }
   };
 
   // Pointer Event Handlers with setPointerCapture
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
       // ignore
     }
+    lastPosRef.current = null;
     setIsScratching(true);
     scratchAt(e.clientX, e.clientY);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!isScratching) return;
+    e.preventDefault();
     scratchAt(e.clientX, e.clientY);
   };
 
@@ -238,6 +273,8 @@ export default function ScratchCard({
       // ignore
     }
     setIsScratching(false);
+    lastPosRef.current = null;
+    checkScratchPercentage();
   };
 
   const handleInstantReveal = () => {
@@ -309,12 +346,13 @@ export default function ScratchCard({
       >
         {/* UNDERNEATH LAYER: The Couple Photo */}
         <div className="absolute inset-0 z-0 flex items-center justify-center bg-white p-2">
-          <img
-            src={imageSource}
-            alt={challenge.name}
-            className="h-full w-full object-contain filter contrast-105"
-            loading="eager"
-          />
+            <img
+              src={imageSource}
+              alt={challenge.name}
+              className="h-full w-full object-contain filter contrast-105 pointer-events-none select-none"
+              draggable={false}
+              loading="eager"
+            />
         </div>
 
         {/* STATIC SHROUD: Solid Cover preventing any photo flash before foil is ready */}
@@ -344,6 +382,9 @@ export default function ScratchCard({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+            onDragStart={(e) => e.preventDefault()}
+            style={{ touchAction: "none" }}
             className="absolute inset-0 z-10 h-full w-full cursor-crosshair touch-none transition-opacity duration-300"
           />
         )}
@@ -434,8 +475,8 @@ export default function ScratchCard({
             </>
           ) : (
             <>
-              <Lock className="h-3.5 w-3.5" />
-              <span>🔒 Scratch to Unlock (+{challenge.rewardPoints} pts)</span>
+              <Lock className="h-3.5 w-3.5 shrink-0" />
+              <span>Scratch to Unlock (+{challenge.rewardPoints} pts)</span>
             </>
           )}
         </button>

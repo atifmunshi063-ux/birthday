@@ -171,33 +171,33 @@ export default function Home() {
 
           {/* Luxury Floating Atelier Navigation Bar */}
           <header className="fixed top-0 left-0 right-0 z-40 border-b border-[#C6A56A]/20 bg-[#10090C]/85 backdrop-blur-2xl transition-all duration-300">
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
+            <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-3 xl:px-8">
               {/* Logo / Atelier Monogram */}
               <button
                 onClick={() => scrollToSection("welcome")}
-                className="flex items-center gap-3 text-left focus-visible:ring-1 focus-visible:ring-[#C6A56A] p-1 group"
+                className="flex shrink-0 items-center gap-2 sm:gap-2.5 text-left whitespace-nowrap focus-visible:ring-1 focus-visible:ring-[#C6A56A] p-0.5 sm:p-1 group cursor-pointer"
                 aria-label="Scroll to top of atelier"
               >
-                <div className="flex h-8 w-8 items-center justify-center border border-[#C6A56A]/60 bg-[#15060E] text-[#C6A56A] shadow-sm transition-colors group-hover:border-[#C6A56A] group-hover:bg-[#210912]">
-                  <span className="font-serif text-[11px] font-semibold">T &amp; S</span>
+                <div className="flex h-8 min-w-[40px] sm:h-9 sm:min-w-[44px] shrink-0 items-center justify-center rounded-sm border border-[#C6A56A]/60 bg-[#15060E] px-1.5 sm:px-2 text-[#C6A56A] shadow-sm transition-colors group-hover:border-[#C6A56A] group-hover:bg-[#210912]">
+                  <span className="font-serif text-[10px] sm:text-[11px] font-semibold tracking-wider whitespace-nowrap">T &amp; S</span>
                 </div>
-                <div>
+                <div className="hidden sm:block whitespace-nowrap">
                   <span className="font-serif text-sm tracking-wide text-[#F4EDE1] group-hover:text-[#C6A56A] transition-colors sm:text-base">
                     Subhana&apos;s World
                   </span>
-                  <span className="hidden sm:inline-block ml-2 text-[9px] text-[#C6A56A]/70 font-sans uppercase tracking-[0.25em]">
+                  <span className="hidden 2xl:inline-block ml-2 text-[9px] text-[#C6A56A]/70 font-sans uppercase tracking-[0.25em]">
                     · ATELIER
                   </span>
                 </div>
               </button>
 
               {/* Desktop Chapter Navigation */}
-              <nav className="hidden lg:flex items-center gap-2 xl:gap-3" aria-label="Atelier Chapters">
+              <nav className="hidden xl:flex min-w-0 items-center gap-1 2xl:gap-2" aria-label="Atelier Chapters">
                 {navChapters.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollToSection(link.id)}
-                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-serif tracking-[0.16em] uppercase transition-all ${
+                    className={`relative shrink-0 whitespace-nowrap px-2.5 2xl:px-3.5 py-1.5 rounded-full text-[10px] 2xl:text-[11px] font-serif tracking-[0.1em] 2xl:tracking-[0.14em] uppercase transition-all cursor-pointer ${
                       activeSection === link.id
                         ? "bg-[#C6A56A]/15 text-[#E8C77D] font-semibold border border-[#C6A56A]/40 shadow-[0_0_12px_rgba(198,165,106,0.25)]"
                         : "text-[#F4EDE1]/70 hover:text-[#F4EDE1] hover:bg-white/5 border border-transparent"
@@ -209,43 +209,44 @@ export default function Home() {
               </nav>
 
               {/* Right Controls: Secret Room, Replay Intro, Lock & Mobile Trigger */}
-              <div className="flex items-center gap-2 sm:gap-2.5">
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 {/* Firebase User Auth Status Pill */}
                 <UserStatusPill />
 
                 <button
                   onClick={() => setSecretRoomOpen(true)}
-                  className="flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-[#E5C78A]/70 bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-3.5 text-xs font-serif tracking-wider uppercase text-[#F4EDE1] hover:border-[#E5C78A] hover:brightness-125 transition-all shadow-md active:scale-95"
-                  aria-label="Secret Room 🔒"
+                  className="flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E5C78A]/70 bg-gradient-to-r from-[#461426] via-[#2d0c18] to-[#210912] px-2.5 sm:px-3.5 text-[10px] sm:text-[11px] font-serif tracking-wider uppercase text-[#F4EDE1] hover:border-[#E5C78A] hover:brightness-125 transition-all shadow-md active:scale-95 cursor-pointer"
+                  aria-label="Secret Room"
                   title="Open Secret Couple Challenge Room"
                 >
-                  <Lock className="h-3.5 w-3.5 text-[#E5C78A]" />
-                  <span>Secret Room 🔒</span>
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-[#E5C78A]" />
+                  <span className="sm:hidden">Room</span>
+                  <span className="hidden sm:inline">Secret Room</span>
                 </button>
 
                 <button
                   onClick={handleReplayIntro}
-                  className="hidden sm:flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-[#C6A56A]/40 bg-[#15060E] px-3 text-xs font-serif tracking-wider uppercase text-[#C6A56A] hover:border-[#C6A56A] hover:bg-[#210912] transition-colors"
+                  className="hidden sm:flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C6A56A]/40 bg-[#15060E] px-3 text-[11px] font-serif tracking-wider uppercase text-[#C6A56A] hover:border-[#C6A56A] hover:bg-[#210912] transition-colors cursor-pointer"
                   aria-label="Replay prologue animation"
                   title="Replay prologue"
                 >
-                  <Play className="h-3 w-3" />
-                  <span>Prologue</span>
+                  <Play className="h-3 w-3 shrink-0" />
+                  <span className="hidden 2xl:inline">Prologue</span>
                 </button>
 
                 <button
                   onClick={handleLockSurprise}
-                  className="flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-[#C6A56A]/40 bg-[#15060E] px-3 text-xs font-serif tracking-wider uppercase text-[#D5A1A9] hover:border-[#C6A56A] hover:text-[#F4EDE1] transition-colors"
+                  className="flex h-8 sm:h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#C6A56A]/40 bg-[#15060E] px-2.5 sm:px-3 text-[11px] font-serif tracking-wider uppercase text-[#D5A1A9] hover:border-[#C6A56A] hover:text-[#F4EDE1] transition-colors cursor-pointer"
                   aria-label="Lock atelier website"
                   title="Lock website"
                 >
-                  <Lock className="h-3 w-3 text-[#C6A56A]" />
-                  <span className="hidden sm:inline">Lock</span>
+                  <Lock className="h-3 w-3 shrink-0 text-[#C6A56A]" />
+                  <span className="hidden 2xl:inline">Lock</span>
                 </button>
 
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="flex lg:hidden h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-full border border-[#C6A56A]/40 bg-[#15060E] text-[#F4EDE1] hover:border-[#C6A56A] transition-colors"
+                  className="flex xl:hidden h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#C6A56A]/40 bg-[#15060E] text-[#F4EDE1] hover:border-[#C6A56A] transition-colors cursor-pointer"
                   aria-label="Toggle atelier chapters menu"
                   aria-expanded={mobileMenuOpen}
                 >
@@ -256,7 +257,7 @@ export default function Home() {
 
             {/* Mobile Dropdown Chapter Directory */}
             {mobileMenuOpen && (
-              <div className="lg:hidden border-t border-[#C6A56A]/20 bg-[#10090C]/98 px-5 py-5 space-y-2 animate-fade-in shadow-2xl backdrop-blur-3xl rounded-b-2xl">
+              <div className="xl:hidden border-t border-[#C6A56A]/20 bg-[#10090C]/98 px-5 py-5 space-y-2 animate-fade-in shadow-2xl backdrop-blur-3xl rounded-b-2xl">
                 <div className="text-[10px] tracking-[0.25em] uppercase text-[#C6A56A] font-serif border-b border-[#C6A56A]/20 pb-2 font-semibold">
                   ATELIER CHAPTER DIRECTORY
                 </div>

@@ -48,10 +48,10 @@ export default function UserStatusPill() {
 
   return (
     <>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
         {currentUser || activeRole ? (
           <div
-            className={`flex items-center gap-2 border px-3 py-1 rounded-full text-xs shadow-md transition-all ${
+            className={`flex h-8 sm:h-9 shrink-0 items-center gap-1 sm:gap-1.5 whitespace-nowrap border px-2 sm:px-3 rounded-full text-xs shadow-md transition-all ${
               activeRole === "Tanvir"
                 ? "border-[#39DDE0]/40 bg-[#0B0410]/90 text-[#39DDE0] shadow-[0_0_12px_rgba(57,221,224,0.15)]"
                 : activeRole === "Subhana"
@@ -59,15 +59,15 @@ export default function UserStatusPill() {
                 : "border-[#E8C77D]/30 bg-[#0B0410]/90 text-[#E8C77D]"
             }`}
           >
-            <span className="text-sm">
+            <span className="text-sm shrink-0">
               {activeRole === "Tanvir" ? "🤴" : activeRole === "Subhana" ? "👸" : "❤️"}
             </span>
-            <span className="font-serif font-bold text-[#F4EDE1] truncate max-w-[120px] sm:max-w-[160px]">
+            <span className="hidden sm:inline font-serif font-bold text-[#F4EDE1] truncate max-w-[100px] sm:max-w-[120px]">
               {activeRole || currentUser?.displayName || currentUser?.email?.split("@")[0]}
             </span>
             {username && (
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border hidden sm:inline ${
+                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border hidden 2xl:inline ${
                   activeRole === "Tanvir"
                     ? "bg-[#39DDE0]/15 text-[#39DDE0] border-[#39DDE0]/30"
                     : "bg-[#FF65A6]/15 text-[#FF65A6] border-[#FF65A6]/30"
@@ -78,7 +78,7 @@ export default function UserStatusPill() {
             )}
             <button
               onClick={handleSignOut}
-              className="text-white/40 hover:text-rose-400 ml-1 p-0.5 transition-colors cursor-pointer"
+              className="text-white/40 hover:text-rose-400 ml-0.5 p-0.5 shrink-0 transition-colors cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="h-3 w-3" />
@@ -87,10 +87,10 @@ export default function UserStatusPill() {
         ) : (
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex min-h-[32px] items-center gap-1.5 border border-[#E8C77D]/30 bg-[#0B0410]/90 hover:border-[#E8C77D]/60 hover:bg-[#1A0B2E]/50 px-3 py-1 text-[11px] font-serif tracking-wider uppercase text-[#E8C77D] transition-all rounded-full shadow-sm cursor-pointer active:scale-95"
+            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap border border-[#E8C77D]/30 bg-[#0B0410]/90 hover:border-[#E8C77D]/60 hover:bg-[#1A0B2E]/50 px-3 text-[11px] font-serif tracking-wider uppercase text-[#E8C77D] transition-all rounded-full shadow-sm cursor-pointer active:scale-95"
             title="Login as Tanvir or Subhana"
           >
-            <LogIn className="h-3 w-3 text-[#E8C77D]" />
+            <LogIn className="h-3 w-3 shrink-0 text-[#E8C77D]" />
             <span>Sign In</span>
           </button>
         )}

@@ -23,6 +23,7 @@ export interface CinematicVideoProps {
   borderTreatment?: "gold-hairline" | "none" | "editorial-plate";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
   pauseWhenOffscreen?: boolean;
+  showControls?: boolean;
 }
 
 export default function CinematicVideo({
@@ -44,6 +45,7 @@ export default function CinematicVideo({
   borderTreatment = "gold-hairline",
   rounded = "2xl",
   pauseWhenOffscreen = true,
+  showControls = true,
 }: CinematicVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -208,25 +210,31 @@ export default function CinematicVideo({
       )}
 
       {/* Discreet Play/Pause Overlay Button */}
-      <div className="absolute bottom-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <button
-          onClick={handleTogglePlay}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C6A56A]/50 bg-[#10090C]/80 text-[#F4EDE1] backdrop-blur-md transition-all hover:scale-105 hover:bg-[#210912] hover:border-[#C6A56A]"
-          aria-label={isPlaying ? "Pause video" : "Play video"}
-        >
-          {isPlaying ? (
-            <Pause className="h-3.5 w-3.5 text-[#C6A56A]" />
-          ) : (
-            <Play className="h-3.5 w-3.5 ml-0.5 fill-[#C6A56A] text-[#C6A56A]" />
-          )}
-        </button>
-      </div>
+      {showControls && (
+        <div className="absolute bottom-3 right-3 z-20 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+          <button
+            onClick={handleTogglePlay}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C6A56A]/50 bg-[#10090C]/80 text-[#F4EDE1] backdrop-blur-md transition-all hover:scale-105 hover:bg-[#210912] hover:border-[#C6A56A]"
+            aria-label={isPlaying ? "Pause video" : "Play video"}
+          >
+            {isPlaying ? (
+              <Pause className="h-3.5 w-3.5 text-[#C6A56A]" />
+            ) : (
+              <Play className="h-3.5 w-3.5 ml-0.5 fill-[#C6A56A] text-[#C6A56A]" />
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Video Badge / Caption */}
       {caption && (
-        <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-[#C6A56A]/30 bg-[#10090C]/75 px-3 py-1 text-[10px] tracking-wider text-[#F4EDE1] backdrop-blur-md">
-          <Film className="h-3 w-3 text-[#C6A56A]" />
-          <span className="font-serif italic">{caption}</span>
+        <div
+          className={`absolute bottom-3 left-3 z-20 flex min-w-0 items-center gap-1.5 rounded-full border border-[#C6A56A]/30 bg-[#10090C]/75 px-3 py-1 text-[10px] tracking-wider text-[#F4EDE1] backdrop-blur-md ${
+            showControls ? "max-w-[calc(100%-4.5rem)]" : "max-w-[calc(100%-1.5rem)]"
+          }`}
+        >
+          <Film className="h-3 w-3 shrink-0 text-[#C6A56A]" />
+          <span className="font-serif italic truncate">{caption}</span>
         </div>
       )}
     </div>

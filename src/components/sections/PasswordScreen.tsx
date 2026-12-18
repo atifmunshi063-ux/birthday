@@ -98,7 +98,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#0A0310] text-[#F4EDE1] px-6 py-12 lg:py-0 select-none">
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-x-hidden bg-[#0A0310] text-[#F4EDE1] px-4 sm:px-6 pt-10 pb-8 lg:py-0 select-none">
       {/* Background Film Grain */}
       <div className="pointer-events-none absolute inset-0 bg-film-grain opacity-40 z-0" />
 
@@ -117,6 +117,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
           rounded="none"
           vignette={true}
           overlayGradient={true}
+          showControls={false}
         />
       </div>
 
@@ -142,7 +143,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
         {/* Left Editorial Art Column (7 cols on desktop) */}
         <div className="lg:col-span-7 space-y-7 text-left">
           {/* Chapter Metadata */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="text-[10px] sm:text-xs font-sans uppercase tracking-[0.3em] text-[#E8C77D] font-bold">
               CHAPTER 01 · THE SECRET
             </span>
@@ -185,7 +186,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
         </div>
 
         {/* Right Haute Couture Unlock Column (5 cols on desktop) */}
-        <div className="lg:col-span-5 bg-gradient-to-b from-[#1C0E28]/95 via-[#140A1E]/95 to-[#0A0310]/98 border border-white/[0.08] p-7 sm:p-9 rounded-3xl shadow-[0_30px_90px_rgba(0,0,0,0.95)] backdrop-blur-2xl space-y-6">
+        <div className="lg:col-span-5 bg-gradient-to-b from-[#1C0E28]/95 via-[#140A1E]/95 to-[#0A0310]/98 border border-white/[0.08] p-5 sm:p-9 rounded-3xl shadow-[0_30px_90px_rgba(0,0,0,0.95)] backdrop-blur-2xl space-y-6">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
@@ -372,7 +373,7 @@ export default function PasswordScreen({ onUnlockSuccess }: PasswordScreenProps)
       />
 
       {/* Bottom Atelier Fine Print */}
-      <div className="absolute bottom-6 left-0 right-0 text-center">
+      <div className="relative z-10 mt-8 lg:mt-0 lg:absolute lg:bottom-6 lg:left-0 lg:right-0 text-center px-2">
         <p className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#D5A1A9]/40">
           Handcrafted with devotion by Tanvir for Subhana · 19 December 2026
         </p>
