@@ -14,10 +14,16 @@ import {
 import { enqueueArchiveItem, getDriveSyncStatus } from "@/lib/drive/archiveQueue";
 import { TANVIR_UID, SUBHANA_UID } from "@/lib/room/serverAuth";
 
-const DATA_DIR = path.join(process.cwd(), ".secret-room-db");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", ".secret-room-db")
+  : path.join(process.cwd(), ".secret-room-db");
 const ROOMS_FILE = path.join(DATA_DIR, "rooms.json");
 
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+} catch {
+  // Ignore on read-only serverless filesystems
+}
 
 // SSE Event Subscribers: roomCode -> Set of callback handlers
 type Subscriber = (state: RoomState) => void;

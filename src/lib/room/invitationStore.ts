@@ -7,11 +7,17 @@ import { TANVIR_UID, SUBHANA_UID } from "@/lib/room/serverAuth";
 import { getAdminFirestore } from "@/lib/firebase/admin";
 import { consumeInvitationDistributedTransaction } from "@/lib/room/distributedInvitationTransaction";
 
-const DATA_DIR = path.join(process.cwd(), ".secret-room-db");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", ".secret-room-db")
+  : path.join(process.cwd(), ".secret-room-db");
 const INVITATIONS_FILE = path.join(DATA_DIR, "invitations.json");
 
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+} catch {
+  // Ignore on read-only serverless filesystems
 }
 
 // Server HMAC Secret (never exposed to client)

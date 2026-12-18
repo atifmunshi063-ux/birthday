@@ -14,10 +14,16 @@ import {
   getDriveAuthType,
 } from "./googleDriveService";
 
-const DATA_DIR = path.join(process.cwd(), ".secret-room-db");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", ".secret-room-db")
+  : path.join(process.cwd(), ".secret-room-db");
 const QUEUE_FILE = path.join(DATA_DIR, "drive-queue.json");
 
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+} catch {
+  // Ignore on read-only serverless filesystems
+}
 
 let inMemoryQueue: DriveQueueItem[] = [];
 

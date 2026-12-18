@@ -5,13 +5,19 @@ import path from "path";
 import { Readable } from "stream";
 import { DriveQueueItem } from "@/types/secretRoom";
 
-const DATA_DIR = path.join(process.cwd(), ".secret-room-db");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", ".secret-room-db")
+  : path.join(process.cwd(), ".secret-room-db");
 const ARCHIVE_DIR = path.join(DATA_DIR, "drive-archives");
 const FOLDER_CACHE_FILE = path.join(DATA_DIR, "drive-folders.json");
 const TOKEN_FILE = path.join(DATA_DIR, "drive-tokens.json");
 
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-if (!fs.existsSync(ARCHIVE_DIR)) fs.mkdirSync(ARCHIVE_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (!fs.existsSync(ARCHIVE_DIR)) fs.mkdirSync(ARCHIVE_DIR, { recursive: true });
+} catch {
+  // Ignore on read-only serverless filesystems
+}
 
 export type StoredTokens = Credentials;
 
@@ -429,7 +435,11 @@ export async function uploadLocalFileToDrive(
  */
 export function saveLocalArchiveBackup(item: DriveQueueItem): string {
   const categoryDir = path.join(ARCHIVE_DIR, item.category);
-  if (!fs.existsSync(categoryDir)) fs.mkdirSync(categoryDir, { recursive: true });
+  try {
+    if (!fs.existsSync(categoryDir)) fs.mkdirSync(categoryDir, { recursive: true });
+  } catch {
+    return path.join(categoryDir, item.filename);
+  }
 
   const targetPath = path.join(categoryDir, item.filename);
 

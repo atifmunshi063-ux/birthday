@@ -670,8 +670,8 @@ export default function SecretRoomMultiplayer({
           ) : (
             /* STATE 4: THE CHAT-FIRST SANCTUARY ARENA */
             <div className="flex-1 min-h-0 w-full flex flex-col overflow-hidden">
-              {/* PRIMARY TAB: LIVE CHAT (FULL HERO SPOTLIGHT) */}
-              {activeTab === "chat" && !roomState && (
+              {/* LOADING STATE FOR REALTIME TABS WHEN roomState IS NOT YET READY */}
+              {(activeTab === "chat" || activeTab === "rps" || activeTab === "truth-dare" || activeTab === "achievements") && !roomState && (
                 <div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 text-center text-[#D5A1A9]">
                   <Sparkles className="h-7 w-7 text-[#E8C77D] animate-pulse" />
                   <p className="font-serif text-base text-[#F4EDE1]">
